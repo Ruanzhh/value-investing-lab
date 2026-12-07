@@ -1,0 +1,388 @@
+{
+  "expected_operating_profit": 114.095,
+  "expected_total_profit": 114.37218424999999,
+  "expected_equity": 1841.54263425,
+  "expected_incremental_cash": 41.55263425000002,
+  "expected_dividends": [
+    54.26,
+    59.441875,
+    65.8485
+  ],
+  "flows": [
+    [
+      "2027-06-30",
+      1.0395657530074875
+    ],
+    [
+      "2027-09-30",
+      1.0395657530074875
+    ],
+    [
+      "2028-06-30",
+      1.1388451445733865
+    ],
+    [
+      "2028-09-30",
+      1.1388451445733865
+    ],
+    [
+      "2029-06-30",
+      1.261589485567887
+    ],
+    [
+      "2029-09-30",
+      1.261589485567887
+    ],
+    [
+      "2029-11-19",
+      70.5076716382336
+    ]
+  ],
+  "buy": 48.03187164019372,
+  "sell": 69.14318710923827,
+  "buy_equivalent_cap": 1253.5086634284978,
+  "sell_equivalent_cap": 1804.4598534020033,
+  "reference_irr": 0.10362455956225836,
+  "paths": [
+    {
+      "name": "恢复兑现",
+      "p": 0.45,
+      "pe": 16,
+      "years": [
+        {
+          "year": 1,
+          "revenue": 500,
+          "operating_profit": 97.5,
+          "surplus_interest": 0.0,
+          "total_profit": 97.5,
+          "fcfe": 61.5,
+          "dividend": 58.5,
+          "incremental_cash": 3.0
+        },
+        {
+          "year": 2,
+          "revenue": 540,
+          "operating_profit": 108.0,
+          "surplus_interest": 0.045,
+          "total_profit": 108.045,
+          "fcfe": 76.04500000000002,
+          "dividend": 64.8,
+          "incremental_cash": 14.245000000000019
+        },
+        {
+          "year": 3,
+          "revenue": 580,
+          "operating_profit": 118.89999999999999,
+          "surplus_interest": 0.21367500000000028,
+          "total_profit": 119.11367499999999,
+          "fcfe": 93.113675,
+          "dividend": 71.33999999999999,
+          "incremental_cash": 36.01867500000003
+        }
+      ],
+      "equity": 1938.418675,
+      "terminal_price": 74.27621339919466,
+      "flows": [
+        [
+          "2027-06-30",
+          1.1207997889962775
+        ],
+        [
+          "2027-09-30",
+          1.1207997889962775
+        ],
+        [
+          "2028-06-30",
+          1.2415013047343382
+        ],
+        [
+          "2028-09-30",
+          1.2415013047343382
+        ],
+        [
+          "2029-06-30",
+          1.3668009734528963
+        ],
+        [
+          "2029-09-30",
+          1.3668009734528963
+        ],
+        [
+          "2029-11-19",
+          74.2167924284753
+        ]
+      ],
+      "reference_irr": 0.12465684864897286,
+      "reference_total_return": 0.40292957753296554,
+      "buy_limit_irr": 0.2027065139117029,
+      "buy_limit_total_return": 0.6999233763793695
+    },
+    {
+      "name": "经营正常但估值压缩",
+      "p": 0.2,
+      "pe": 13,
+      "years": [
+        {
+          "year": 1,
+          "revenue": 500,
+          "operating_profit": 97.5,
+          "surplus_interest": 0.0,
+          "total_profit": 97.5,
+          "fcfe": 61.5,
+          "dividend": 58.5,
+          "incremental_cash": 3.0
+        },
+        {
+          "year": 2,
+          "revenue": 540,
+          "operating_profit": 108.0,
+          "surplus_interest": 0.045,
+          "total_profit": 108.045,
+          "fcfe": 76.04500000000002,
+          "dividend": 64.8,
+          "incremental_cash": 14.245000000000019
+        },
+        {
+          "year": 3,
+          "revenue": 580,
+          "operating_profit": 118.89999999999999,
+          "surplus_interest": 0.21367500000000028,
+          "total_profit": 119.11367499999999,
+          "fcfe": 93.113675,
+          "dividend": 71.33999999999999,
+          "incremental_cash": 36.01867500000003
+        }
+      ],
+      "equity": 1581.7186749999998,
+      "terminal_price": 60.608203664665695,
+      "flows": [
+        [
+          "2027-06-30",
+          1.1207997889962775
+        ],
+        [
+          "2027-09-30",
+          1.1207997889962775
+        ],
+        [
+          "2028-06-30",
+          1.2415013047343382
+        ],
+        [
+          "2028-09-30",
+          1.2415013047343382
+        ],
+        [
+          "2029-06-30",
+          1.3668009734528963
+        ],
+        [
+          "2029-09-30",
+          1.3668009734528963
+        ],
+        [
+          "2029-11-19",
+          60.55971710173396
+        ]
+      ],
+      "reference_irr": 0.05579984616717548,
+      "reference_total_return": 0.16834230205338718,
+      "buy_limit_irr": 0.1293623720227327,
+      "buy_limit_total_return": 0.415675043622616
+    },
+    {
+      "name": "升级与份额超预期",
+      "p": 0.15,
+      "pe": 21,
+      "years": [
+        {
+          "year": 1,
+          "revenue": 510,
+          "operating_profit": 102.0,
+          "surplus_interest": 0.0,
+          "total_profit": 102.0,
+          "fcfe": 60.0,
+          "dividend": 56.1,
+          "incremental_cash": 3.8999999999999986
+        },
+        {
+          "year": 2,
+          "revenue": 575,
+          "operating_profit": 120.75,
+          "surplus_interest": 0.058499999999999976,
+          "total_profit": 120.8085,
+          "fcfe": 79.80849999999998,
+          "dividend": 66.41250000000001,
+          "incremental_cash": 17.29599999999997
+        },
+        {
+          "year": 3,
+          "revenue": 650,
+          "operating_profit": 143.0,
+          "surplus_interest": 0.25943999999999956,
+          "total_profit": 143.25944,
+          "fcfe": 110.25944000000001,
+          "dividend": 78.65,
+          "incremental_cash": 48.90543999999998
+        }
+      ],
+      "equity": 3051.90544,
+      "terminal_price": 116.94273412610569,
+      "flows": [
+        [
+          "2027-06-30",
+          1.074818259191302
+        ],
+        [
+          "2027-09-30",
+          1.074818259191302
+        ],
+        [
+          "2028-06-30",
+          1.2723951450720563
+        ],
+        [
+          "2028-09-30",
+          1.2723951450720563
+        ],
+        [
+          "2029-06-30",
+          1.506853049650551
+        ],
+        [
+          "2029-09-30",
+          1.506853049650551
+        ],
+        [
+          "2029-11-19",
+          116.84917993880481
+        ]
+      ],
+      "reference_irr": 0.29834037722667694,
+      "reference_total_return": 1.1395181590992225,
+      "buy_limit_irr": 0.3876985511336598,
+      "buy_limit_total_return": 1.5924444042562516
+    },
+    {
+      "name": "需求与回报受损",
+      "p": 0.2,
+      "pe": 12,
+      "years": [
+        {
+          "year": 1,
+          "revenue": 460,
+          "operating_profit": 78.2,
+          "surplus_interest": 0.0,
+          "total_profit": 78.2,
+          "fcfe": 54.2,
+          "dividend": 39.1,
+          "incremental_cash": 15.100000000000001
+        },
+        {
+          "year": 2,
+          "revenue": 460,
+          "operating_profit": 73.60000000000001,
+          "surplus_interest": 0.2265,
+          "total_profit": 73.82650000000001,
+          "fcfe": 54.82650000000001,
+          "dividend": 36.800000000000004,
+          "incremental_cash": 33.12650000000001
+        },
+        {
+          "year": 3,
+          "revenue": 480,
+          "operating_profit": 76.8,
+          "surplus_interest": 0.4968975000000001,
+          "total_profit": 77.2968975,
+          "fcfe": 59.2968975,
+          "dividend": 38.4,
+          "incremental_cash": 54.02339750000001
+        }
+      ],
+      "equity": 975.6233974999999,
+      "terminal_price": 37.38388027548141,
+      "flows": [
+        [
+          "2027-06-30",
+          0.7491157564060591
+        ],
+        [
+          "2027-09-30",
+          0.7491157564060591
+        ],
+        [
+          "2028-06-30",
+          0.7050501236762909
+        ],
+        [
+          "2028-09-30",
+          0.7050501236762909
+        ],
+        [
+          "2029-06-30",
+          0.7357044768796078
+        ],
+        [
+          "2029-09-30",
+          0.7357044768796078
+        ],
+        [
+          "2029-11-19",
+          37.353973171261025
+        ]
+      ],
+      "reference_irr": -0.10909627421434637,
+      "reference_total_return": -0.28314093598063295,
+      "buy_limit_irr": -0.047815713119541525,
+      "buy_limit_total_return": -0.1313851386333591
+    }
+  ],
+  "historical_checks": {
+    "ni_2023_2025": 224.39536327,
+    "cfo_2023_2025": 282.41858771,
+    "cfo_to_ni": 1.2585758617934744,
+    "normalized_2026_9m": 65.87461515819997,
+    "q3_ex_fx_2026": 27.509771049999998,
+    "q3_ex_fx_2025": 29.038041330000006,
+    "implied_asp_growth_2025": 0.08070757324488675
+  },
+  "pe_cash_checks": {
+    "normal_low": 15.138920310152612,
+    "normal_high": 16.461102512360178,
+    "stronger": 21.046532758176347,
+    "compression": 12.824513891441452
+  },
+  "sensitivity": {
+    "pe_minus_2": 42.71840478197704,
+    "pe_plus_2": 53.34533849841041,
+    "margin_minus_1pp": 45.53994748808638,
+    "margin_plus_1pp": 50.523795792301065,
+    "shift_10pp_base_to_down": 45.56354594846516,
+    "capex_plus_5_payout_minus_6pp": 47.582406008077996,
+    "dividend_tax_20pct": 47.00166257363044,
+    "delay_2years_reference_irr": 0.0625767225907704,
+    "delay_2years_buy_limit_irr": 0.10751257503525469
+  },
+  "reverse": {
+    "reference_r0": {
+      "required_equity": 1340.8487008053314,
+      "required_profit_at_16pe": 81.20600415970821,
+      "required_pe_at_expected_profit": 11.38784404711277
+    },
+    "reference_r0.18": {
+      "required_equity": 2278.218964852526,
+      "required_profit_at_16pe": 139.79164566265786,
+      "required_pe_at_expected_profit": 19.603543806499196
+    },
+    "buy_limit_r0": {
+      "required_equity": 1075.1944966248263,
+      "required_profit_at_16pe": 64.60261639842665,
+      "required_pe_at_expected_profit": 9.059484310222414
+    },
+    "buy_limit_r0.18": {
+      "required_equity": 1841.5426342499998,
+      "required_profit_at_16pe": 112.49937499999999,
+      "required_pe_at_expected_profit": 15.776239098996449
+    }
+  }
+}
