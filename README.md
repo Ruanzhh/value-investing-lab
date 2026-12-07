@@ -56,7 +56,7 @@ AI 在提出组合建议前，先用公开资料回答三组问题。每家公�
 
 ## 从研究到组合决策
 
-你可以向能读取本仓库的 AI Agent（如 Trae 或 Cursor）指定一家公司。AI 完成研究和估值，再由独立的 AI 审查证据与推导。
+你可以向能读取本仓库的 AI Agent（如 Trae 或 Cursor）指定一家公司。AI 完成研究和估值，再由独立的 AI 审查证据与推导。 维护者交办的更新通过核验后，Agent 会同步首页中受影响的内容，并将本次改动直接推送到 `main`。
 
 ```text
 /goal 按照 deep-valuation skill 的准则完成对「公司名」的评估，需要保证 value-investing skill 中的准则都已经深刻理解且对照参考执行，且市场公开信息已充分利用。并调用独立 subagent 使用 valuation-review skill 对评估结果进行复核，直到复核通过。
