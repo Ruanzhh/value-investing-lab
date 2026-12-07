@@ -1,0 +1,301 @@
+{
+  "as_of": "2026-11-19",
+  "terminal_date": "2029-11-19",
+  "currency": "CNY",
+  "reference_price": 32.39,
+  "reference_price_date": "2026-11-18",
+  "issued_shares_100m": 63.25360667,
+  "treasury_shares_100m": 0.034806,
+  "buyback_paid_100m": 0.99994405,
+  "buyback_total_100m": 10,
+  "future_buyback_price": 32,
+  "future_buyback_date": "2027-03-15",
+  "cash_after_tax_yield": 0.015,
+  "buy_fee": 0.0003,
+  "sell_fee": 0.0008,
+  "dividend_tax": 0,
+  "buy_return": 0.18,
+  "sell_return": 0.04,
+  "dividend_dates": [
+    "2026-12-20",
+    "2027-06-15",
+    "2027-12-20",
+    "2028-06-15",
+    "2028-12-20",
+    "2029-06-15"
+  ],
+  "scenarios": [
+    {
+      "id": "normal",
+      "name": "温和修复且估值正常",
+      "probability": 0.45,
+      "revenue": [
+        1240,
+        1290,
+        1340
+      ],
+      "core_margin": [
+        0.119,
+        0.122,
+        0.125
+      ],
+      "net_finance": [
+        8,
+        8,
+        8
+      ],
+      "equity_income": [
+        2,
+        2,
+        2
+      ],
+      "recurring_impairment": [
+        6,
+        6,
+        6
+      ],
+      "other_expense": [
+        2,
+        2,
+        2
+      ],
+      "tax_rate": 0.18,
+      "minority_profit": [
+        2,
+        2,
+        2
+      ],
+      "da": [
+        43,
+        44,
+        45
+      ],
+      "maintenance_capex": [
+        32,
+        33,
+        34
+      ],
+      "growth_capex": [
+        15,
+        16,
+        17
+      ],
+      "working_capital_increase": [
+        4,
+        4,
+        4
+      ],
+      "other_cash_cost": [
+        4,
+        4,
+        4
+      ],
+      "pe": 17,
+      "payout": 0.75
+    },
+    {
+      "id": "compression",
+      "name": "经营正常但估值压缩",
+      "probability": 0.2,
+      "revenue": [
+        1240,
+        1290,
+        1340
+      ],
+      "core_margin": [
+        0.119,
+        0.122,
+        0.125
+      ],
+      "net_finance": [
+        8,
+        8,
+        8
+      ],
+      "equity_income": [
+        2,
+        2,
+        2
+      ],
+      "recurring_impairment": [
+        6,
+        6,
+        6
+      ],
+      "other_expense": [
+        2,
+        2,
+        2
+      ],
+      "tax_rate": 0.18,
+      "minority_profit": [
+        2,
+        2,
+        2
+      ],
+      "da": [
+        43,
+        44,
+        45
+      ],
+      "maintenance_capex": [
+        32,
+        33,
+        34
+      ],
+      "growth_capex": [
+        15,
+        16,
+        17
+      ],
+      "working_capital_increase": [
+        4,
+        4,
+        4
+      ],
+      "other_cash_cost": [
+        4,
+        4,
+        4
+      ],
+      "pe": 13,
+      "payout": 0.75
+    },
+    {
+      "id": "strong",
+      "name": "产品升级与新渠道较强兑现",
+      "probability": 0.2,
+      "revenue": [
+        1260,
+        1340,
+        1430
+      ],
+      "core_margin": [
+        0.123,
+        0.127,
+        0.13
+      ],
+      "net_finance": [
+        8,
+        8,
+        8
+      ],
+      "equity_income": [
+        2,
+        2,
+        2
+      ],
+      "recurring_impairment": [
+        6,
+        6,
+        6
+      ],
+      "other_expense": [
+        2,
+        2,
+        2
+      ],
+      "tax_rate": 0.18,
+      "minority_profit": [
+        2,
+        2,
+        2
+      ],
+      "da": [
+        44,
+        46,
+        48
+      ],
+      "maintenance_capex": [
+        33,
+        34,
+        35
+      ],
+      "growth_capex": [
+        20,
+        22,
+        24
+      ],
+      "working_capital_increase": [
+        5,
+        6,
+        7
+      ],
+      "other_cash_cost": [
+        4,
+        4,
+        4
+      ],
+      "pe": 20,
+      "payout": 0.75
+    },
+    {
+      "id": "adverse",
+      "name": "需求和成本受损且估值压缩",
+      "probability": 0.15,
+      "revenue": [
+        1190,
+        1200,
+        1210
+      ],
+      "core_margin": [
+        0.112,
+        0.108,
+        0.106
+      ],
+      "net_finance": [
+        4,
+        4,
+        4
+      ],
+      "equity_income": [
+        0,
+        0,
+        0
+      ],
+      "recurring_impairment": [
+        9,
+        9,
+        9
+      ],
+      "other_expense": [
+        2,
+        2,
+        2
+      ],
+      "tax_rate": 0.2,
+      "minority_profit": [
+        2,
+        2,
+        2
+      ],
+      "da": [
+        43,
+        43,
+        43
+      ],
+      "maintenance_capex": [
+        33,
+        34,
+        35
+      ],
+      "growth_capex": [
+        8,
+        7,
+        6
+      ],
+      "working_capital_increase": [
+        12,
+        8,
+        6
+      ],
+      "other_cash_cost": [
+        2,
+        2,
+        2
+      ],
+      "pe": 12,
+      "payout": 0.65
+    }
+  ]
+}
