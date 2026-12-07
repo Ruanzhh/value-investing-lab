@@ -35,6 +35,8 @@
   ],
   "buy_price": 24.990113232062527,
   "sell_price": 35.6684647246813,
+  "strict_sell_price": 37.685661187598285,
+  "strict_sell_market_cap": 2383.753989859227,
   "buy_market_cap": 1580.7147930196456,
   "sell_market_cap": 2256.159038217761,
   "reference_market_cap": 2048.7843200413004,

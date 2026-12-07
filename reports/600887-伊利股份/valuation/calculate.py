@@ -67,6 +67,7 @@ def model(inp):
             for j, (d, _) in enumerate(paths[0]['cash'])]
     buy = pv(cash, inp['buy_return'], inp['as_of']) / (1 + inp['buy_fee'])
     sell = pv(cash, inp['sell_return'], inp['as_of']) / (1 - inp['sell_fee'])
+    strict_sell = pv(cash, .02, inp['as_of']) / (1 - inp['sell_fee'])
     for p in paths:
         p['irr_at_reference'] = irr(inp['reference_price'], p['cash'], inp)
         p['irr_at_buy'] = irr(buy, p['cash'], inp)
@@ -80,7 +81,8 @@ def model(inp):
         return (px*(1+inp['buy_fee'])-pv(cash[:-1],r,inp['as_of']))*(1+r)**years(inp['as_of'],inp['terminal_date'])/(1-inp['sell_fee'])
     result = dict(expected_terminal_profit=expected_profit, expected_terminal_value=expected_value,
                   expected_terminal_price=expected_value/n, expected_retained_cash=expected_retention,
-                  expected_cash=cash, buy_price=buy, sell_price=sell,
+                  expected_cash=cash, buy_price=buy, sell_price=sell, strict_sell_price=strict_sell,
+                  strict_sell_market_cap=strict_sell*inp['issued_shares_100m'],
                   buy_market_cap=buy*inp['issued_shares_100m'], sell_market_cap=sell*inp['issued_shares_100m'],
                   reference_market_cap=inp['reference_price']*inp['issued_shares_100m'],
                   reference_irr=irr(inp['reference_price'],cash,inp),

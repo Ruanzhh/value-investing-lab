@@ -91,6 +91,8 @@ def main():
     flows = expected([s.prob for s in states])
     buy = pv(flows, .18) / (1 + BUY_FEE)
     sell = pv(flows, .04) / (1 - SELL_FEE)
+    strict_sell = pv(flows, .02) / (1 - SELL_FEE)
+    print("严格卖出价及等价市值", strict_sell, strict_sell * CURRENT)
     print('期望现金流（末笔扣卖费）', flows)
     for price in (PRICE, buy):
         for s in states:

@@ -28,6 +28,7 @@ for x in I['scenarios']:
 eds=[sum(x['p']*x['dividend_ps'][j] for x in paths) for j in range(3)]
 ev=sum(x['p']*x['terminal_price'] for x in paths); ep=sum(x['p']*x['profit_2029'] for x in paths)
 buy=pv(eds,ev,.18)/(1+bf); sell=pv(eds,ev,.04)/(1-sf)
+strict_sell = pv(eds, ev, .02) / (1-sf)
 for x in paths: x['at_buy']=metrics(buy,x['dividend_ps'],x['terminal_price'])
 # 替代资产处理仅用于敏感性，既去掉利息资本化也计现金，避免双计。
 cash_uplift=0
@@ -59,6 +60,8 @@ sens['all_dividends_tax_20pct']=pv([d*.8 for d in eds],ev,.18)/(1+bf)
 sens['dilution_2pct']=pv([d/1.02 for d in eds],ev/1.02,.18)/(1+bf)
 R={'alternative_retained_cash_value_uplift':cash_uplift,'expected_profit_2029':ep,'expected_value':ev*S,'expected_terminal_price':ev,'expected_dividend_ps':eds,'buy':buy,'buy_equiv_cap':buy*S0,'sell':sell,'sell_equiv_cap':sell*S0,'reference_equiv_cap':I['reference_price']*S0,'at_reference':metrics(I['reference_price'],eds,ev),'at_buy':metrics(buy,eds,ev),'delay_1yr_reference':metrics(I['reference_price'],eds,ev,1),'delay_1yr_buy':metrics(buy,eds,ev,1),'required_value_18pct_reference':required_value(I['reference_price'],.18),'required_value_break_even_reference':required_value(I['reference_price'],0),'required_value_break_even_buy':required_value(buy,0),'sensitivity_buy':sens,'paths':paths}
 assert abs(R['at_buy']['irr']-.18)<1e-9
+R['strict_sell_price'] = strict_sell
+R['strict_sell_market_cap'] = strict_sell * S0
 assert abs(pv(eds,ev,.04)-sell*(1-sf))<1e-9
 (BASE/'results.json').write_text(json.dumps(R,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps(R,ensure_ascii=False,indent=2))

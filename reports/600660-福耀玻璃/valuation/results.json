@@ -41,6 +41,8 @@
   "buy": 48.03187164019372,
   "sell": 69.14318710923827,
   "buy_equivalent_cap": 1253.5086634284978,
+  "strict_sell_price": 73.13537832449694,
+  "strict_sell_market_cap": 1908.645805427289,
   "sell_equivalent_cap": 1804.4598534020033,
   "reference_irr": 0.10362455956225836,
   "paths": [

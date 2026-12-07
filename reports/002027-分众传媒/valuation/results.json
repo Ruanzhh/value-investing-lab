@@ -1,6 +1,8 @@
 {
   "buy_price": 3.784496127231609,
   "sell_price": 5.436420347901662,
+  "strict_sell_price": 5.748490775288573,
+  "strict_sell_market_cap": 830.2085189978617,
   "buy_equity_equivalent": 546.5644893175241,
   "sell_equity_equivalent": 785.1386845888621,
   "reference_equity": 815.9842845190001,

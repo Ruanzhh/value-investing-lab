@@ -115,6 +115,8 @@ def show():
     p, value, end, buy, sell, rate = summary()
     print(f"期望盈利 {p:.3f} 期末价值 {value:.3f} 元/股 {end:.3f} 年化 {rate:.4%}")
     print(f"买价 {buy:.4f} 卖价 {sell:.4f} 等价市值 {buy*OUT:.3f} / {sell*OUT:.3f}")
+    strict_sell = pv(.02, d, end) / (1 - SELL_FEE)
+    print("严格卖出价及等价市值", strict_sell, strict_sell * OUT)
     print("期初独立资产", round(START_ASSETS, 3), "六笔股息", [round(x, 4) for x in d])
     for s in STATES:
         profit, terminal, divs, audit = path(s)

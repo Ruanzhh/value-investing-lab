@@ -99,6 +99,8 @@ def main():
     terminal = value / SHARES
     buy = pv(.18, weighted, terminal) / (1 + BUY_FEE)
     sell = pv(.04, weighted, terminal) / (1 - SELL_FEE)
+    strict_sell = pv(.02, weighted, terminal) / (1 - SELL_FEE)
+    print("严格卖出价及等价市值", strict_sell, strict_sell * SHARES)
     print("归母经营利润、期末股权、额外现金、每股期末、期间股息", avg, value, cash, terminal, weighted)
     print("买卖价格、市值、现价IRR", buy, sell, buy*SHARES, sell*SHARES, irr(QUOTE, weighted, terminal))
     for label, divs, v in results:

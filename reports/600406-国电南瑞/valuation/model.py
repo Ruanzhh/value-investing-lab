@@ -139,7 +139,8 @@ def estimate(states=STATES, **kwargs):
     quote = value / TERMINAL_SHARES
     buy = present_value(.18, divs, quote) / (1 + BUY_FEE)
     sell = present_value(.04, divs, quote) / (1 - SELL_FEE)
-    return dict(profit=mean(row["ledger"][-1][2] for row in rows),
+    strict_sell = present_value(.02, divs, quote) / (1 - SELL_FEE)
+    return dict(strict_sell=strict_sell, profit=mean(row["ledger"][-1][2] for row in rows),
                 operating=mean(row["ledger"][-1][1] for row in rows),
                 surplus=mean(row["ledger"][-1][-1] for row in rows),
                 operating_at_end=mean(row["ledger"][-1][1] / row["bridge"] for row in rows),
@@ -158,6 +159,7 @@ def report():
     print("期望输出", {k: [round(n, 5) for n in v] if isinstance(v, list) else round(v, 5)
                       for k, v in e.items()})
     print("买卖等价市值", e["buy"] * REGISTERED, e["sell"] * REGISTERED)
+    print("严格卖出价及等价市值", e["strict_sell"], e["strict_sell"] * REGISTERED)
     print("存款估计、流动资金合计、储备占收入", DEPOSIT_PROXY, LIQUID, RESERVE_RATIO)
     for s in STATES:
         row = path(s)

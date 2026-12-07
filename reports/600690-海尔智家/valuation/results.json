@@ -247,5 +247,7 @@
         }
       }
     }
-  ]
+  ],
+  "strict_sell_price": 28.09732345598438,
+  "strict_sell_market_cap": 2612.640344617231
 }

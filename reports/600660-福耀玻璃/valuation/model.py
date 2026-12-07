@@ -66,12 +66,14 @@ def aggregate(scenarios=SCENARIOS, tax=DIVIDEND_TAX, delay=0):
     flows = sorted(by_date.items())
     buy = pv(flows,.18)/(1+BUY_FEE)
     sell = pv(flows,.04)/(1-SELL_FEE)
+    strict_sell = pv(flows, .02) / (1-SELL_FEE)
     return dict(expected_operating_profit=sum(p['p']*p['years'][-1]['operating_profit'] for p in paths),
                 expected_total_profit=sum(p['p']*p['years'][-1]['total_profit'] for p in paths),
                 expected_equity=sum(p['p']*p['equity'] for p in paths),
                 expected_incremental_cash=sum(p['p']*p['years'][-1]['incremental_cash'] for p in paths),
                 expected_dividends=[sum(p['p']*p['years'][i]['dividend'] for p in paths) for i in range(3)],
                 flows=flows, buy=buy, sell=sell, buy_equivalent_cap=buy*SHARES,
+                strict_sell_price=strict_sell, strict_sell_market_cap=strict_sell*SHARES,
                 sell_equivalent_cap=sell*SHARES, reference_irr=irr(flows,REFERENCE_PRICE*(1+BUY_FEE)),paths=paths)
 
 def result():

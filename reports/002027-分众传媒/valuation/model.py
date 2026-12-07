@@ -103,6 +103,7 @@ def calculate(data):
     pv = lambda r: sum(c/(1+r)**t for c,t in zip(weighted_payments,times))
     buy = pv(data['buy_return'])/(1+data['buy_fee'])
     sell = pv(data['sell_return'])/(1-data['sell_fee'])
+    strict_sell = pv(.02)/(1-data['sell_fee'])
     for p in paths:
         p['irr_at_buy_limit'] = irr(buy,p['payments'],times,data['buy_fee'])
         p['total_return_at_reference'] = sum(p['payments'])/(data['reference_price']*(1+data['buy_fee']))-1
@@ -114,7 +115,8 @@ def calculate(data):
     # 所有路径PE同时变动一倍，所需额外PE；现金及股数保持各路径口径。
     eps = sum(p['weight']*p['annual'][-1]['profit']/p['shares'] for p in paths)
     needed18 = needed_terminal_price(data['buy_return'],data['reference_price'])
-    return dict(buy_price=buy, sell_price=sell,
+    return dict(buy_price=buy, sell_price=sell, strict_sell_price=strict_sell,
+                strict_sell_market_cap=strict_sell*data['shares'],
                 buy_equity_equivalent=buy*data['shares'],
                 sell_equity_equivalent=sell*data['shares'],
                 reference_equity=data['reference_price']*data['shares'],
