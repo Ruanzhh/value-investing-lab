@@ -19,10 +19,14 @@ def opening(x, s):
     reserve = sum(b[k] for k in ('pledged_deposits', 'operating_buffer', 'nci_cash_buffer',
                                   'after_q3_net_repurchase_cost', 'other_settlement_reserve'))
     debt = sum(b[k] for k in ('short_loans', 'long_loans', 'current_debt_and_leases', 'long_leases'))
-    liquid -= reserve + debt + 2 * x['cb_par_cny_per_tranche'] + shares * x['old_interim_per_share']
-    assets = sum(b[k] for k in ('trade_assets', 'other_equity_assets', 'associates'))
+    liquid -= reserve + debt + 2 * x['cb_par_hkd'] * x['hkd_cny'] + shares * x['old_interim_per_share']
+    assets = sum(b[k] for k in ('trade_assets', 'other_equity_assets', 'associates')) + cxmt_change(x)
     nav = assets * s['nav_fraction'] * b['nav_parent_share'] - b['financial_trading_liability']
     return shares, liquid, nav
+
+
+def cxmt_change(x):
+    return x['cxmt_sep_carrying_proxy'] * (x['cxmt_asof_close'] / x['cxmt_sep_close'] - 1)
 
 
 def path(x, case):
@@ -30,12 +34,12 @@ def path(x, case):
     shares, cash, nav = opening(x, s)
     base_shares = shares
     consumer, other = x['fy26_consumer_sales'], x['fy26_other_sales']
-    prior_total = x['fy26_reported_profit_proxy']
+    prior_total = x['fy26_reported_profit_proxy'] + cxmt_change(x) * (1 - x['income_tax'])
     last_interim = shares * x['old_interim_per_share']
     flows, rows = {}, []
-    # 2026中期总款已从起点拨备，A股如能领款，仅在投资者端恢复其权利。
-    if x['a_old_interim_entitled']:
-        flows['2026-11-27'] = x['old_interim_per_share']
+    initial_spending = (consumer + other) * (1 - 0.0947)
+    previous_buffer = x['balance']['operating_buffer']
+    bond_par = x['cb_par_hkd'] * x['hkd_cny']
     for i in range(3):
         year = 2027 + i
         start_shares, start_cash = shares, cash
@@ -44,15 +48,17 @@ def path(x, case):
         if interim:
             flows[f'{year-1}-11-27'] = interim / shares
         cash -= interim
-        # 2027年五月短券结算，长券的未转股本金全额留作债务；上行按第三期夏季分红前长券转股测算。
+        # 两券的本金已从起点资金池扣除。未转股的长券在首次回售日补付溢价。
         convert = s['cb'][0] if i == 0 else (s['cb'][1] if i == 2 else 0)
         tranche = 0 if i == 0 else 1
         converted_shares = convert * x['cb_shares'][tranche]
-        conversion_cash = convert * x['cb_par_cny_per_tranche']
-        vest = x['a_options_to_vest'] / 3
-        shares += vest + converted_shares
-        proceeds = vest * x['option_price_proxy']
-        cash += proceeds + conversion_cash
+        conversion_cash = convert * bond_par
+        put_premium = (1 - convert) * bond_par * x['long_put_premium'] if i == 2 else 0.
+        vest = x['a_options_to_vest'] if i == 0 else 0.
+        treasury_release = x.get('extra_treasury_shares', 0.) if i == 0 else 0.
+        shares += vest + converted_shares + treasury_release
+        proceeds = vest * x['option_strike']
+        cash += proceeds + conversion_cash - put_premium
         final_dividend = max(0, prior_total * s['payout'] - last_interim)
         flows[f'{year}-07-15'] = final_dividend / shares
         consumer *= (1 + s['volume'][i]) * (1 + s['asp'][i])
@@ -60,18 +66,28 @@ def path(x, case):
         revenue = consumer + other
         operating = revenue * s['margin'][i] * (1 - x['income_tax']) * x['parent_interest']
         reinvest = (s['maint'][i] + s['growth'][i] - s['da'][i] + s['wc'][i] + s['ma'][i]) * x['parent_interest']
-        fcfe = operating - reinvest
+        # 非现金营运资金之外，按经营付现规模另保留可动用现金。
+        required_buffer = x['balance']['operating_buffer'] * revenue * (1 - s['margin'][i]) / initial_spending
+        buffer_increase = required_buffer - previous_buffer
+        previous_buffer = required_buffer
+        fraction = 1.
+        if i == 0:
+            fraction = years(x['asof'], '2027-11-19') / years(x['original_start'], '2027-11-19')
+        fcfe = (operating - reinvest) * fraction - buffer_increase
         # 以期初流动资金计息，七月分红扣约四个月利息；当年净经营现金取半年。
-        financial_income = x['liquid_yield_after_tax'] * (start_cash - interim + .5 * (fcfe + proceeds + conversion_cash) - final_dividend / 3)
+        annual_interest = x['liquid_yield_after_tax'] * (start_cash - interim + .5 * (fcfe + proceeds + conversion_cash - put_premium) - final_dividend / 3)
+        financial_income = fraction * annual_interest
         cash += fcfe + financial_income - final_dividend
-        assert cash > 0 and isclose(cash, start_cash + fcfe + financial_income + proceeds + conversion_cash - interim - final_dividend)
-        assert isclose(shares, start_shares + vest + converted_shares)
-        prior_total = operating + financial_income
+        assert cash > 0 and isclose(cash, start_cash + fcfe + financial_income + proceeds + conversion_cash - put_premium - interim - final_dividend)
+        assert isclose(shares, start_shares + vest + converted_shares + treasury_release)
+        prior_total = operating + annual_interest
         last_interim = min(0.5 * shares, prior_total * s['payout'])
         rows.append(dict(year=year, revenue=revenue, consumer=consumer, other=other,
                          operating=operating, total_recurring=prior_total, fcfe=fcfe, reinvest=reinvest,
                          holders_dividend=interim + final_dividend, retained_liquid=cash,
-                         shares=shares, option_proceeds=proceeds, conversion_cash=conversion_cash))
+                         shares=shares, option_proceeds=proceeds, conversion_cash=conversion_cash,
+                         put_premium=put_premium, required_buffer=required_buffer, buffer_increase=buffer_increase,
+                         period_fraction=fraction, financial_income=financial_income))
     terminal_equity = operating * case['pe'] + cash + nav
     terminal_per_share = terminal_equity / shares
     return dict(**case, rows=rows, opening_cash=opening(x, s)[1], base_shares=base_shares,
@@ -132,7 +148,8 @@ def run(x):
     out = evaluate(x)
     stress = {}
     for name in ('margin_minus_2pp','wc_extra_60','lower_nav_300','all_pe_10max',
-                 'base_ttm_margin','supplier_credit_unwind','downweight_to_40','cb_cash','cb_all_convert','tax20','exclude_old_interim'):
+                 'base_ttm_margin','supplier_credit_unwind','downweight_to_40','cb_cash','cb_all_convert','tax20',
+                 'cxmt_zero','cxmt_146','other_treasury_reissued'):
         y = deepcopy(x)
         for s in y['paths'].values():
             if name == 'margin_minus_2pp':
@@ -147,7 +164,7 @@ def run(x):
             for s in y['paths'].values():
                 s['wc'][0] += 250
         if name == 'lower_nav_300':
-            y['balance']['operating_buffer'] += 300
+            y['balance']['other_settlement_reserve'] += 300
         if name == 'all_pe_10max':
             for c in y['cases']:
                 c['pe'] = min(10,c['pe'])
@@ -156,7 +173,11 @@ def run(x):
                 if c['path']=='down': c['p'] += .15
                 if c['path']=='base': c['p'] *= .40/.55
         if name == 'tax20': y['dividend_tax']=.20
-        if name == 'exclude_old_interim': y['a_old_interim_entitled']=False
+        if name == 'cxmt_zero': y['cxmt_sep_carrying_proxy'] = 0
+        if name == 'cxmt_146': y['cxmt_sep_carrying_proxy'] = 146
+        if name == 'other_treasury_reissued':
+            # 现有期权照常行使；压力情景再将非本轮注销的A股库存无偿释放。
+            y['extra_treasury_shares'] = (213137757 - 148497601) / 1e8
         stress[name]=compact(evaluate(y))
     delayed=evaluate(x,2)
     stress['two_year_delay_no_further_dividends'] = dict(**compact(delayed),irr_at_buy=irr(delayed['net_flows'],out['buy']*(1+x['entry_fee']),x['asof']))
