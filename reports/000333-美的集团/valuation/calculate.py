@@ -125,7 +125,10 @@ def evaluate(x, delay=0):
         c['reference_irr'] = irr(flows, cost, x['asof'])
         c['cumulative'] = sum(flows.values()) / cost - 1
     buy = pv(expected, x['buy_yield'], x['asof']) / (1 + x['entry_fee'])
+    strict_rate = x.get('strict_sell_yield', 0.02)
     sell = pv(expected, x['sell_yield'], x['asof']) / (1 - x['exit_fee'])
+    strict_sell = pv(expected, strict_rate, x['asof']) / (1 - x['exit_fee'])
+    assert isclose(irr(expected, strict_sell * (1 - x['exit_fee']), x['asof']), strict_rate)
     assert isclose(irr(expected, buy * (1 + x['entry_fee']), x['asof']), x['buy_yield'])
     assert isclose(irr(expected, sell * (1 - x['exit_fee']), x['asof']), x['sell_yield'])
     for c in cases:
@@ -136,12 +139,13 @@ def evaluate(x, delay=0):
     weights = {k: sum(c['p'] * c[k] for c in cases) for k in ('operating', 'terminal_equity', 'terminal_per_share')}
     count = cases[0]['base_shares']
     return dict(**weights, buy=buy, sell=sell, buy_cap=buy*count, sell_cap=sell*count,
+                strict_sell=strict_sell, strict_sell_cap=strict_sell * count,
                 reference_irr=irr(expected,x['reference']*(1+x['entry_fee']),x['asof']),
                 net_flows=expected,cases=cases)
 
 
 def compact(o):
-    return {k: o[k] for k in ('buy','sell','reference_irr')}
+    return {k: o[k] for k in ('buy','sell','strict_sell','reference_irr')}
 
 
 def run(x):

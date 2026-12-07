@@ -5,7 +5,7 @@
   "cb_par_hkd": 86.24, "hkd_cny": 0.85616, "long_put_premium": 0.0615, "cb_shares": [0.93922892, 0.78557114],
   "income_tax": 0.18, "parent_interest": 0.985,
   "entry_fee": 0.001, "exit_fee": 0.001, "dividend_tax": 0.0,
-  "buy_yield": 0.18, "sell_yield": 0.04, "liquid_yield_after_tax": 0.015,
+  "buy_yield": 0.18, "sell_yield": 0.04, "strict_sell_yield": 0.02, "liquid_yield_after_tax": 0.015,
   "fy26_consumer_sales": 3250, "fy26_other_sales": 1360,
   "fy26_reported_profit_proxy": 465, "old_interim_per_share": 0.50,
   "cxmt_sep_close": 54.79, "cxmt_asof_close": 39.00, "cxmt_sep_carrying_proxy": 120,
