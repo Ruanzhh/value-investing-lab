@@ -206,16 +206,16 @@ def probability_weighted_forecast(x, cases=None):
                                 'entry_price':buy_price,'entry_equity':buy_price*shares}
     assert isclose(irr(weighted,buy_price,c),target,abs_tol=1e-10)
     # 继续持有的机会成本是现在卖出的净额，不能扣作新买入费用。
-    sell_rate=x['decision_policy']['sell_target_return']
-    sell_pv=price_for_return(weighted,sell_rate,c)*(1+c['entry_fee'])
-    sell_price=sell_pv/(1-c['exit_fee'])
-    weighted['reasonable_sell']={'target_return':sell_rate,'pricing_date':x['research_date'],
-                                'terminal_date':weighted['terminal_date'],
-                                'price':sell_price,'equivalent_market_cap':sell_price*shares,
-                                'net_sale_proceeds':sell_pv,
-                                'return_metric':'irr_of_expected_cashflows_on_net_sale_proceeds'}
-    holding_c=dict(c,entry_fee=0)
-    assert isclose(irr(weighted,sell_price*(1-c['exit_fee']),holding_c),sell_rate,abs_tol=1e-10)
+    holding_c = dict(c, entry_fee=0)
+    for field, rate in (('reasonable_sell', x['decision_policy']['sell_target_return']),
+                        ('strict_sell', x['decision_policy'].get('strict_sell_target_return', 0.02))):
+        proceeds = price_for_return(weighted, rate, holding_c)
+        price_at_rate = proceeds / (1 - c['exit_fee'])
+        weighted[field] = dict(target_return=rate, pricing_date=x['research_date'],
+                          terminal_date=weighted['terminal_date'], price=price_at_rate,
+                          equivalent_market_cap=price_at_rate * shares, net_sale_proceeds=proceeds,
+                          return_metric='irr_of_expected_cashflows_on_net_sale_proceeds')
+        assert abs(irr(weighted, proceeds, holding_c) - rate) < 1e-9
 
     # 期望现金流现值必须等于情景现值的加权和；平均IRR没有这一性质。
     for rate in [0,.12,.15,.20]:
@@ -374,5 +374,7 @@ if __name__=='__main__':
     print(json.dumps({'expected_terminal_equity':round(weighted['terminal_equity']),
                       'expected_terminal_operating_profit':round(weighted['rows'][-1]['parent_operating_net_income']),
                       'irr_of_expected_cashflows':round(weighted['a_irr_of_expected_cashflows'],4),
-                      'reasonable_buy':weighted['reasonable_buy']},
+                      'reasonable_buy':weighted['reasonable_buy'],
+                      'reasonable_sell':weighted['reasonable_sell'],
+                      'strict_sell':weighted['strict_sell']},
                      ensure_ascii=False,indent=2))

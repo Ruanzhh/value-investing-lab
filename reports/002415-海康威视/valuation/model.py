@@ -47,8 +47,12 @@ def calculate():
         scenarios[name] = flows
     buy = pv(expected, .18) / (1 + BUY_FEE)
     sell = pv(expected, .04) / (1 - SELL_FEE)
+    strict_sell = pv(expected, .02) / (1 - SELL_FEE)
     print("期望盈利、价值、期末每股、分配与期末净款",profit,value,value/SHARES,expected)
-    print("行情市值、买卖门槛及市值、行情IRR",QUOTE*SHARES,buy,buy*SHARES,sell,sell*SHARES,irr(QUOTE,expected))
+    print("行情市值、行情IRR", QUOTE * SHARES, irr(QUOTE, expected))
+    print("合理买入价（18%）、等价市值", buy, buy * SHARES)
+    print("参考卖出价（4%）、等价市值", sell, sell * SHARES)
+    print("严格卖出价（2%）、等价市值", strict_sell, strict_sell * SHARES)
     for p in (QUOTE, buy):
         for name, flows in scenarios.items():
             print(p,name,irr(p,flows),sum(flows)/(p*(1+BUY_FEE))-1)

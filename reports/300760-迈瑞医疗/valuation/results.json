@@ -209,6 +209,15 @@
     "net_sale_proceeds": 213.30642062523694,
     "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
   },
+  "strict_sell": {
+    "target_return": 0.02,
+    "pricing_date": "2026-11-17",
+    "terminal_date": "2029-11-17",
+    "price": 225.99700418704768,
+    "equivalent_market_cap": 2738.63041081569,
+    "net_sale_proceeds": 225.81620658369803,
+    "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
+  },
   "required_pe_0": 14.816123588508901,
   "required_pe_0.18": 26.047732689643766,
   "one_year_delay_pv18": 126.68703128690767,

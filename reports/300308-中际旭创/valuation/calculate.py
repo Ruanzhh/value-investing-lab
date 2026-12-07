@@ -95,8 +95,13 @@ def weighted(x):
         z['rows'].append(row)
     c=x['common'];p=x['facts']['reference_price'];shares=x['facts']['registered_shares']-x['facts']['treasury_shares']
     z['buy_price']=pv(z,c['buy_return'],c)/(1+c['entry_fee'])
-    z['sell_price']=pv(z,c['sell_return'],c)/(1-c['exit_fee'])
-    z['buy_equivalent_market_cap']=z['buy_price']*shares;z['sell_equivalent_market_cap']=z['sell_price']*shares
+    z['buy_equivalent_market_cap'] = z['buy_price'] * shares
+    for prefix, rate in (('sell', c['sell_return']), ('strict_sell', c.get('strict_sell_return', 0.02))):
+        net_sale_proceeds = pv(z, rate, c)
+        price = net_sale_proceeds / (1 - c['exit_fee'])
+        z[prefix + '_price'] = price
+        z[prefix + '_equivalent_market_cap'] = price * shares
+        assert isclose(irr(z, net_sale_proceeds, c, entry_fee=0), rate, abs_tol=1e-10)
     z['reference_irr']=irr(z,p,c)
     for v in cases:
         v['reference_irr']=irr(v,p,c)
@@ -105,10 +110,9 @@ def weighted(x):
         v['buy_cumulative_return']=pv(v,0,c)/(z['buy_price']*(1+c['entry_fee']))-1
     for r in [0,.04,.18]:assert isclose(pv(z,r,c),sum(v['probability']*pv(v,r,c) for v in cases),abs_tol=1e-7)
     assert isclose(irr(z,z['buy_price'],c),c['buy_return'],abs_tol=1e-10)
-    assert isclose(irr(z,z['sell_price']*(1-c['exit_fee']),c,entry_fee=0),c['sell_return'],abs_tol=1e-10)
     return z,cases
 
-def concise(z):return {k:z[k] for k in ['buy_price','sell_price','reference_irr','terminal_equity','terminal_operating_profit']}
+def concise(z):return {k:z[k] for k in ['buy_price','sell_price','strict_sell_price','reference_irr','terminal_equity','terminal_operating_profit']}
 
 def stresses(x,z,cases):
     out={}
@@ -225,7 +229,7 @@ def run(x):
     assert all(v['rows'][-1]['cash']>=0 for v in cases)
     f=x['facts'];core_ebit=f['revenue_9m2026']-sum(f['operating_costs_9m2026_ex_finance'])
     reconciliation={'core_ebit_9m':core_ebit,'reported_parent_fraction_9m':f['parent_profit_9m2026']/f['group_profit_9m2026'],'normalized_parent_profit_9m_proxy':(core_ebit-f['revenue_9m2026']*.007-f['interest_expense_9m2026'])*(1-x['common']['tax_rate'])*f['parent_profit_9m2026']/f['group_profit_9m2026'],'cfo_less_capex_9m':f['cfo_9m2026']-f['capex_9m2026'],'q3_cfo':f['cfo_9m2026']-f['cfo_h12026']}
-    return dict(research_date=x['research_date'],currency=x['currency'],amount_unit='亿元',historical_reconciliation=reconciliation,weighted=z,cases=cases,stress=stresses(x,z,cases),policy_review=policy_review(x),uniform_terminal_pe_required=breakeven(x),verification='逐路径现金与股数守恒、同经营不同PE、期望现金流现值线性、18%及4%逆推、回购权益与结算对称、平价换股每股中性、准入权重临界点回代检查通过。')
+    return dict(research_date=x['research_date'],currency=x['currency'],amount_unit='亿元',historical_reconciliation=reconciliation,weighted=z,cases=cases,stress=stresses(x,z,cases),policy_review=policy_review(x),uniform_terminal_pe_required=breakeven(x),verification='逐路径现金与股数守恒、同经营不同PE、期望现金流现值线性、18%、4%及2%逆推、回购权益与结算对称、平价换股每股中性、准入权重临界点回代检查通过。')
 
 if __name__=='__main__':
     x=json.loads((HERE/'inputs.json').read_text());o=run(x)

@@ -142,6 +142,15 @@
       "equivalent_market_cap": 15225.62028416487,
       "net_sale_proceeds": 332.1865569723341,
       "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
+    },
+    "strict_sell": {
+      "target_return": 0.02,
+      "pricing_date": "2026-11-17",
+      "terminal_date": "2029-11-07",
+      "price": 351.88617840572,
+      "equivalent_market_cap": 16112.414960733953,
+      "net_sale_proceeds": 351.53429222731427,
+      "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
     }
   },
   "probability_weight_sensitivities": [

@@ -31,12 +31,16 @@ for r in rows:
  r['irr_at_limit']=irr(r['cashflows'],limit);r['loss_at_limit']=sum(r['cashflows'])/(limit*(1+bf))-1
 out=dict(expected_profit=ep,expected_terminal_value=ev,expected_terminal_price=ev/n,expected_cashflows=ec,irr=irr(ec,price),buy_limit=limit,buy_market_cap=limit*n,reference_market_cap=price*n,scenarios=rows,target_sensitivity={str(r):pv(ec,r)/(1+bf) for r in [.12,.15,.18,.20]},pe_shift_limit_per_turn=sum(s['p']*r['profit'] for s,r in zip(x['scenarios'],rows))/n*(1-sf)/(1.18**t[-1])/(1+bf))
 # 继续持有以立即卖出的净额为机会成本；未来现金流已扣分红税及期末卖出费。
-sell_pv=pv(ec,x['sell_target_return']); sell_price=sell_pv/(1-sf)
-out['reasonable_sell']=dict(target_return=x['sell_target_return'],pricing_date=x['start'],
-                           terminal_date=x['dates'][-1],price=sell_price,
-                           equivalent_market_cap=sell_price*n,net_sale_proceeds=sell_pv,
-                           return_metric='irr_of_expected_cashflows_on_net_sale_proceeds')
-assert abs(irr(ec,sell_price*(1-sf)/(1+bf))-x['sell_target_return'])<1e-9
+for field, rate in (('reasonable_sell', x['sell_target_return']),
+                    ('strict_sell', x.get('strict_sell_target_return', 0.02))):
+    proceeds = pv(ec, rate)
+    price_at_rate = proceeds / (1 - sf)
+    out[field] = dict(target_return=rate, pricing_date=x['start'],
+                      terminal_date=x['dates'][-1], price=price_at_rate,
+                      equivalent_market_cap=price_at_rate * n, net_sale_proceeds=proceeds,
+                      return_metric='irr_of_expected_cashflows_on_net_sale_proceeds')
+    assert abs(irr(ec, proceeds / (1 + bf)) - rate) < 1e-9
+
 # 反推：固定期望分红、非经营资产，统一期末PE
 ed=[sum(r['p']*r['dividends'][i] for r in rows) for i in range(3)]
 net=sum(r['p']*r['bridge'][-1]['closing_surplus'] for r in rows)

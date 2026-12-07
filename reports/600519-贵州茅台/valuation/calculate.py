@@ -57,8 +57,12 @@ def main():
     flows = weighted([f for f,_ in rows])
     metrics = weighted([m for _,m in rows])
     buy, sell = pv(flows,.18)/(1+BUY_FEE), pv(flows,.04)/(1-SELL_FEE)
+    strict_sell = pv(flows, .02) / (1 - SELL_FEE)
     print('weighted revenue, operating, profit, net cash, equity', metrics)
-    print('weighted flows',flows,'buy/sell/mcaps/irr',buy,sell,buy*SHARES,sell*SHARES,irr(flows,PRICE))
+    print('weighted flows', flows, 'reference IRR', irr(flows, PRICE))
+    print("合理买入价（18%）、等价市值", buy, buy * SHARES)
+    print("参考卖出价（4%）、等价市值", sell, sell * SHARES)
+    print("严格卖出价（2%）、等价市值", strict_sell, strict_sell * SHARES)
     for name,(f,m) in zip(SCENARIOS,rows):
         print(name,m,'returns at market / buy',[(irr(f,p),sum(f)/(p*(1+BUY_FEE))-1) for p in (PRICE,buy)])
     print('delayed terminal only',irr(flows,PRICE,TIMES[:-1]+[TIMES[-1]+1]))

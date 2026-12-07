@@ -71,6 +71,7 @@
     "dividend_tax": 0.0,
     "buy_return": 0.18,
     "sell_return": 0.04,
+    "strict_sell_return": 0.02,
     "first_period_fraction": 0.9972602739726028
   },
   "scenarios": {

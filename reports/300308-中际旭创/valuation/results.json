@@ -59,9 +59,11 @@
     "terminal_pre_redemption_profit": 493.9907130221891,
     "redemption_net_value_loss": 7.923479261027065,
     "buy_price": 386.9833758014109,
-    "sell_price": 563.5948991352194,
     "buy_equivalent_market_cap": 4536.4380785984995,
+    "sell_price": 563.5948991352194,
     "sell_equivalent_market_cap": 6606.778278385074,
+    "strict_sell_price": 596.9972841985509,
+    "strict_sell_equivalent_market_cap": 6998.3399344988675,
     "reference_irr": 0.17386005272001215
   },
   "cases": [
@@ -791,6 +793,7 @@
     "gross_margin_-0.03": {
       "buy_price": 348.4389138626291,
       "sell_price": 507.41237736041296,
+      "strict_sell_price": 537.4782159427563,
       "reference_irr": 0.13294918161590152,
       "terminal_equity": 6529.820523710647,
       "terminal_operating_profit": 444.71696695456706
@@ -798,6 +801,7 @@
     "gross_margin_+0.03": {
       "buy_price": 425.52783774019264,
       "sell_price": 619.777420910026,
+      "strict_sell_price": 656.5163524543453,
       "reference_irr": 0.21216487320554822,
       "terminal_equity": 7983.482415589345,
       "terminal_operating_profit": 543.3716696560735
@@ -805,6 +809,7 @@
     "nwc_revenue_ratio_+0.05": {
       "buy_price": 381.7791460195182,
       "sell_price": 555.9818823846886,
+      "strict_sell_price": 588.9281962723194,
       "reference_irr": 0.16849653103035978,
       "terminal_equity": 7155.41555258304,
       "terminal_operating_profit": 494.04431830532025
@@ -812,6 +817,7 @@
     "growth_capex_+50": {
       "buy_price": 380.10164559912045,
       "sell_price": 553.5266355489089,
+      "strict_sell_price": 586.3256647739554,
       "reference_irr": 0.16675699558941492,
       "terminal_equity": 7122.5307940958655,
       "terminal_operating_profit": 494.04431830532025
@@ -819,6 +825,7 @@
     "terahop_profit_share_+0.1": {
       "buy_price": 371.3243221806186,
       "sell_price": 540.7906528446722,
+      "strict_sell_price": 572.8417015767193,
       "reference_irr": 0.1575816290958335,
       "terminal_equity": 6963.372473933536,
       "terminal_operating_profit": 472.84356212872217
@@ -826,6 +833,7 @@
     "opening_parent_cash_adjustment_-100": {
       "buy_price": 381.6245344322526,
       "sell_price": 555.761540461497,
+      "strict_sell_price": 588.6954800451537,
       "reference_irr": 0.16833678977883093,
       "terminal_equity": 7152.780700982845,
       "terminal_operating_profit": 494.04431830532025
@@ -833,6 +841,7 @@
     "opening_parent_cash_adjustment_100": {
       "buy_price": 392.34221717056926,
       "sell_price": 571.4282578089419,
+      "strict_sell_price": 605.2990883519481,
       "reference_irr": 0.179331841684791,
       "terminal_equity": 7360.522238317146,
       "terminal_operating_profit": 494.04431830532025
@@ -840,6 +849,7 @@
     "redemption_cost_multiplier_2": {
       "buy_price": 386.22866561280097,
       "sell_price": 562.4906115729171,
+      "strict_sell_price": 595.8268032028759,
       "reference_irr": 0.17308528936868728,
       "terminal_equity": 7241.908015633062,
       "terminal_operating_profit": 495.78711521723136
@@ -847,6 +857,7 @@
     "capex_funding_fraction_override_1": {
       "buy_price": 380.31203046105935,
       "sell_price": 553.8345498409051,
+      "strict_sell_price": 586.6520483005785,
       "reference_irr": 0.16697544739310832,
       "terminal_equity": 7126.6919818571305,
       "terminal_operating_profit": 494.04431830532025
@@ -854,6 +865,7 @@
     "dividend_tax_0.2": {
       "buy_price": 383.87958741035465,
       "sell_price": 559.5808395079329,
+      "strict_sell_price": 592.8187603601189,
       "reference_irr": 0.17069282141921216,
       "terminal_equity": 7256.651469649995,
       "terminal_operating_profit": 494.04431830532025
@@ -861,6 +873,7 @@
     "award_proceeds_price_proxy_0": {
       "buy_price": 386.6451643835996,
       "sell_price": 563.1000915579165,
+      "strict_sell_price": 596.4728260614121,
       "reference_irr": 0.17351298432031192,
       "terminal_equity": 7250.063101110506,
       "terminal_operating_profit": 494.04431830532025
@@ -868,6 +881,7 @@
     "portfolio_parent_fraction_0.5": {
       "buy_price": 385.7933181942359,
       "sell_price": 561.8548809237975,
+      "strict_sell_price": 595.1531478107584,
       "reference_irr": 0.172637953585549,
       "terminal_equity": 7233.538183403622,
       "terminal_operating_profit": 494.04431830532025
@@ -875,6 +889,7 @@
     "move10pp_normal_to_access": {
       "buy_price": 339.435091652249,
       "sell_price": 494.37976506960916,
+      "strict_sell_price": 523.6848188014086,
       "reference_irr": 0.12299548311418562,
       "terminal_equity": 6369.103443062888,
       "terminal_operating_profit": 430.75302660155324
@@ -882,6 +897,7 @@
     "move10pp_normal_to_upside": {
       "buy_price": 429.89342976666626,
       "sell_price": 626.2750510996864,
+      "strict_sell_price": 663.4192111237619,
       "reference_irr": 0.21633290639450486,
       "terminal_equity": 8078.056806202571,
       "terminal_operating_profit": 532.8599867293649
@@ -889,6 +905,7 @@
     "all_pe_capped10": {
       "buy_price": 303.88597788631057,
       "sell_price": 442.0072693904268,
+      "strict_sell_price": 468.12142361316916,
       "reference_irr": 0.08147388067834604,
       "terminal_equity": 5633.322828301562,
       "terminal_operating_profit": 494.04431830532025
@@ -967,5 +984,5 @@
     "0": 7.4423769450555675,
     "0.18": 13.430406546151215
   },
-  "verification": "逐路径现金与股数守恒、同经营不同PE、期望现金流现值线性、18%及4%逆推、回购权益与结算对称、平价换股每股中性、准入权重临界点回代检查通过。"
+  "verification": "逐路径现金与股数守恒、同经营不同PE、期望现金流现值线性、18%、4%及2%逆推、回购权益与结算对称、平价换股每股中性、准入权重临界点回代检查通过。"
 }
