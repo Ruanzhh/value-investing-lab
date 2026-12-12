@@ -38,6 +38,24 @@ class Discovery(unittest.TestCase):
                 result = d.scan(2025, period, date(2026,12,12), date(2026,12,11), 12)
                 self.assertEqual(result["leads"][0]["screen_pe"], pe)
 
+    def test_all_profiles_preserves_shortlist_and_missing_data(self):
+        def statements(end, _):
+            return {"000001": row(), "000002": row(
+                SECURITY_CODE="000002", SECUCODE="000002.SZ",
+                DEDUCT_BASIC_EPS=None if end.year == 2024 else 1)}
+        with patch.object(d, "dividends", return_value=({}, set())), patch.object(
+                d, "statements", statements), patch.object(
+                d, "quotes", return_value={"000001": (10, 800), "000002": (5, 300)}):
+            args = (2025, date(2026, 9, 30), date(2026, 12, 12), date(2026, 12, 11), 12)
+            normal = d.scan(*args)
+            full = d.scan(*args, all_profiles=True)
+        self.assertNotIn("000002", normal["profiles"])
+        self.assertEqual(full["profiles"]["000002"]["deduct_eps"], [])
+        self.assertEqual(full["profiles"]["000001"]["deduct_eps"], [1, 1, 1])
+        self.assertEqual(len(full["profiles"]), full["quotes"])
+        for field in ("matched", "rankable", "shortlist", "excluded", "by_route", "focus"):
+            self.assertEqual(normal[field], full[field])
+
     def test_disclosures(self):
         data = row(REPORTDATE="2025-12-31", NOTICE_DATE="2026-03-12", UPDATE_DATE="2026-06-12")
         result = dict(count=1, pages=1, data=[data])

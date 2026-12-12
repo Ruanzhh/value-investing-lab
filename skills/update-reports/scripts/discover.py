@@ -222,7 +222,8 @@ def metrics(rows, now, prior, quote, annual, cash, uncertain, extra):
     industry = now["PUBLISHNAME"] or ""
     data = dict(code=now["SECURITY_CODE"], name=now["SECURITY_NAME_ABBR"], industry=industry,
                 close=price, cap_yi=cap/1e8, check_comparative=not comparable,
-                roe=roe, positive_cfo_years=sum(v > 0 for v in ops) if ops else None,
+                roe=roe, deduct_eps=series(rows[-3:], "DEDUCT_BASIC_EPS"),
+                positive_cfo_years=sum(v > 0 for v in ops) if ops else None,
                 profit_yoy_pct=now["SJLTZ"], sales_yoy_pct=now.get("YSTZ"),
                 gross_margin_pct=now.get("XSMLL"), ttm_pe=pe, median_profit_pe=normal,
                 screen_pe=max(pe, normal) if pe and normal else None,
@@ -384,7 +385,8 @@ def crosscheck(indices, pool, leads, reasons, summary, tracked):
     return checks
 
 
-def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), reported=(), retired=()):
+def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), reported=(), retired=(),
+         all_profiles=False):
     if not (period <= close <= as_of and math.isfinite(roe) and
             (period == date(year, 12, 31) or (period.year == year + 1 and
              (period.month, period.day) in ((3, 31), (6, 30), (9, 30))))):
@@ -435,7 +437,7 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), re
         if passed:
             leads.append(x)
         classify(x, passed)
-        if x["routes"] or code in requested:
+        if all_profiles or x["routes"] or code in requested:
             pool[code] = x
         if not x["routes"]:
             reasons[code] = ("证券或多元金融待专项核查" if re.search("证券|多元金融", x["industry"])
@@ -478,7 +480,9 @@ if __name__ == "__main__":
         parser.add_argument("--"+name, type=date.fromisoformat, required=True)
     parser.add_argument("--roe", type=float, default=12.)
     parser.add_argument("--include", nargs="*", default=[], help="定向补查公开代码，不占观察名额")
-    parser.add_argument("--brief", action="store_true", help="仅输出覆盖、补查、核查名单及点名公司")
+    detail = parser.add_mutually_exclusive_group()
+    detail.add_argument("--all-profiles", action="store_true", help="保留全部有效报价的财务明细，不改变常规排序")
+    detail.add_argument("--brief", action="store_true", help="仅输出覆盖、补查、核查名单及点名公司")
     parser.add_argument("--indices", nargs="+", choices=INDEX_SIZE, help="中证指数样本交叉检查，需 xlrd")
     args = parser.parse_args()
     args.indices = args.indices or ()

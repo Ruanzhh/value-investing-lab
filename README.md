@@ -85,7 +85,7 @@ AI 负责查证、估算和跟踪。投资者决定资金期限、风险边界�
 - **算力。** [浪潮信息](https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-29/641b9429-ac3e-4a77-bda1-4fdb1491a276.PDF#page=2)前三季收入增长 7.18%，工业富联增长 55.88%，两者滚动市盈率接近。工业富联的优势能否变成现金仍待验证。[易方达科讯三季报](https://dataclouds.cninfo.com.cn/sjother2/fund/2026/20261027/605650de6511cbd177840cba85ec87b8.pdf#page=8)同时列示工业富联和中际旭创，只用来发现共同风险。机构因[毛利与费用下调当年盈利预期](https://quote.cfi.cn/ybdata.aspx?id=20261102000675)，需核对新品放量的利润含量。
 - **能源与红利。** [陕西煤业](https://static.cninfo.com.cn/finalpage/2026-10-28/1225627982.PDF#page=2)五年归母中位数对应约 12.75 倍，略高于中国海油。若煤价回落后仍能提高每股现金，或油价下行显著削弱海油分红，重新比较。[长江电力](https://static.cninfo.com.cn/finalpage/2026-07-10/1225416894.PDF#page=1)近一年每股派息 1 元，按收盘价约 3.26%。等[来水](https://static.cninfo.com.cn/finalpage/2026-10-13/1225600572.PDF#page=1)、债务下降和分配增长能共同支持回报，或价格要求明显降低时重看。
 
-[本轮退出及重看条件](CHANGELOG.md#2026-12-12-研究池调整)
+[第二轮挖掘](CHANGELOG.md#discovery-dec12)从常规名单外补查了现金回报和增长。4 家待深估，暂不占用研究池名额。[本轮退出及重看条件](CHANGELOG.md#2026-12-12-研究池调整)
 
 </details>
 
