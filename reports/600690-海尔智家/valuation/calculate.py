@@ -2,6 +2,7 @@
 from pathlib import Path
 from datetime import date
 import json
+from math import isclose, isfinite
 BASE = Path(__file__).resolve().parent
 I = json.loads((BASE / 'inputs.json').read_text())
 def years(d): return (date.fromisoformat(d)-date.fromisoformat(I['as_of'])).days/365.0
@@ -10,12 +11,34 @@ S=I['terminal_shares']/1e8; S0=I['current_shares']/1e8
 bf,sf,tax=I['buy_fee'],I['sell_fee'],I['dividend_tax']
 def pv(ds,v,r,delay=0): return sum(d/(1+r)**t for d,t in zip(ds,ts))+v*(1-sf)/(1+r)**(T+delay)
 def irr(price,ds,v,delay=0):
- lo,hi=-0.95,5.0
- for _ in range(160):
-  m=(lo+hi)/2
-  if pv(ds,v,m,delay)>price*(1+bf):lo=m
-  else:hi=m
- return (lo+hi)/2
+    cost = price * (1 + bf)
+    flows = [*ds, v * (1 - sf)]
+    if not (isfinite(cost) and cost > 0 and len(ds) == len(ts) and min(*ts, T + delay) > 0
+            and any(flows) and all(isfinite(x) and x >= 0 for x in flows)):
+        raise ValueError("IRR 需要正成本和非负、非全零的未来现金流")
+    lo, hi = -.95, 5.
+    for _ in range(64):
+        if pv(ds, v, lo, delay) < cost:
+            lo = (lo - 1) / 2
+            if lo == -1:
+                raise ValueError("IRR 过于接近 -100%")
+        elif pv(ds, v, hi, delay) > cost:
+            hi *= 2
+        else:
+            break
+    else:
+        raise ValueError("未能确定 IRR 求解区间")
+    for _ in range(160):
+        mid = (lo + hi) / 2
+        if pv(ds, v, mid, delay) > cost:
+            lo = mid
+        else:
+            hi = mid
+    result = (lo + hi) / 2
+    if not isclose(pv(ds, v, result, delay), cost, rel_tol=1e-9):
+        raise ValueError("IRR 回代未通过")
+    return result
+
 def metrics(price,ds,v,delay=0):
  return {'irr':irr(price,ds,v,delay),'total_return':(sum(ds)+v*(1-sf))/(price*(1+bf))-1}
 assert abs(sum(s['p'] for s in I['scenarios'])-1)<1e-10

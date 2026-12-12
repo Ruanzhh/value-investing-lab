@@ -2,7 +2,7 @@
 from copy import deepcopy
 from datetime import date
 import json
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -100,15 +100,31 @@ def pv(flows, rate, asof):
 
 
 def irr(flows, cost, asof):
+    if not (isfinite(cost) and cost > 0 and any(flows.values())
+            and all(isfinite(v) and v >= 0 and years(asof, d) > 0 for d, v in flows.items())):
+        raise ValueError("IRR 需要正成本和非负、非全零的未来现金流")
     lo, hi = -.90, 5.
-    assert pv(flows, lo, asof) > cost > pv(flows, hi, asof)
+    for _ in range(64):
+        if pv(flows, lo, asof) < cost:
+            lo = (lo - 1) / 2
+            if lo == -1:
+                raise ValueError("IRR 过于接近 -100%")
+        elif pv(flows, hi, asof) > cost:
+            hi *= 2
+        else:
+            break
+    else:
+        raise ValueError("未能确定 IRR 求解区间")
     for _ in range(80):
         mid = (lo + hi) / 2
         if pv(flows, mid, asof) > cost:
             lo = mid
         else:
             hi = mid
-    return (lo + hi) / 2
+    result = (lo + hi) / 2
+    if not isclose(pv(flows, result, asof), cost, rel_tol=1e-9):
+        raise ValueError("IRR 回代未通过")
+    return result
 
 
 def evaluate(x, delay=0):

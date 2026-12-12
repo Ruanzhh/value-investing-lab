@@ -19,18 +19,11 @@
 
 ## AI 如何判断投资价值
 
-AI 在提出组合建议前，先用公开资料回答三组问题。每家公司的主报告都保留当时的证据、估值假设和改变判断的条件，供日后复核。
+研究围绕七个问题展开。客户为何付钱？竞争者为何拿不走利润？增长需要多少资本？管理层怎样使用留存利润？什么会造成永久损失？市场为什么这样定价？判断出错后，价格还留有多少保护？
 
-- **01 · 看懂生意**
-  谁付钱，为什么选它？优势能持续多久，增长需要多少投入？
-- **02 · 算清价值**
-  利润能否成为股东现金？从经营假设推导未来价值与买入条件。
-- **03 · 接受挑战**
-  最强反方解释是什么？哪些证据出现后，必须改变判断？
-
-新研究和重估先从经营事实独立估算，再对照[市场预期和第三方判断](skills/deep-valuation/SKILL.md#市场预期与第三方判断)，算出不同判断对每股现金和回报的影响。独立复核时，审查者先提交自己的估算，再看原报告核对差异。后续披露用来[检验当时的预测](skills/value-investing/references/quantitative-principles.md#历史检验与概率依据)。既有报告的复核方式与资料覆盖以各自附录为准。
-
-研究还会检验竞争对手如何回应，以及[期末倍数需要多高的再投资回报](skills/value-investing/references/quantitative-principles.md#用再投入检验期末倍数)。[事前记录与核验](skills/update-reports/SKILL.md#事前记录与核验)把本方预测、同期外部预测和简单历史基准留在公司证据附录，披露后用同一实绩评分。首个[古井贡酒样本](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)尚待年报核验。
+1. [独立估算](skills/deep-valuation/SKILL.md#先独立估算再看市场)从生意推导股东现金，检验[资本配置](skills/value-investing/references/company-quality.md#留下来的利润去了哪里)、[永久损失](skills/value-investing/references/quantitative-principles.md#先单独判断永久损失)和[期末倍数](skills/value-investing/references/quantitative-principles.md#用再投入检验期末倍数)，再对照旧估值、市场价格和第三方判断。
+2. 独立审查者先交自己的估算，再看原报告。批量重估还要[核对可比企业](skills/valuation-review/SKILL.md#跨企业核对)，解释相似风险为何得到不同处理。
+3. [事前固定预测](skills/update-reports/SKILL.md#事前记录与核验)，披露后与外部预测和简单基准比较。首个[古井贡酒样本](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)尚待核验。既有研究按各自附录披露的覆盖范围和实际复核方式理解。
 
 > **方法与基建**：[`value-investing`](skills/value-investing/SKILL.md) 维护投资理念与[量化原则](skills/value-investing/references/quantitative-principles.md)；[`deep-valuation`](skills/deep-valuation/SKILL.md) 指导取证、挑战与报告产出；[`valuation-review`](skills/valuation-review/SKILL.md) 审查已有研究的证据、分歧与估值推导；[`portfolio-decision`](skills/portfolio-decision/SKILL.md) 根据已有研究、个人持仓与可投资现金形成组合建议。
 
@@ -103,9 +96,7 @@ reports/<代码>-<中文公司名>/
 
 ## 如何观察投资收益
 
-观察从 AI 给出组合方案的那天开始。先记下它在当时的价格下选择买什么、持有多少、留下多少现金，以及做出这些选择的理由。若实际执行与方案有出入，分别记录按原方案模拟的表现和实际成交后的表现。
-
-在相同的起止日期内，将持仓和现金一起计入组合，纳入分红、扣除交易费用，并剔除追加或提取资金的影响。把组合收益与同期基准放在一起，也看期间的最大回撤。回看某次决策时，既能核对企业盈利是否符合预期，也能判断买入价格和仓位对收益的影响。
+在私人方案里同时记下选中和放弃的机会、当时的限制和可行替代方案。按[决策复盘](skills/portfolio-decision/references/calculation-principles.md#决策复盘)在同一时间段比较原方案模拟、实际成交与基准的税费后表现和回撤。比较放弃的机会时，说明当时资金从哪里来，避免把同一笔钱可以做的多项选择一起算成错失收益。
 
 上表的 18%、4% 和 2% 是反推估值时使用的年化回报门槛。当前 README 展示的是研究时点的估值，尚无可据此核验的组合收益记录。
 
