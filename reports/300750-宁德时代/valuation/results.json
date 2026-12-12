@@ -35,153 +35,153 @@
       {
         "date": "2027-11-07",
         "years_from_research": 0.9034907597535934,
-        "revenue": 6742.7,
-        "parent_operating_net_income": 547.7516220020669,
-        "parent_operating_fcfe": -107.81025784259876,
-        "dividend": 273.0910824646742,
-        "dividend_per_share": 6.031037112031647
+        "revenue": 6826.5,
+        "parent_operating_net_income": 565.3585909201128,
+        "parent_operating_fcfe": -100.75630518823274,
+        "dividend": 307.02399692360007,
+        "dividend_per_share": 6.780423231029691
       },
       {
         "date": "2028-11-07",
         "years_from_research": 1.9055441478439425,
-        "revenue": 7612.5,
-        "parent_operating_net_income": 641.300488472067,
-        "parent_operating_fcfe": 75.81208802180387,
-        "dividend": 344.3144227240174,
-        "dividend_per_share": 7.603957781832432
+        "revenue": 7653.2,
+        "parent_operating_net_income": 660.6564423601128,
+        "parent_operating_fcfe": 90.45986940974204,
+        "dividend": 275.92213327044055,
+        "dividend_per_share": 6.093559008834457
       },
       {
         "date": "2029-11-07",
         "years_from_research": 2.9048596851471595,
-        "revenue": 8432.5,
-        "parent_operating_net_income": 746.725934822067,
-        "parent_operating_fcfe": 239.0158872603106,
-        "dividend": 394.81540612175496,
-        "dividend_per_share": 8.71923881670565
+        "revenue": 8509.0,
+        "parent_operating_net_income": 775.7911975201129,
+        "parent_operating_fcfe": 249.30829788187967,
+        "dividend": 317.6692976778362,
+        "dividend_per_share": 7.015517703313829
       }
     ],
-    "terminal_equity": 15611.727986146776,
-    "terminal_per_share": 344.7747543333779,
-    "terminal_operating_equity": 13579.378756514629,
-    "terminal_nonoperating_assets": 2032.349229632146,
-    "a_irr_of_expected_cashflows": 0.22394096807200914,
-    "holding_irr": 0.22480591380179826,
-    "probability_weighted_a_scenario_irr": 0.18391113112496124,
-    "a_expected_cumulative_return": 0.7757962367651459,
+    "terminal_equity": 16039.757886902025,
+    "terminal_per_share": 354.2275134393002,
+    "terminal_operating_equity": 13846.138878247282,
+    "terminal_nonoperating_assets": 2193.6190086547417,
+    "a_irr_of_expected_cashflows": 0.23205440083504436,
+    "holding_irr": 0.23292523496917406,
+    "probability_weighted_a_scenario_irr": 0.19384131751657252,
+    "a_expected_cumulative_return": 0.8095831950788326,
     "cases": [
       {
         "scenario": "base",
-        "probability": 0.35,
-        "representative_pe": 20,
-        "terminal_equity": 18830.719082110405,
-        "a_scenario_irr": 0.30435409594101104,
-        "cumulative_return": 1.129715267959194
+        "probability": 0.45,
+        "representative_pe": 17.355767256998178,
+        "terminal_equity": 16494.728152279633,
+        "a_scenario_irr": 0.244896354304723,
+        "cumulative_return": 0.8629181355142295
       },
       {
         "scenario": "base",
-        "probability": 0.25,
-        "representative_pe": 15,
-        "terminal_equity": 14667.162622548927,
-        "a_scenario_irr": 0.20210326543161072,
-        "cumulative_return": 0.6849847576626431
+        "probability": 0.15,
+        "representative_pe": 13.415372706134573,
+        "terminal_equity": 13276.981551146228,
+        "a_scenario_irr": 0.15922580359462268,
+        "cumulative_return": 0.5192143568274445
       },
       {
         "scenario": "downside",
-        "probability": 0.25,
-        "representative_pe": 10,
-        "terminal_equity": 4687.941376352801,
-        "a_scenario_irr": -0.1876483354261797,
-        "cumulative_return": -0.4431430397599204
+        "probability": 0.2,
+        "representative_pe": 10.223504712387404,
+        "terminal_equity": 4713.849581760638,
+        "a_scenario_irr": -0.19183191288030627,
+        "cumulative_return": -0.4516774419341999
       },
       {
         "scenario": "upside",
-        "probability": 0.075,
-        "representative_pe": 20,
-        "terminal_equity": 25005.681022270608,
-        "a_scenario_irr": 0.44111275528746174,
-        "cumulative_return": 1.825739912487979
+        "probability": 0.1,
+        "representative_pe": 17.355767256998178,
+        "terminal_equity": 22071.844411511825,
+        "a_scenario_irr": 0.3788840734022635,
+        "cumulative_return": 1.4911721697155271
       },
       {
         "scenario": "upside",
-        "probability": 0.075,
-        "representative_pe": 25,
-        "terminal_equity": 30756.98974683209,
-        "a_scenario_irr": 0.5425334453025334,
-        "cumulative_return": 2.4400662675619835
+        "probability": 0.1,
+        "representative_pe": 28.42562675940149,
+        "terminal_equity": 34756.28628200946,
+        "a_scenario_irr": 0.6023206277608868,
+        "cumulative_return": 2.8460615198860038
       }
     ],
     "price_return_relationship": [
       {
         "target_return": 0.12,
-        "entry_price": 265.3952917876047,
-        "entry_equity": 12135.919859150632
+        "entry_price": 270.4182854873335,
+        "entry_equity": 12365.609875813445
       },
       {
         "target_return": 0.15,
-        "entry_price": 246.2050261884702,
-        "entry_equity": 11258.392892420212
+        "entry_price": 250.86062630989525,
+        "entry_equity": 11471.282840803633
       },
       {
         "target_return": 0.18,
-        "entry_price": 228.8605257263359,
-        "entry_equity": 10465.268545007451
+        "entry_price": 233.18497844972217,
+        "entry_equity": 10663.015880057019
       },
       {
         "target_return": 0.2,
-        "entry_price": 218.21381067567395,
-        "entry_equity": 9978.418609774046
+        "entry_price": 222.3354517312171,
+        "entry_equity": 10166.89183098811
       }
     ],
     "reasonable_buy": {
       "target_return": 0.18,
       "return_metric": "irr_of_expected_cashflows",
       "source": "用户指定的默认目标年化；后续研究沿用，除非用户另行指定",
-      "entry_price": 228.8605257263359,
-      "entry_equity": 10465.268545007451,
-      "downside_cumulative_return": -0.49793934619667
+      "entry_price": 233.18497844972217,
+      "entry_equity": 10663.015880057019,
+      "downside_cumulative_return": -0.5148020366342255
     },
     "reasonable_sell": {
       "target_return": 0.04,
       "pricing_date": "2026-12-12",
       "terminal_date": "2029-11-07",
-      "price": 328.32782015261466,
-      "equivalent_market_cap": 15013.680484168453,
-      "net_sale_proceeds": 327.99949233246207,
+      "price": 334.56190424634434,
+      "equivalent_market_cap": 15298.75089535441,
+      "net_sale_proceeds": 334.227342342098,
       "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
     },
     "strict_sell": {
       "target_return": 0.02,
       "pricing_date": "2026-12-12",
       "terminal_date": "2029-11-07",
-      "price": 347.00141872922677,
-      "equivalent_market_cap": 15867.581449333573,
-      "net_sale_proceeds": 346.65441731049754,
+      "price": 353.5965830024674,
+      "equivalent_market_cap": 16169.1632315079,
+      "net_sale_proceeds": 353.24298641946496,
       "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
     }
   },
   "probability_weight_sensitivities": [
     {
       "move_10pp_from_base_to": "downside",
-      "terminal_equity": 14370.93173471941,
-      "a_irr_of_expected_cashflows": 0.18943943068814917
+      "terminal_equity": 14942.11369487846,
+      "a_irr_of_expected_cashflows": 0.20194699348875622
     },
     {
       "move_10pp_from_base_to": "upside",
-      "terminal_equity": 16690.271135539264,
-      "a_irr_of_expected_cashflows": 0.25205698729297155
+      "terminal_equity": 17312.13527137846,
+      "a_irr_of_expected_cashflows": 0.2644036887545872
     }
   ],
   "scenarios": {
     "base": {
       "pe_range": [
-        15,
-        20
+        13.415372706134573,
+        17.355767256998178
       ],
       "bounds": [
         {
           "research_date": "2026-12-12",
           "scenario": "base",
-          "terminal_pe": 15,
+          "terminal_pe": 13.415372706134573,
           "bridge": {
             "opening_debt": 1915.58282,
             "debt_repaid": 0,
@@ -195,25 +195,25 @@
             {
               "date": "2027-11-07",
               "years_from_research": 0.9034907597535934,
-              "revenue": 6960.0,
-              "group_nopat": 662.0351999999999,
+              "revenue": 6917.5,
+              "group_nopat": 657.9925999999999,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 627.4780859271999,
-              "parent_operating_net_income": 583.554619912296,
-              "group_cash_reserve": 716.581079241837,
-              "parent_cash_reserve_change": 108.42040369490837,
+              "group_operating_net_income": 623.4354859271999,
+              "parent_operating_net_income": 579.7950019122959,
+              "group_cash_reserve": 712.2054045481906,
+              "parent_cash_reserve_change": 104.35102622981725,
               "period_fraction": 0.9041095890410958,
               "group_net_reinvestment": 590,
-              "parent_operating_fcfe": -76.90800760981891,
+              "parent_operating_fcfe": -76.2377368296593,
               "financial_cash_income": 52.369625846712495,
-              "dividend": 289.9834767193256,
-              "dividend_per_share": 6.404094539397667,
+              "dividend": 324.3239969236,
+              "dividend_per_share": 7.162482363449894,
               "buyback": 131.8951414591,
               "private_fund_call": 24.90907,
               "employee_proceeds": 12.8028485412,
               "employee_transfer_shares": 0.08081586,
-              "cash": 1655.1629117587684,
+              "cash": 1621.4926623346537,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -221,25 +221,25 @@
             {
               "date": "2028-11-07",
               "years_from_research": 1.9055441478439425,
-              "revenue": 7930.0,
-              "group_nopat": 793.3172,
+              "revenue": 7792.0,
+              "group_nopat": 779.51168,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 758.7600859272,
-              "parent_operating_net_income": 705.646879912296,
-              "group_cash_reserve": 816.4494193085872,
-              "parent_cash_reserve_change": 92.87755626207769,
+              "group_operating_net_income": 744.9545659272,
+              "parent_operating_net_income": 692.807746312296,
+              "group_cash_reserve": 802.2413461856886,
+              "parent_cash_reserve_change": 83.73342572287315,
               "period_fraction": 1,
               "group_net_reinvestment": 510,
-              "parent_operating_fcfe": 138.46932365021829,
-              "financial_cash_income": 49.25169707517537,
-              "dividend": 377.44928849373565,
-              "dividend_per_share": 8.335719519915578,
+              "parent_operating_fcfe": 134.7743205894228,
+              "financial_cash_income": 48.57829208669307,
+              "dividend": 286.97354190696507,
+              "dividend_per_share": 6.337622106851318,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1465.4346439904264,
+              "cash": 1517.8717331038044,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -247,43 +247,43 @@
             {
               "date": "2029-11-07",
               "years_from_research": 2.9048596851471595,
-              "revenue": 8860.0,
-              "group_nopat": 929.9456,
+              "revenue": 8695.0,
+              "group_nopat": 912.6272,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 895.3884859272,
-              "parent_operating_net_income": 832.711291912296,
-              "group_cash_reserve": 912.1994773107291,
-              "parent_cash_reserve_change": 89.047553941992,
+              "group_operating_net_income": 878.0700859272,
+              "parent_operating_net_income": 816.6051799122961,
+              "group_cash_reserve": 895.2115637942201,
+              "parent_cash_reserve_change": 86.46230237593427,
               "period_fraction": 1,
               "group_net_reinvestment": 480,
-              "parent_operating_fcfe": 297.263737970304,
-              "financial_cash_income": 45.45713171980853,
-              "dividend": 439.0842118160523,
-              "dividend_per_share": 9.696886302072226,
+              "parent_operating_fcfe": 283.7428775363618,
+              "financial_cash_income": 46.505873502076085,
+              "dividend": 333.6237172795451,
+              "dividend_per_share": 7.367860576799193,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1369.0713018644865,
+              "cash": 1514.4967668626973,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
             }
           ],
-          "terminal_operating_equity": 12490.66937868444,
-          "terminal_nonoperating_assets": 2176.4932438644864,
-          "terminal_equity": 14667.162622548927,
-          "terminal_per_share": 323.91464893855897,
+          "terminal_operating_equity": 10955.062842283529,
+          "terminal_nonoperating_assets": 2321.9187088626973,
+          "terminal_equity": 13276.981551146228,
+          "terminal_per_share": 293.2134134445067,
           "terminal_date": "2029-11-07",
           "terminal_years": 2.9048596851471595,
-          "a_annual_return": 0.20210326543161072,
-          "a_cumulative_return": 0.6849847576626431
+          "a_annual_return": 0.15922580359462268,
+          "a_cumulative_return": 0.5192143568274445
         },
         {
           "research_date": "2026-12-12",
           "scenario": "base",
-          "terminal_pe": 20,
+          "terminal_pe": 17.355767256998178,
           "bridge": {
             "opening_debt": 1915.58282,
             "debt_repaid": 0,
@@ -297,25 +297,25 @@
             {
               "date": "2027-11-07",
               "years_from_research": 0.9034907597535934,
-              "revenue": 6960.0,
-              "group_nopat": 662.0351999999999,
+              "revenue": 6917.5,
+              "group_nopat": 657.9925999999999,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 627.4780859271999,
-              "parent_operating_net_income": 583.554619912296,
-              "group_cash_reserve": 716.581079241837,
-              "parent_cash_reserve_change": 108.42040369490837,
+              "group_operating_net_income": 623.4354859271999,
+              "parent_operating_net_income": 579.7950019122959,
+              "group_cash_reserve": 712.2054045481906,
+              "parent_cash_reserve_change": 104.35102622981725,
               "period_fraction": 0.9041095890410958,
               "group_net_reinvestment": 590,
-              "parent_operating_fcfe": -76.90800760981891,
+              "parent_operating_fcfe": -76.2377368296593,
               "financial_cash_income": 52.369625846712495,
-              "dividend": 289.9834767193256,
-              "dividend_per_share": 6.404094539397667,
+              "dividend": 324.3239969236,
+              "dividend_per_share": 7.162482363449894,
               "buyback": 131.8951414591,
               "private_fund_call": 24.90907,
               "employee_proceeds": 12.8028485412,
               "employee_transfer_shares": 0.08081586,
-              "cash": 1655.1629117587684,
+              "cash": 1621.4926623346537,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -323,25 +323,25 @@
             {
               "date": "2028-11-07",
               "years_from_research": 1.9055441478439425,
-              "revenue": 7930.0,
-              "group_nopat": 793.3172,
+              "revenue": 7792.0,
+              "group_nopat": 779.51168,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 758.7600859272,
-              "parent_operating_net_income": 705.646879912296,
-              "group_cash_reserve": 816.4494193085872,
-              "parent_cash_reserve_change": 92.87755626207769,
+              "group_operating_net_income": 744.9545659272,
+              "parent_operating_net_income": 692.807746312296,
+              "group_cash_reserve": 802.2413461856886,
+              "parent_cash_reserve_change": 83.73342572287315,
               "period_fraction": 1,
               "group_net_reinvestment": 510,
-              "parent_operating_fcfe": 138.46932365021829,
-              "financial_cash_income": 49.25169707517537,
-              "dividend": 377.44928849373565,
-              "dividend_per_share": 8.335719519915578,
+              "parent_operating_fcfe": 134.7743205894228,
+              "financial_cash_income": 48.57829208669307,
+              "dividend": 286.97354190696507,
+              "dividend_per_share": 6.337622106851318,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1465.4346439904264,
+              "cash": 1517.8717331038044,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -349,51 +349,50 @@
             {
               "date": "2029-11-07",
               "years_from_research": 2.9048596851471595,
-              "revenue": 8860.0,
-              "group_nopat": 929.9456,
+              "revenue": 8695.0,
+              "group_nopat": 912.6272,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 895.3884859272,
-              "parent_operating_net_income": 832.711291912296,
-              "group_cash_reserve": 912.1994773107291,
-              "parent_cash_reserve_change": 89.047553941992,
+              "group_operating_net_income": 878.0700859272,
+              "parent_operating_net_income": 816.6051799122961,
+              "group_cash_reserve": 895.2115637942201,
+              "parent_cash_reserve_change": 86.46230237593427,
               "period_fraction": 1,
               "group_net_reinvestment": 480,
-              "parent_operating_fcfe": 297.263737970304,
-              "financial_cash_income": 45.45713171980853,
-              "dividend": 439.0842118160523,
-              "dividend_per_share": 9.696886302072226,
+              "parent_operating_fcfe": 283.7428775363618,
+              "financial_cash_income": 46.505873502076085,
+              "dividend": 333.6237172795451,
+              "dividend_per_share": 7.367860576799193,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1369.0713018644865,
+              "cash": 1514.4967668626973,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
             }
           ],
-          "terminal_operating_equity": 16654.22583824592,
-          "terminal_nonoperating_assets": 2176.4932438644864,
-          "terminal_equity": 18830.719082110405,
-          "terminal_per_share": 415.8640575352405,
+          "terminal_operating_equity": 14172.809443416934,
+          "terminal_nonoperating_assets": 2321.9187088626973,
+          "terminal_equity": 16494.728152279633,
+          "terminal_per_share": 364.2752327957834,
           "terminal_date": "2029-11-07",
           "terminal_years": 2.9048596851471595,
-          "a_annual_return": 0.30435409594101104,
-          "a_cumulative_return": 1.129715267959194
+          "a_annual_return": 0.244896354304723,
+          "a_cumulative_return": 0.8629181355142295
         }
       ]
     },
     "downside": {
       "pe_range": [
-        10,
-        12
+        10.223504712387404
       ],
       "bounds": [
         {
           "research_date": "2026-12-12",
           "scenario": "downside",
-          "terminal_pe": 10,
+          "terminal_pe": 10.223504712387404,
           "bridge": {
             "opening_debt": 1915.58282,
             "debt_repaid": 0,
@@ -407,25 +406,25 @@
             {
               "date": "2027-11-07",
               "years_from_research": 0.9034907597535934,
-              "revenue": 5600.0,
-              "group_nopat": 422.46400000000006,
+              "revenue": 5680.0,
+              "group_nopat": 428.49920000000003,
               "group_interest_expense": 67.0453987,
               "group_aftertax_interest": 54.97722693400001,
-              "group_operating_net_income": 367.48677306600007,
-              "parent_operating_net_income": 341.76269895138006,
-              "group_cash_reserve": 576.559489045156,
-              "parent_cash_reserve_change": -21.79967518800487,
+              "group_operating_net_income": 373.52197306600004,
+              "parent_operating_net_income": 347.37543495138004,
+              "group_cash_reserve": 584.7960531743727,
+              "parent_cash_reserve_change": -14.139670547833415,
               "period_fraction": 0.9041095890410958,
               "group_net_reinvestment": 640,
-              "parent_operating_fcfe": -207.33541891074742,
+              "parent_operating_fcfe": -209.9208951125627,
               "financial_cash_income": 46.709806717726195,
-              "dividend": 177.85037000811707,
-              "dividend_per_share": 3.9277085587233103,
+              "dividend": 194.57399692360002,
+              "dividend_per_share": 4.297038870298373,
               "buyback": 131.8951414591,
               "private_fund_call": 24.90907,
               "employee_proceeds": 12.8028485412,
               "employee_transfer_shares": 0.08081586,
-              "cash": 1631.208788040062,
+              "cash": 1611.8996849227638,
               "portfolio": 484.4531652,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -433,25 +432,25 @@
             {
               "date": "2028-11-07",
               "years_from_research": 1.9055441478439425,
-              "revenue": 5880.0,
-              "group_nopat": 395.3712,
+              "revenue": 5735.0,
+              "group_nopat": 385.6214,
               "group_interest_expense": 67.0453987,
               "group_aftertax_interest": 54.97722693400001,
-              "group_operating_net_income": 340.393973066,
-              "parent_operating_net_income": 316.56639495138,
-              "group_cash_reserve": 605.3874634974139,
-              "parent_cash_reserve_change": 26.810016240599825,
+              "group_operating_net_income": 330.644173066,
+              "parent_operating_net_income": 307.49908095138005,
+              "group_cash_reserve": 590.458691013209,
+              "parent_cash_reserve_change": 5.266253190117762,
               "period_fraction": 1,
               "group_net_reinvestment": 460,
-              "parent_operating_fcfe": -138.04362128921983,
-              "financial_cash_income": 42.313239064801245,
-              "dividend": 179.4398170080906,
-              "dividend_per_share": 3.96281045131509,
+              "parent_operating_fcfe": -125.56717223873777,
+              "financial_cash_income": 41.92705700245528,
+              "dividend": 119.71179362356861,
+              "dividend_per_share": 2.6437563012882657,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1356.0385888075527,
+              "cash": 1408.5477760629126,
               "portfolio": 484.4531652,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -459,153 +458,51 @@
             {
               "date": "2029-11-07",
               "years_from_research": 2.9048596851471595,
-              "revenue": 6028.0,
-              "group_nopat": 375.66495999999995,
+              "revenue": 5770.0,
+              "group_nopat": 359.58639999999997,
               "group_interest_expense": 67.0453987,
               "group_aftertax_interest": 54.97722693400001,
-              "group_operating_net_income": 320.68773306599996,
-              "parent_operating_net_income": 298.23959175138,
-              "group_cash_reserve": 620.6251071364644,
-              "parent_cash_reserve_change": 14.171008584316942,
+              "group_operating_net_income": 304.609173066,
+              "parent_operating_net_income": 283.28653095138,
+              "group_cash_reserve": 594.0621878197412,
+              "parent_cash_reserve_change": 3.351252030074978,
               "period_fraction": 1,
               "group_net_reinvestment": 310,
-              "parent_operating_fcfe": -4.231416832936974,
-              "financial_cash_income": 36.80983508015105,
-              "dividend": 167.52471341576552,
-              "dividend_per_share": 3.6996732177208376,
+              "parent_operating_fcfe": -8.364721078694995,
+              "financial_cash_income": 37.86001882525825,
+              "dividend": 104.8278413861506,
+              "dividend_per_share": 2.3150539961546435,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1221.0922936390014,
+              "cash": 1333.2152324233252,
               "portfolio": 484.4531652,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
             }
           ],
-          "terminal_operating_equity": 2982.3959175137998,
-          "terminal_nonoperating_assets": 1705.5454588390014,
-          "terminal_equity": 4687.941376352801,
-          "terminal_per_share": 103.530104918273,
+          "terminal_operating_equity": 2896.1811841373133,
+          "terminal_nonoperating_assets": 1817.6683976233253,
+          "terminal_equity": 4713.849581760638,
+          "terminal_per_share": 104.102270610798,
           "terminal_date": "2029-11-07",
           "terminal_years": 2.9048596851471595,
-          "a_annual_return": -0.1876483354261797,
-          "a_cumulative_return": -0.4431430397599204
-        },
-        {
-          "research_date": "2026-12-12",
-          "scenario": "downside",
-          "terminal_pe": 12,
-          "bridge": {
-            "opening_debt": 1915.58282,
-            "debt_repaid": 0,
-            "continuing_debt": 1915.58282,
-            "group_cash_after_reserves": 2310.49569,
-            "parent_cash": 2113.6861331591003,
-            "parent_portfolio": 469.5077232,
-            "initial_shares": 45.72771347
-          },
-          "rows": [
-            {
-              "date": "2027-11-07",
-              "years_from_research": 0.9034907597535934,
-              "revenue": 5600.0,
-              "group_nopat": 422.46400000000006,
-              "group_interest_expense": 67.0453987,
-              "group_aftertax_interest": 54.97722693400001,
-              "group_operating_net_income": 367.48677306600007,
-              "parent_operating_net_income": 341.76269895138006,
-              "group_cash_reserve": 576.559489045156,
-              "parent_cash_reserve_change": -21.79967518800487,
-              "period_fraction": 0.9041095890410958,
-              "group_net_reinvestment": 640,
-              "parent_operating_fcfe": -207.33541891074742,
-              "financial_cash_income": 46.709806717726195,
-              "dividend": 177.85037000811707,
-              "dividend_per_share": 3.9277085587233103,
-              "buyback": 131.8951414591,
-              "private_fund_call": 24.90907,
-              "employee_proceeds": 12.8028485412,
-              "employee_transfer_shares": 0.08081586,
-              "cash": 1631.208788040062,
-              "portfolio": 484.4531652,
-              "portfolio_sale": 0,
-              "shares": 45.2809487641636
-            },
-            {
-              "date": "2028-11-07",
-              "years_from_research": 1.9055441478439425,
-              "revenue": 5880.0,
-              "group_nopat": 395.3712,
-              "group_interest_expense": 67.0453987,
-              "group_aftertax_interest": 54.97722693400001,
-              "group_operating_net_income": 340.393973066,
-              "parent_operating_net_income": 316.56639495138,
-              "group_cash_reserve": 605.3874634974139,
-              "parent_cash_reserve_change": 26.810016240599825,
-              "period_fraction": 1,
-              "group_net_reinvestment": 460,
-              "parent_operating_fcfe": -138.04362128921983,
-              "financial_cash_income": 42.313239064801245,
-              "dividend": 179.4398170080906,
-              "dividend_per_share": 3.96281045131509,
-              "buyback": 0,
-              "private_fund_call": 0,
-              "employee_proceeds": 0.0,
-              "employee_transfer_shares": 0,
-              "cash": 1356.0385888075527,
-              "portfolio": 484.4531652,
-              "portfolio_sale": 0,
-              "shares": 45.2809487641636
-            },
-            {
-              "date": "2029-11-07",
-              "years_from_research": 2.9048596851471595,
-              "revenue": 6028.0,
-              "group_nopat": 375.66495999999995,
-              "group_interest_expense": 67.0453987,
-              "group_aftertax_interest": 54.97722693400001,
-              "group_operating_net_income": 320.68773306599996,
-              "parent_operating_net_income": 298.23959175138,
-              "group_cash_reserve": 620.6251071364644,
-              "parent_cash_reserve_change": 14.171008584316942,
-              "period_fraction": 1,
-              "group_net_reinvestment": 310,
-              "parent_operating_fcfe": -4.231416832936974,
-              "financial_cash_income": 36.80983508015105,
-              "dividend": 167.52471341576552,
-              "dividend_per_share": 3.6996732177208376,
-              "buyback": 0,
-              "private_fund_call": 0,
-              "employee_proceeds": 0.0,
-              "employee_transfer_shares": 0,
-              "cash": 1221.0922936390014,
-              "portfolio": 484.4531652,
-              "portfolio_sale": 0,
-              "shares": 45.2809487641636
-            }
-          ],
-          "terminal_operating_equity": 3578.8751010165597,
-          "terminal_nonoperating_assets": 1705.5454588390014,
-          "terminal_equity": 5284.420559855561,
-          "terminal_per_share": 116.7029557480866,
-          "terminal_date": "2029-11-07",
-          "terminal_years": 2.9048596851471595,
-          "a_annual_return": -0.15545739201487457,
-          "a_cumulative_return": -0.3794300832438
+          "a_annual_return": -0.19183191288030627,
+          "a_cumulative_return": -0.4516774419341999
         }
       ]
     },
     "upside": {
       "pe_range": [
-        20,
-        25
+        17.355767256998178,
+        28.42562675940149
       ],
       "bounds": [
         {
           "research_date": "2026-12-12",
           "scenario": "upside",
-          "terminal_pe": 20,
+          "terminal_pe": 17.355767256998178,
           "bridge": {
             "opening_debt": 1915.58282,
             "debt_repaid": 0,
@@ -619,25 +516,25 @@
             {
               "date": "2027-11-07",
               "years_from_research": 0.9034907597535934,
-              "revenue": 7778.0,
-              "group_nopat": 838.70174,
+              "revenue": 7700.0,
+              "group_nopat": 830.2909999999999,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 804.1446259272,
-              "parent_operating_net_income": 747.854502112296,
-              "group_cash_reserve": 800.7999474630757,
-              "parent_cash_reserve_change": 186.74395114066039,
+              "group_operating_net_income": 795.7338859271999,
+              "parent_operating_net_income": 740.0325139122959,
+              "group_cash_reserve": 792.7692974370897,
+              "parent_cash_reserve_change": 179.2754466164934,
               "period_fraction": 0.9041095890410958,
               "group_net_reinvestment": 660,
-              "parent_operating_fcfe": -65.54399032680375,
+              "parent_operating_fcfe": -65.14742033962311,
               "financial_cash_income": 52.369625846712495,
-              "dividend": 364.2560262069969,
-              "dividend_per_share": 8.044354991414792,
+              "dividend": 367.5739969236,
+              "dividend_per_share": 8.1176301945004,
               "buyback": 131.8951414591,
               "private_fund_call": 24.90907,
               "employee_proceeds": 12.8028485412,
               "employee_transfer_shares": 0.08081586,
-              "cash": 1592.2543795541121,
+              "cash": 1589.3329788246897,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -645,25 +542,25 @@
             {
               "date": "2028-11-07",
               "years_from_research": 1.9055441478439425,
-              "revenue": 9230.0,
-              "group_nopat": 1029.3296,
+              "revenue": 9155.0,
+              "group_nopat": 1020.9656000000001,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 994.7724859272,
-              "parent_operating_net_income": 925.1384119122961,
-              "group_cash_reserve": 950.2935864083555,
-              "parent_cash_reserve_change": 139.02908421911025,
+              "group_operating_net_income": 986.4084859272001,
+              "parent_operating_net_income": 917.3598919122961,
+              "group_cash_reserve": 942.571807537215,
+              "parent_cash_reserve_change": 139.3163343931166,
               "period_fraction": 1,
               "group_net_reinvestment": 650,
-              "parent_operating_fcfe": 181.60932769318578,
-              "financial_cash_income": 47.993526431082245,
-              "dividend": 486.5659691716892,
-              "dividend_per_share": 10.745489713695418,
+              "parent_operating_fcfe": 173.54355751917953,
+              "financial_cash_income": 47.935098416493794,
+              "dividend": 398.97824700773896,
+              "dividend_per_share": 8.811172422330065,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1335.291264506691,
+              "cash": 1411.833387752624,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -671,43 +568,43 @@
             {
               "date": "2029-11-07",
               "years_from_research": 2.9048596851471595,
-              "revenue": 10730.0,
-              "group_nopat": 1271.3976999999998,
+              "revenue": 10690.0,
+              "group_nopat": 1266.6580999999999,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 1236.8405859271998,
-              "parent_operating_net_income": 1150.2617449122959,
-              "group_cash_reserve": 1104.7291638311651,
-              "parent_cash_reserve_change": 143.62508700321294,
+              "group_operating_net_income": 1232.1009859271999,
+              "parent_operating_net_income": 1145.853916912296,
+              "group_cash_reserve": 1100.610881766557,
+              "parent_cash_reserve_change": 146.97633903328804,
               "period_fraction": 1,
               "group_net_reinvestment": 640,
-              "parent_operating_fcfe": 411.4366579090829,
-              "financial_cash_income": 42.85426413013382,
-              "dividend": 596.5580045212148,
-              "dividend_per_share": 13.174591540214033,
+              "parent_operating_fcfe": 403.6775778790079,
+              "financial_cash_income": 44.38510659505248,
+              "dividend": 482.64749516439497,
+              "dividend_per_share": 10.658952790016924,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1193.024182024693,
+              "cash": 1377.2485770622895,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
             }
           ],
-          "terminal_operating_equity": 23005.234898245915,
-          "terminal_nonoperating_assets": 2000.4461240246928,
-          "terminal_equity": 25005.681022270608,
-          "terminal_per_share": 552.2340345054936,
+          "terminal_operating_equity": 19887.173892449537,
+          "terminal_nonoperating_assets": 2184.6705190622897,
+          "terminal_equity": 22071.844411511825,
+          "terminal_per_share": 487.44218073849197,
           "terminal_date": "2029-11-07",
           "terminal_years": 2.9048596851471595,
-          "a_annual_return": 0.44111275528746174,
-          "a_cumulative_return": 1.825739912487979
+          "a_annual_return": 0.3788840734022635,
+          "a_cumulative_return": 1.4911721697155271
         },
         {
           "research_date": "2026-12-12",
           "scenario": "upside",
-          "terminal_pe": 25,
+          "terminal_pe": 28.42562675940149,
           "bridge": {
             "opening_debt": 1915.58282,
             "debt_repaid": 0,
@@ -721,25 +618,25 @@
             {
               "date": "2027-11-07",
               "years_from_research": 0.9034907597535934,
-              "revenue": 7778.0,
-              "group_nopat": 838.70174,
+              "revenue": 7700.0,
+              "group_nopat": 830.2909999999999,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 804.1446259272,
-              "parent_operating_net_income": 747.854502112296,
-              "group_cash_reserve": 800.7999474630757,
-              "parent_cash_reserve_change": 186.74395114066039,
+              "group_operating_net_income": 795.7338859271999,
+              "parent_operating_net_income": 740.0325139122959,
+              "group_cash_reserve": 792.7692974370897,
+              "parent_cash_reserve_change": 179.2754466164934,
               "period_fraction": 0.9041095890410958,
               "group_net_reinvestment": 660,
-              "parent_operating_fcfe": -65.54399032680375,
+              "parent_operating_fcfe": -65.14742033962311,
               "financial_cash_income": 52.369625846712495,
-              "dividend": 364.2560262069969,
-              "dividend_per_share": 8.044354991414792,
+              "dividend": 367.5739969236,
+              "dividend_per_share": 8.1176301945004,
               "buyback": 131.8951414591,
               "private_fund_call": 24.90907,
               "employee_proceeds": 12.8028485412,
               "employee_transfer_shares": 0.08081586,
-              "cash": 1592.2543795541121,
+              "cash": 1589.3329788246897,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -747,25 +644,25 @@
             {
               "date": "2028-11-07",
               "years_from_research": 1.9055441478439425,
-              "revenue": 9230.0,
-              "group_nopat": 1029.3296,
+              "revenue": 9155.0,
+              "group_nopat": 1020.9656000000001,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 994.7724859272,
-              "parent_operating_net_income": 925.1384119122961,
-              "group_cash_reserve": 950.2935864083555,
-              "parent_cash_reserve_change": 139.02908421911025,
+              "group_operating_net_income": 986.4084859272001,
+              "parent_operating_net_income": 917.3598919122961,
+              "group_cash_reserve": 942.571807537215,
+              "parent_cash_reserve_change": 139.3163343931166,
               "period_fraction": 1,
               "group_net_reinvestment": 650,
-              "parent_operating_fcfe": 181.60932769318578,
-              "financial_cash_income": 47.993526431082245,
-              "dividend": 486.5659691716892,
-              "dividend_per_share": 10.745489713695418,
+              "parent_operating_fcfe": 173.54355751917953,
+              "financial_cash_income": 47.935098416493794,
+              "dividend": 398.97824700773896,
+              "dividend_per_share": 8.811172422330065,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1335.291264506691,
+              "cash": 1411.833387752624,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
@@ -773,38 +670,38 @@
             {
               "date": "2029-11-07",
               "years_from_research": 2.9048596851471595,
-              "revenue": 10730.0,
-              "group_nopat": 1271.3976999999998,
+              "revenue": 10690.0,
+              "group_nopat": 1266.6580999999999,
               "group_interest_expense": 42.14282204,
               "group_aftertax_interest": 34.557114072800005,
-              "group_operating_net_income": 1236.8405859271998,
-              "parent_operating_net_income": 1150.2617449122959,
-              "group_cash_reserve": 1104.7291638311651,
-              "parent_cash_reserve_change": 143.62508700321294,
+              "group_operating_net_income": 1232.1009859271999,
+              "parent_operating_net_income": 1145.853916912296,
+              "group_cash_reserve": 1100.610881766557,
+              "parent_cash_reserve_change": 146.97633903328804,
               "period_fraction": 1,
               "group_net_reinvestment": 640,
-              "parent_operating_fcfe": 411.4366579090829,
-              "financial_cash_income": 42.85426413013382,
-              "dividend": 596.5580045212148,
-              "dividend_per_share": 13.174591540214033,
+              "parent_operating_fcfe": 403.6775778790079,
+              "financial_cash_income": 44.38510659505248,
+              "dividend": 482.64749516439497,
+              "dividend_per_share": 10.658952790016924,
               "buyback": 0,
               "private_fund_call": 0,
               "employee_proceeds": 0.0,
               "employee_transfer_shares": 0,
-              "cash": 1193.024182024693,
+              "cash": 1377.2485770622895,
               "portfolio": 807.4219420000001,
               "portfolio_sale": 0,
               "shares": 45.2809487641636
             }
           ],
-          "terminal_operating_equity": 28756.543622807396,
-          "terminal_nonoperating_assets": 2000.4461240246928,
-          "terminal_equity": 30756.98974683209,
-          "terminal_per_share": 679.2479085856498,
+          "terminal_operating_equity": 32571.61576294717,
+          "terminal_nonoperating_assets": 2184.6705190622897,
+          "terminal_equity": 34756.28628200946,
+          "terminal_per_share": 767.569744685129,
           "terminal_date": "2029-11-07",
           "terminal_years": 2.9048596851471595,
-          "a_annual_return": 0.5425334453025334,
-          "a_cumulative_return": 2.4400662675619835
+          "a_annual_return": 0.6023206277608868,
+          "a_cumulative_return": 2.8460615198860038
         }
       ]
     }
@@ -814,18 +711,18 @@
       "illustrative_target_return": 0.12,
       "bounds": [
         {
-          "terminal_pe": 15,
-          "entry_price": 252.0446808843265,
-          "entry_equity": 11525.426949116068,
-          "downside_annual_return": -0.24301615307415653,
-          "downside_cumulative_return": -0.5441210472175323
+          "terminal_pe": 13.415372706134573,
+          "entry_price": 227.40082924747068,
+          "entry_equity": 10398.519962668735,
+          "downside_annual_return": -0.21904775095788304,
+          "downside_cumulative_return": -0.5024605802638882
         },
         {
-          "terminal_pe": 20,
-          "entry_price": 318.06975557635565,
-          "entry_equity": 14544.602646468526,
-          "downside_annual_return": -0.30251638315764506,
-          "downside_cumulative_return": -0.6387526221481478
+          "terminal_pe": 17.355767256998178,
+          "entry_price": 278.4273883306235,
+          "entry_equity": 12731.847835783172,
+          "downside_annual_return": -0.2727282181437721,
+          "downside_cumulative_return": -0.5936431494413685
         }
       ]
     },
@@ -833,18 +730,18 @@
       "illustrative_target_return": 0.15,
       "bounds": [
         {
-          "terminal_pe": 15,
-          "entry_price": 233.8726990986058,
-          "entry_equity": 10694.463772836572,
-          "downside_annual_return": -0.2227822311737508,
-          "downside_cumulative_return": -0.5086991101620933
+          "terminal_pe": 13.415372706134573,
+          "entry_price": 211.04483594768104,
+          "entry_equity": 9650.597787538714,
+          "downside_annual_return": -0.19823191236131138,
+          "downside_cumulative_return": -0.46390123158784446
         },
         {
-          "terminal_pe": 20,
-          "entry_price": 295.01779656416244,
-          "entry_equity": 13490.48926983677,
-          "downside_annual_return": -0.2838240095974863,
-          "downside_cumulative_return": -0.6105256478961316
+          "terminal_pe": 17.355767256998178,
+          "entry_price": 258.2999726215063,
+          "entry_equity": 11811.467137345084,
+          "downside_annual_return": -0.253291779509338,
+          "downside_cumulative_return": -0.5619787509730576
         }
       ]
     },
@@ -852,18 +749,18 @@
       "illustrative_target_return": 0.18,
       "bounds": [
         {
-          "terminal_pe": 15,
-          "entry_price": 217.4467559378206,
-          "entry_equity": 9943.342950505681,
-          "downside_annual_return": -0.20255160763492125,
-          "downside_cumulative_return": -0.4715862065617825
+          "terminal_pe": 13.415372706134573,
+          "entry_price": 196.2600519806809,
+          "entry_equity": 8974.523422579883,
+          "downside_annual_return": -0.17742320795204153,
+          "downside_cumulative_return": -0.4235155066481162
         },
         {
-          "terminal_pe": 20,
-          "entry_price": 274.18464919500263,
-          "entry_equity": 12537.837076261547,
-          "downside_annual_return": -0.2651315390828827,
-          "downside_cumulative_return": -0.5809325375680723
+          "terminal_pe": 17.355767256998178,
+          "entry_price": 240.1091422853183,
+          "entry_equity": 10979.642059950496,
+          "downside_annual_return": -0.23385858808615073,
+          "downside_cumulative_return": -0.5287939661337281
         }
       ]
     },
@@ -871,98 +768,98 @@
       "illustrative_target_return": 0.2,
       "bounds": [
         {
-          "terminal_pe": 15,
-          "entry_price": 207.36296076200082,
-          "entry_equity": 9482.234054015626,
-          "downside_annual_return": -0.1890663962345654,
-          "downside_cumulative_return": -0.44589012061890976
+          "terminal_pe": 13.415372706134573,
+          "entry_price": 187.1835625915466,
+          "entry_equity": 8559.476316480053,
+          "downside_annual_return": -0.16355476390389972,
+          "downside_cumulative_return": -0.39556190156407056
         },
         {
-          "terminal_pe": 20,
-          "entry_price": 261.39731200824923,
-          "entry_equity": 11953.10138534141,
-          "downside_annual_return": -0.25266985345307325,
-          "downside_cumulative_return": -0.5604321089104698
+          "terminal_pe": 17.355767256998178,
+          "entry_price": 228.94325812006048,
+          "entry_equity": 10469.051708202376,
+          "downside_annual_return": -0.22090496494105,
+          "downside_cumulative_return": -0.5058125862262132
         }
       ]
     }
   ],
   "a_required_terminal_pe_at_base_profit": {
-    "0": 7.298878289170123,
-    "0.12": 11.538839138197584,
-    "0.15": 12.748576726522098,
-    "0.18": 14.021222387701659,
-    "0.2": 14.905341626353675
+    "0": 7.462835814657915,
+    "0.12": 11.78900443254267,
+    "0.15": 13.023057473635877,
+    "0.18": 14.321183339202891,
+    "0.2": 15.222951057051635
   },
-  "a_required_terminal_pe_at_downside_profit_for_break_even": 23.910609834839445,
-  "downside_break_even_equity": 5254.199567933865,
+  "a_required_terminal_pe_at_downside_profit_for_break_even": 25.150417947974255,
+  "downside_break_even_equity": 5173.673588340577,
   "base_two_year_delay_a_annual_return": [
-    0.11830877187720124,
-    0.17450057900780724
+    0.09357118055491032,
+    0.14141598974955716
   ],
   "base_dividend_tax_20pct_a_annual_return": [
-    0.19510752318321634,
-    0.2978699563277588
+    0.15292460978455147,
+    0.23895421054477917
   ],
   "sensitivities": {
     "repay_debt_at_start": {
       "terminal_equity_range": [
-        13780.163062000001,
-        18104.410102
+        12193.629589673099,
+        15538.013048313514
       ],
       "a_return_range": [
-        0.16423449888093067,
-        0.2747402820847592
+        0.11763890513879505,
+        0.2110658211274158
       ]
     },
     "half_old_provisions": {
       "terminal_equity_range": [
-        15165.47428539873,
-        19329.030744960208
+        13780.883374571955,
+        16998.62997570536
       ],
       "a_return_range": [
-        0.21569021389306975,
-        0.3160150528840019
+        0.1737218894293714,
+        0.25755907051627613
       ]
     },
     "no_remaining_buyback": {
       "terminal_equity_range": [
-        14801.708856351357,
-        18965.265315912835
+        13413.018200047143,
+        16630.764801180547
       ],
       "a_return_range": [
-        0.2008193182335568,
-        0.30213891144655924
+        0.15836894537330382,
+        0.2432001318254461
       ]
     },
     "no_employee_transfer": {
       "terminal_equity_range": [
-        14654.10243675205,
-        18817.65889631353
+        13263.776693160833,
+        16481.52329429424
       ],
       "a_return_range": [
-        0.2025081766391913,
-        0.3048732258766297
+        0.15957912310975841,
+        0.24535125985076311
       ]
     },
     "parent_portfolio_0": {
       "terminal_equity_range": [
-        13861.704264954878,
-        18025.26072451636
+        12462.487399506294,
+        15680.2340006397
       ],
       "a_return_range": [
-        0.1795143715744688,
-        0.28508612650308784
+        0.1350304766136411,
+        0.22389089841771892
       ]
     },
     "parent_portfolio_1500": {
       "terminal_equity_range": [
-        15405.68849783159,
-        19569.24495739307
+        14023.792358410405,
+        17241.53895954381
       ],
       "a_return_range": [
-        0.22213974682080184,
-        0.3215685029707268
+        0.1805886578937611,
+        0.2635769177767694
       ]
     }
   },
@@ -972,23 +869,23 @@
       "by_pe": [
         {
           "pe": 12,
-          "terminal_equity": 11071.961760957245,
-          "a_annual_return": 0.09402945612302516
+          "terminal_equity": 10998.188506812305,
+          "a_annual_return": 0.08810554989561747
         },
         {
           "pe": 15,
-          "terminal_equity": 13322.901636694132,
-          "a_annual_return": 0.16166782104136435
+          "terminal_equity": 13205.413546549193,
+          "a_annual_return": 0.1552632386574121
         },
         {
           "pe": 20,
-          "terminal_equity": 17074.468096255612,
-          "a_annual_return": 0.2598905363074181
+          "terminal_equity": 16884.121946110674,
+          "a_annual_return": 0.252809757071745
         },
         {
           "pe": 25,
-          "terminal_equity": 20826.034555817092,
-          "a_annual_return": 0.3451795761082176
+          "terminal_equity": 20562.830345672155,
+          "a_annual_return": 0.33752607468115914
         }
       ]
     },
@@ -997,23 +894,23 @@
       "by_pe": [
         {
           "pe": 12,
-          "terminal_equity": 12169.02874681204,
-          "a_annual_return": 0.1316189451573656
+          "terminal_equity": 12121.180867810252,
+          "a_annual_return": 0.12523997138806864
         },
         {
           "pe": 15,
-          "terminal_equity": 14667.162622548927,
-          "a_annual_return": 0.20210326543161072
+          "terminal_equity": 14570.99640754714,
+          "a_annual_return": 0.1951154635997122
         },
         {
           "pe": 20,
-          "terminal_equity": 18830.719082110405,
-          "a_annual_return": 0.30435409594101104
+          "terminal_equity": 18654.02230710862,
+          "a_annual_return": 0.29653533559980183
         },
         {
           "pe": 25,
-          "terminal_equity": 22994.275541671886,
-          "a_annual_return": 0.39306477898225023
+          "terminal_equity": 22737.048206670097,
+          "a_annual_return": 0.3845615844554021
         }
       ]
     },
@@ -1022,165 +919,295 @@
       "by_pe": [
         {
           "pe": 12,
-          "terminal_equity": 13266.095732666834,
-          "a_annual_return": 0.1671393180191506
+          "terminal_equity": 13244.173228808195,
+          "a_annual_return": 0.16019589290519753
         },
         {
           "pe": 15,
-          "terminal_equity": 16011.42360840372,
-          "a_annual_return": 0.2402702957853392
+          "terminal_equity": 15936.579268545083,
+          "a_annual_return": 0.23260249106316888
         },
         {
           "pe": 20,
-          "terminal_equity": 20586.970067965198,
-          "a_annual_return": 0.34627098304847015
+          "terminal_equity": 20423.922668106563,
+          "a_annual_return": 0.33763289227045756
         },
         {
           "pe": 25,
-          "terminal_equity": 25162.516527526677,
-          "a_annual_return": 0.4381700940281429
+          "terminal_equity": 24911.266067668046,
+          "a_annual_return": 0.42874705157263804
         }
       ]
     }
   ],
-  "revision_comparison": [
-    {
-      "step": "11月25日原模型",
-      "buy": 227.20114549040804,
-      "sell": 327.78395079216045,
-      "terminal_equity": 15601.614715998445,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.1796956014752219
+  "challenges": {
+    "path_checks": {
+      "normal": {
+        "pe": 17.355767256998178,
+        "value": 364.2752327957834,
+        "buy": 240.1091422853183,
+        "irr_at_buy": 0.1922482464529448,
+        "cum_at_buy": 0.648453217859772,
+        "distributions": [
+          7.162482363449894,
+          6.337622106851318,
+          7.367860576799193
+        ]
+      },
+      "normal_compressed": {
+        "pe": 13.415372706134573,
+        "value": 293.2134134445067,
+        "buy": 196.2600519806809,
+        "irr_at_buy": 0.11009001266672402,
+        "cum_at_buy": 0.34431768492053316,
+        "distributions": [
+          7.162482363449894,
+          6.337622106851318,
+          7.367860576799193
+        ]
+      },
+      "impaired": {
+        "pe": 10.223504712387404,
+        "value": 104.102270610798,
+        "buy": 71.29002428020203,
+        "irr_at_buy": -0.22592545347021836,
+        "cum_at_buy": -0.5148020366342255,
+        "distributions": [
+          4.297038870298373,
+          2.6437563012882657,
+          2.3150539961546435
+        ]
+      },
+      "strong_normal_pe": {
+        "pe": 17.355767256998178,
+        "value": 487.44218073849197,
+        "buy": 320.767124266777,
+        "irr_at_buy": 0.3204749157703005,
+        "cum_at_buy": 1.2043806977469322,
+        "distributions": [
+          8.1176301945004,
+          8.811172422330065,
+          10.658952790016924
+        ]
+      },
+      "strong_premium": {
+        "pe": 28.42562675940149,
+        "value": 767.569744685129,
+        "buy": 493.6213934150871,
+        "irr_at_buy": 0.5347465210148747,
+        "cum_at_buy": 2.403290980788405,
+        "distributions": [
+          8.1176301945004,
+          8.811172422330065,
+          10.658952790016924
+        ]
+      }
     },
-    {
-      "step": "固定终点并缩短首期",
-      "buy": 228.86805834168234,
-      "sell": 328.33852977706914,
-      "terminal_equity": 15614.34550579607,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.18273637721986657
+    "implied_profit": {
+      "0": [
+        351.1334470463908,
+        507.84919859038774
+      ],
+      "0.09": [
+        499.5630334307034,
+        722.5249782019406
+      ],
+      "0.18": [
+        673.8251512649898,
+        974.5627081055628
+      ]
     },
-    {
-      "step": "更新已付款及股份",
-      "buy": 228.89589633707507,
-      "sell": 328.3789006130828,
-      "terminal_equity": 15614.268960377476,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.18278710739988824
+    "flip": {
+      "normal_impaired": {
+        "required": 0.15901622261116535,
+        "shift": 0.15901622261116535,
+        "buy": 206.34,
+        "sell": 295.94155983214176,
+        "terminal_equity": 14166.407077577269,
+        "terminal_parent_operating_profit": 690.9848805142578,
+        "irr": 0.17999999999999983
+      },
+      "strong_premium_impaired": {
+        "required": 0.06356378050892156,
+        "shift": 0.06356378050892156,
+        "buy": 206.34000000000003,
+        "sell": 295.8580238273694,
+        "terminal_equity": 14130.14703453424,
+        "terminal_parent_operating_profit": 720.963153524739,
+        "irr": 0.18000000000000005
+      },
+      "normal_normal_compressed": {
+        "required": 0.6122128934310659,
+        "shift": 0.45,
+        "buy": 213.45288781263537,
+        "sell": 306.0274628241599,
+        "terminal_equity": 14591.771916391992,
+        "terminal_parent_operating_profit": 775.7911975201129,
+        "irr": 0.19422305265865336
+      }
     },
-    {
-      "step": "计入基金投资及对应权益",
-      "buy": 228.8605257263359,
-      "sell": 328.32782015261466,
-      "terminal_equity": 15611.727986146776,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.1827226437909547
+    "capital_plus1pp": {
+      "buy": 201.8335411296397,
+      "sell": 289.2248049919059,
+      "terminal_equity": 13739.117664345948,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.17081409471479148
     },
-    {
-      "step": "更新参考行情",
-      "buy": 228.8605257263359,
-      "sell": 328.32782015261466,
-      "terminal_equity": 15611.727986146776,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.22394096807200914
+    "return_minus20pct": {
+      "buy": 223.2079624282336,
+      "sell": 320.1342095600912,
+      "terminal_equity": 15307.621617493412,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.21321148224223985
+    },
+    "capital_minus1pp": {
+      "buy": 278.030001803852,
+      "sell": 399.4119860501361,
+      "terminal_equity": 19330.588334534794,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.31056661338321623
+    },
+    "no_buyback": {
+      "buy": 232.347830577944,
+      "sell": 333.3817765601122,
+      "terminal_equity": 16175.847293859524,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.23047968118013518
+    },
+    "lower_attribution": {
+      "buy": 222.6451985725569,
+      "sell": 319.357697703949,
+      "terminal_equity": 15298.290141380461,
+      "terminal_parent_operating_profit": 734.0819933523647,
+      "irr": 0.21212027730038663
+    },
+    "cash_attribution": {
+      "buy": 230.82080328414148,
+      "sell": 331.147473346058,
+      "terminal_equity": 15869.688770940753,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.22763789682491364
+    },
+    "broker_first_year": {
+      "buy": 250.06018643413185,
+      "distribution": 7.4842012028505005,
+      "fcfe": 571.5924316847473,
+      "weighted": {
+        "buy": 239.15560493901037,
+        "sell": 343.11002368492086,
+        "terminal_equity": 16437.60363387934,
+        "terminal_parent_operating_profit": 775.7911975201129,
+        "irr": 0.24311805201544578
+      }
+    },
+    "failure": {
+      "cash": 3298.9008514591,
+      "obligations": 1718.2658599999997,
+      "gap": 719.3650085408995,
+      "shares": 52.921363555408995,
+      "gap_if_overlap": 620.5650085408995,
+      "min_gap": 118.32518454089944,
+      "recovery_if_overlap_and_sale": 34.10716426836015,
+      "recovery": 30.233536940611707,
+      "recovery_with_trading_assets": 33.4036443055542
     }
-  ],
+  },
   "weighted_stress": {
     "nopat_margin_-0.01": {
-      "buy": 207.2183922676784,
-      "sell": 297.30367966887724,
-      "terminal_equity": 14145.130554471256,
-      "terminal_parent_operating_profit": 668.3036848220669,
-      "irr": 0.1817688715240754
+      "buy": 211.72091961094998,
+      "sell": 303.5993159550266,
+      "terminal_equity": 14529.204158337016,
+      "terminal_parent_operating_profit": 696.6574975201128,
+      "irr": 0.1907819395783389
     },
     "nopat_margin_+0.01": {
-      "buy": 250.5026591849934,
-      "sell": 359.3519606363522,
-      "terminal_equity": 17078.325417822296,
-      "terminal_parent_operating_profit": 825.1481848220669,
-      "irr": 0.26367940149677704
+      "buy": 254.64903728849438,
+      "sell": 365.5244925376621,
+      "terminal_equity": 17550.311615467035,
+      "terminal_parent_operating_profit": 854.9248975201128,
+      "irr": 0.27086427954050063
     },
     "volume_minus5pct_fixed_spending": {
-      "buy": 219.15343267012753,
-      "sell": 314.40666321498963,
-      "terminal_equity": 14952.260457173326,
-      "terminal_parent_operating_profit": 710.7323968520669,
-      "irr": 0.20535145400117283
+      "buy": 223.4863336006536,
+      "sell": 320.57006295584887,
+      "terminal_equity": 15356.417960560455,
+      "terminal_parent_operating_profit": 739.0227435601128,
+      "irr": 0.21373430937173155
     },
     "volume_minus5pct_and_margin_minus1pp": {
-      "buy": 198.50482727401737,
-      "sell": 284.80684255505565,
-      "terminal_equity": 13553.016644673758,
-      "terminal_parent_operating_profit": 635.9069218520671,
-      "irr": 0.164007175097174
+      "buy": 202.9945875114313,
+      "sell": 291.01006714065426,
+      "terminal_equity": 13914.29244679793,
+      "terminal_parent_operating_profit": 663.4709385601128,
+      "irr": 0.1732014007017858
     },
     "growth_capex_plus100_each_year": {
-      "buy": 225.1065367103887,
-      "sell": 322.901522587314,
-      "terminal_equity": 15339.025742311162,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.2168275211855767
+      "buy": 229.43284913787176,
+      "sell": 329.13597569033897,
+      "terminal_equity": 15765.141881422573,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.22503375493888
     },
     "working_capital_increase_plus100_each_year": {
-      "buy": 225.1065367103887,
-      "sell": 322.901522587314,
-      "terminal_equity": 15339.025742311162,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.2168275211855767
+      "buy": 229.43284913787176,
+      "sell": 329.13597569033897,
+      "terminal_equity": 15765.141881422573,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.22503375493888
     },
     "opening_reserve_450": {
-      "buy": 231.75120297739392,
-      "sell": 332.4957811129786,
-      "terminal_equity": 15818.32007925956,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.2293696951950296
+      "buy": 236.0944116416254,
+      "sell": 338.76590506158834,
+      "terminal_equity": 16250.392738595274,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.23744717397529602
     },
     "opening_reserve_750": {
-      "buy": 225.9698484752779,
-      "sell": 324.15985919225085,
-      "terminal_equity": 15405.135893033994,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.21846652200953487
+      "buy": 230.27554525781895,
+      "sell": 330.3579034311004,
+      "terminal_equity": 15829.123035208775,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.22661588091128604
     },
     "parent_cash_-200": {
-      "buy": 225.96051840708316,
-      "sell": 324.15080349949136,
-      "terminal_equity": 15405.863421763215,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.2184470938423254
+      "buy": 230.29434501829252,
+      "sell": 330.3865254338018,
+      "terminal_equity": 15831.420845806137,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.2266505416158845
     },
     "parent_cash_+200": {
-      "buy": 231.76053304558863,
-      "sell": 332.5048368057381,
-      "terminal_equity": 15817.592550530338,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.22938927775978157
+      "buy": 236.07561188115184,
+      "sell": 338.737283058887,
+      "terminal_equity": 16248.094927997916,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.237413235008182
     },
     "portfolio_cash_yield_0": {
-      "buy": 228.23303002437464,
-      "sell": 327.479701020546,
-      "terminal_equity": 15590.626444035832,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.22273272261549082
+      "buy": 232.57742412641295,
+      "sell": 333.7008583296669,
+      "terminal_equity": 16009.356378880046,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.23091463305154358
     },
     "portfolio_cash_yield_0.04": {
-      "buy": 229.48802142829712,
-      "sell": 329.1759392846834,
-      "terminal_equity": 15632.82952825772,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.22514832783263283
+      "buy": 233.79253277303147,
+      "sell": 335.42295016302194,
+      "terminal_equity": 16070.159394924003,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.23319249784543172
     },
     "dividend_tax20pct": {
-      "buy": 225.63745598583662,
-      "sell": 324.19212544297636,
-      "terminal_equity": 15611.727986146776,
-      "terminal_parent_operating_profit": 746.725934822067,
-      "irr": 0.217643855225912
+      "buy": 230.2635936658415,
+      "sell": 330.86636957806627,
+      "terminal_equity": 16039.757886902025,
+      "terminal_parent_operating_profit": 775.7911975201129,
+      "irr": 0.22635387388234152
     },
     "terminal_delay2years": {
-      "buy": 168.94024501936389,
-      "irr_at_reference": 0.13017957596021523,
-      "irr_at_original_buy": 0.10533589764719753
+      "buy": 171.6218512989106,
+      "irr_at_reference": 0.13420978138309037,
+      "irr_at_original_buy": 0.1049447847431596
     }
   },
   "verification": "现金/组合/股份守恒、利息与偿债口径、PE与经营分离、IRR和盈亏平衡逆推、单位及延迟、概率归一和期望现金流检查通过"

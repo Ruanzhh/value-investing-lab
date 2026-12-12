@@ -1,12 +1,22 @@
 """重估前审查：原时点压力复算，不覆盖正式估值。"""
 import copy
 import json
-import runpy
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-m = runpy.run_path(str(ROOT / 'calculate.py'))
-x = json.loads((ROOT / 'inputs.json').read_text())
+# 现行模型已改用自然年度，旧压力复算仅读对应历史版本。
+REVISION = '5c7c55d997e8036dd48b595be5bad0a3395b9ea9'
+
+
+def historical(name):
+    return subprocess.check_output(
+        ['git', 'show', f'{REVISION}:./{name}'], cwd=ROOT, text=True)
+
+
+m = {'__file__': str(ROOT / 'calculate.py'), '__name__': 'frozen_model'}
+exec(compile(historical('calculate.py'), 'calculate.py', 'exec'), m)
+x = json.loads(historical('inputs.json'))
 # 固定原时点及储备口径，避免以新行情覆写历史复核。
 x['research_date']='2026-11-07'
 x['market']['a_price']=105.01

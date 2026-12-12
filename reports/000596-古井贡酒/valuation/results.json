@@ -1,44 +1,44 @@
 {
   "expected": {
-    "terminal_operating_value": 564.6766290919104,
-    "terminal_cash": 97.23938321637644,
-    "terminal_value": 661.9160123082868,
+    "terminal_operating_value": 289.32680190058477,
+    "terminal_cash": 92.60886439229874,
+    "terminal_value": 381.9356662928835,
     "years": [
       {
-        "revenue": 154.08018,
-        "core_np": 24.036013590000003,
-        "total_np": 24.98251456444698,
-        "operating_fcfe": 18.35567839,
-        "reserve_change": 0.10533520000000078,
-        "capex": 7.9,
-        "nwc_increase": 6.2,
-        "dividend_total": 15.925
+        "revenue": 147.56,
+        "core_np": 18.8,
+        "total_np": 19.674035967104643,
+        "operating_fcfe": 17.292698666666666,
+        "reserve_change": -0.24269866666666498,
+        "capex": 6.425,
+        "nwc_increase": 3.75,
+        "dividend_total": 7.013999999999999
       },
       {
-        "revenue": 160.873341138,
-        "core_np": 27.282142461640504,
-        "total_np": 28.328319358720048,
-        "operating_fcfe": 21.744698251320504,
-        "reserve_change": 0.6624442103200011,
-        "capex": 8.1,
-        "nwc_increase": 5.4,
-        "dividend_total": 15.518980417493394
+        "revenue": 152.54999999999998,
+        "core_np": 21.05,
+        "total_np": 22.04081025514602,
+        "operating_fcfe": 18.803661333333338,
+        "reserve_change": 0.4963386666666626,
+        "capex": 6.425,
+        "nwc_increase": 3.75,
+        "dividend_total": 11.804421580262787
       },
       {
-        "revenue": 170.18157812447524,
-        "core_np": 30.977451202046964,
-        "total_np": 32.12261738094497,
-        "operating_fcfe": 25.594746000490034,
-        "reserve_change": 0.9077052015569278,
-        "capex": 8.5,
-        "nwc_increase": 4.7,
-        "dividend_total": 17.72472952256536
+        "revenue": 158.7,
+        "core_np": 24.018,
+        "total_np": 25.109013489734554,
+        "operating_fcfe": 18.361836164383558,
+        "reserve_change": 0.6117200000000039,
+        "capex": 5.474452054794521,
+        "nwc_increase": 3.195205479452055,
+        "dividend_total": 13.224486153087613
       }
     ],
-    "a_buy_price": 84.58742811598928,
-    "a_equivalent_buy_market_cap": 447.1291450211193,
-    "a_price_irr": 0.06217046269652371,
-    "a_holding_irr": 0.062587683442476,
+    "a_buy_price": 50.160164320198916,
+    "a_equivalent_buy_market_cap": 265.1466285965715,
+    "a_price_irr": -0.12044138829191647,
+    "a_holding_irr": -0.12009682987212672,
     "a_price": 113.45,
     "weighted_net_cashflows": [
       [
@@ -47,19 +47,19 @@
       ],
       [
         "2027-07-17",
-        2.0126749905410524
+        1.3269012485811578
       ],
       [
         "2028-07-17",
-        2.935864626843246
+        2.233148236901776
       ],
       [
         "2029-07-17",
-        3.3531459558390773
+        2.5017945806068127
       ],
       [
         "2029-11-07",
-        125.12040853167616
+        72.19639004159085
       ]
     ],
     "a_buy_price_irr": 0.17999999999999983,
@@ -67,666 +67,654 @@
       "target_return": 0.04,
       "pricing_date": "2026-12-12",
       "terminal_date": "2029-11-07",
-      "price": 120.49440812496167,
-      "equivalent_market_cap": 636.9334413485473,
-      "net_sale_proceeds": 120.39801259846169,
+      "price": 71.13076282126329,
+      "equivalent_market_cap": 375.9972122731977,
+      "net_sale_proceeds": 71.07385821100628,
       "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
     },
     "strict_sell": {
       "target_return": 0.02,
       "pricing_date": "2026-12-12",
       "terminal_date": "2029-11-07",
-      "price": 127.24567572849296,
-      "equivalent_market_cap": 672.6206419008137,
-      "net_sale_proceeds": 127.14387918791016,
+      "price": 75.07109895855059,
+      "equivalent_market_cap": 396.8258290948984,
+      "net_sale_proceeds": 75.01104207938376,
       "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
     }
   },
   "b_share_conditional": {
     "relative_exit_price": 0.4135050515645659,
     "price_cny": 46.9121481,
-    "buy_cny": 38.38468625538517,
-    "buy_hkd": 44.81417610052791,
-    "irr_constant_relative_discount": 0.09462744597996198,
+    "buy_cny": 23.363218645506166,
+    "buy_hkd": 27.276591182452645,
+    "irr_constant_relative_discount": -0.09309351794465653,
     "actual_ab_market_cap": 519.85127772,
     "a_equivalent_market_cap": 599.6967
   },
   "business_cases": {
     "decline": {
-      "initial_excess_cash": 77.5751264642,
+      "initial_excess_cash": 67.3991264642,
       "rows": [
         {
-          "year": 1,
-          "end": "2027-11-07",
-          "revenue": 135.1296,
-          "core_np": 13.730265600000001,
-          "core_margin": 0.10160812730889457,
-          "da": 8,
-          "capex": 6,
-          "maintenance": 5,
-          "growth_capex": 1,
-          "nwc_increase": 10,
-          "operating_fcfe": 7.472921600000001,
-          "reserve_change": -1.7426559999999989,
-          "closing_reserve": 33.257344,
-          "excess_cash_interest": 0.8815578013940241,
-          "total_np": 14.611823401394025,
-          "cash_open": 77.5751264642,
-          "dividend_total": 15.925,
-          "cash_close": 70.00460586559404
+          "end": "2027-12-31",
+          "fraction": 1.0,
+          "revenue": 135.7,
+          "core_np": 13,
+          "core_margin": 0.09579955784819455,
+          "total_np": 13.838814015104646,
+          "da": 8.0,
+          "capex": 6.0,
+          "nwc_increase": 5.0,
+          "operating_fcfe": 11.422373333333333,
+          "reserve_change": -1.4223733333333328,
+          "closing_reserve": 33.57762666666667,
+          "excess_cash_interest": 0.8388140151046464,
+          "cash_open": 67.3991264642,
+          "dividend_total": 7.013999999999999,
+          "cash_close": 72.64631381263798
         },
         {
-          "year": 2,
-          "end": "2028-11-07",
-          "revenue": 125.83268352,
-          "core_np": 12.321734891520002,
-          "core_margin": 0.0979215776603983,
-          "da": 8,
-          "capex": 6,
-          "maintenance": 5,
-          "growth_capex": 1,
-          "nwc_increase": 8,
-          "operating_fcfe": 7.228336158720003,
-          "reserve_change": -0.9066012672000007,
-          "closing_reserve": 32.3507427328,
-          "excess_cash_interest": 0.8607342731234005,
-          "total_np": 13.182469164643402,
-          "cash_open": 70.00460586559404,
-          "dividend_total": 6.5753205306273115,
-          "cash_close": 71.51835576681012
+          "end": "2028-12-31",
+          "fraction": 1.0,
+          "revenue": 128.35,
+          "core_np": 11,
+          "core_margin": 0.08570315543435918,
+          "total_np": 11.878678338724985,
+          "da": 8.0,
+          "capex": 6.0,
+          "nwc_increase": 5.0,
+          "operating_fcfe": 8.731079999999999,
+          "reserve_change": -0.7310799999999986,
+          "closing_reserve": 32.84654666666667,
+          "excess_cash_interest": 0.878678338724984,
+          "cash_open": 72.64631381263798,
+          "dividend_total": 8.303288409062787,
+          "cash_close": 73.95278374230018
         },
         {
-          "year": 3,
           "end": "2029-11-07",
-          "revenue": 120.849709252608,
-          "core_np": 11.385532454780927,
-          "core_margin": 0.09421232806594627,
-          "da": 8,
-          "capex": 6,
-          "maintenance": 5,
-          "growth_capex": 1,
-          "nwc_increase": 5,
-          "operating_fcfe": 8.87145386699981,
-          "reserve_change": -0.48592141221888097,
-          "closing_reserve": 31.864821320581118,
-          "excess_cash_interest": 0.8886375357117409,
-          "total_np": 12.274169990492668,
-          "cash_open": 71.51835576681012,
-          "dividend_total": 5.9321111240895315,
-          "cash_close": 75.34633604543215
+          "fraction": 0.852054794520548,
+          "revenue": 124.0,
+          "core_np": 11.16,
+          "core_margin": 0.09,
+          "total_np": 12.060670548430652,
+          "da": 6.816438356164384,
+          "capex": 5.112328767123288,
+          "nwc_increase": 4.26027397260274,
+          "operating_fcfe": 7.385447123287677,
+          "reserve_change": -0.43268000000000484,
+          "closing_reserve": 32.413866666666664,
+          "excess_cash_interest": 0.7674206590737876,
+          "cash_open": 73.95278374230018,
+          "dividend_total": 7.12720700323499,
+          "cash_close": 74.97844452142667
         }
       ],
       "dividends": [
         [
           "2026-12-31",
-          1.0
+          1
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.3269012485811578
         ],
         [
           "2028-07-17",
-          1.243912321344554
+          1.5708074932014355
         ],
         [
           "2029-07-17",
-          1.122230632631391
+          1.3483176320913717
         ]
       ],
-      "terminal_excess_cash": 75.34633604543215
-    },
-    "stagnation": {
-      "initial_excess_cash": 77.5751264642,
-      "rows": [
-        {
-          "year": 1,
-          "end": "2027-11-07",
-          "revenue": 148.41,
-          "core_np": 21.568424999999994,
-          "core_margin": 0.14532999797857285,
-          "da": 8.5,
-          "capex": 8.0,
-          "maintenance": 5.5,
-          "growth_capex": 2.5,
-          "nwc_increase": 6,
-          "operating_fcfe": 16.516024999999996,
-          "reserve_change": -0.44760000000000033,
-          "closing_reserve": 34.5524,
-          "excess_cash_interest": 0.9355227884257687,
-          "total_np": 22.503947788425762,
-          "cash_open": 77.5751264642,
-          "dividend_total": 15.925,
-          "cash_close": 79.10167425262587
-        },
-        {
-          "year": 2,
-          "end": "2028-11-07",
-          "revenue": 150.621309,
-          "core_np": 22.442995241249992,
-          "core_margin": 0.1490027897795656,
-          "da": 8.5,
-          "capex": 8.0,
-          "maintenance": 5.5,
-          "growth_capex": 2.5,
-          "nwc_increase": 4,
-          "operating_fcfe": 18.72735648124999,
-          "reserve_change": 0.21563875999999998,
-          "closing_reserve": 34.768038759999996,
-          "excess_cash_interest": 1.013323611819611,
-          "total_np": 23.456318853069604,
-          "cash_open": 79.10167425262587,
-          "dividend_total": 13.502368673055457,
-          "cash_close": 85.33998567264014
-        },
-        {
-          "year": 3,
-          "end": "2029-11-07",
-          "revenue": 153.63373518,
-          "core_np": 23.462276742119993,
-          "core_margin": 0.1527156565882563,
-          "da": 8.5,
-          "capex": 8.0,
-          "maintenance": 5.5,
-          "growth_capex": 2.5,
-          "nwc_increase": 3,
-          "operating_fcfe": 20.668515966919994,
-          "reserve_change": 0.29376077520000055,
-          "closing_reserve": 35.061799535199995,
-          "excess_cash_interest": 1.0946804214829304,
-          "total_np": 24.556957163602924,
-          "cash_open": 85.33998567264014,
-          "dividend_total": 14.073791311841761,
-          "cash_close": 93.02939074920143
-        }
-      ],
-      "dividends": [
-        [
-          "2026-12-31",
-          1.0
-        ],
-        [
-          "2027-07-17",
-          2.0126749905410524
-        ],
-        [
-          "2028-07-17",
-          2.554364107653322
-        ],
-        [
-          "2029-07-17",
-          2.6624652500646544
-        ]
-      ],
-      "terminal_excess_cash": 93.02939074920143
+      "terminal_excess_cash": 74.97844452142667
     },
     "recovery": {
-      "initial_excess_cash": 77.5751264642,
+      "initial_excess_cash": 67.3991264642,
       "rows": [
         {
-          "year": 1,
-          "end": "2027-11-07",
-          "revenue": 155.9376,
-          "core_np": 25.564937999999998,
-          "core_margin": 0.16394338504632622,
+          "end": "2027-12-31",
+          "fraction": 1.0,
+          "revenue": 149.0,
+          "core_np": 20,
+          "core_margin": 0.1342281879194631,
+          "total_np": 20.884876575104645,
           "da": 8.5,
-          "capex": 8.0,
-          "maintenance": 5.5,
-          "growth_capex": 2.5,
-          "nwc_increase": 5,
-          "operating_fcfe": 20.778474,
-          "reserve_change": 0.28646400000000033,
-          "closing_reserve": 35.286464,
-          "excess_cash_interest": 0.96095907891521,
-          "total_np": 26.525897078915207,
-          "cash_open": 77.5751264642,
-          "dividend_total": 15.925,
-          "cash_close": 83.38955954311525
+          "capex": 6.5,
+          "nwc_increase": 3.0,
+          "operating_fcfe": 19.099466666666665,
+          "reserve_change": -0.0994666666666646,
+          "closing_reserve": 34.900533333333335,
+          "excess_cash_interest": 0.8848765751046465,
+          "cash_open": 67.3991264642,
+          "dividend_total": 7.013999999999999,
+          "cash_close": 80.3694697059713
         },
         {
-          "year": 2,
-          "end": "2028-11-07",
-          "revenue": 164.55315240000002,
-          "core_np": 29.425930678500002,
-          "core_margin": 0.1788232571015759,
+          "end": "2028-12-31",
+          "fraction": 1.0,
+          "revenue": 156.89999999999998,
+          "core_np": 23,
+          "core_margin": 0.14659018483110264,
+          "total_np": 24.02310696129705,
           "da": 8.5,
-          "capex": 8.0,
-          "maintenance": 5.5,
-          "growth_capex": 2.5,
-          "nwc_increase": 4,
-          "operating_fcfe": 25.0857735425,
-          "reserve_change": 0.8401571360000013,
-          "closing_reserve": 36.126621136000004,
-          "excess_cash_interest": 1.08910750645818,
-          "total_np": 30.515038184958183,
-          "cash_open": 83.38955954311525,
-          "dividend_total": 17.241833101294887,
-          "cash_close": 92.32260749077855
+          "capex": 6.5,
+          "nwc_increase": 3.0,
+          "operating_fcfe": 21.21421333333334,
+          "reserve_change": 0.7857866666666595,
+          "closing_reserve": 35.686319999999995,
+          "excess_cash_interest": 1.0231069612970494,
+          "cash_open": 80.3694697059713,
+          "dividend_total": 12.530925945062787,
+          "cash_close": 90.0758640555389
         },
         {
-          "year": 3,
           "end": "2029-11-07",
-          "revenue": 177.04273666716,
-          "core_np": 34.29294284122635,
-          "core_margin": 0.1936986712179953,
-          "da": 8.5,
-          "capex": 8.5,
-          "maintenance": 5.5,
-          "growth_capex": 3,
-          "nwc_increase": 4,
-          "operating_fcfe": 29.07500429700395,
-          "reserve_change": 1.2179385442223984,
-          "closing_reserve": 37.3445596802224,
-          "excess_cash_interest": 1.2072803881735898,
-          "total_np": 35.500223229399936,
-          "cash_open": 92.32260749077855,
-          "dividend_total": 19.83477482022282,
-          "cash_close": 102.77011735573333
+          "fraction": 0.852054794520548,
+          "revenue": 165,
+          "core_np": 26.4,
+          "core_margin": 0.16,
+          "total_np": 27.543083137667438,
+          "da": 7.242465753424658,
+          "capex": 5.538356164383562,
+          "nwc_increase": 2.556164383561644,
+          "operating_fcfe": 20.83651178082191,
+          "reserve_change": 0.8056800000000095,
+          "closing_reserve": 36.492000000000004,
+          "excess_cash_interest": 0.9739694679851331,
+          "cash_open": 90.0758640555389,
+          "dividend_total": 14.41386417677823,
+          "cash_close": 97.4724811275677
         }
       ],
       "dividends": [
         [
           "2026-12-31",
-          1.0
+          1
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.3269012485811578
         ],
         [
           "2028-07-17",
-          3.261792111482196
+          2.370587579467043
         ],
         [
           "2029-07-17",
-          3.752322137764438
+          2.726799882099552
         ]
       ],
-      "terminal_excess_cash": 102.77011735573333
+      "terminal_excess_cash": 97.4724811275677
     },
     "strong": {
-      "initial_excess_cash": 77.5751264642,
+      "initial_excess_cash": 67.3991264642,
       "rows": [
         {
-          "year": 1,
-          "end": "2027-11-07",
-          "revenue": 171.66600000000003,
-          "core_np": 31.791961500000006,
-          "core_margin": 0.18519661144315125,
-          "da": 9,
-          "capex": 9.0,
-          "maintenance": 5.5,
-          "growth_capex": 3.5,
-          "nwc_increase": 6,
-          "operating_fcfe": 23.971721500000005,
-          "reserve_change": 1.8202400000000025,
-          "closing_reserve": 36.820240000000005,
-          "excess_cash_interest": 0.9800148778267489,
-          "total_np": 32.77197637782675,
-          "cash_open": 77.5751264642,
-          "dividend_total": 15.925,
-          "cash_close": 86.60186284202669
+          "end": "2027-12-31",
+          "fraction": 1.0,
+          "revenue": 166,
+          "core_np": 26,
+          "core_margin": 0.1566265060240964,
+          "total_np": 26.904730975104645,
+          "da": 9.0,
+          "capex": 7.0,
+          "nwc_increase": 4.0,
+          "operating_fcfe": 22.40853333333333,
+          "reserve_change": 1.591466666666669,
+          "closing_reserve": 36.59146666666667,
+          "excess_cash_interest": 0.9047309751046465,
+          "cash_open": 67.3991264642,
+          "dividend_total": 7.013999999999999,
+          "cash_close": 83.69839077263796
         },
         {
-          "year": 2,
-          "end": "2028-11-07",
-          "revenue": 192.60925200000005,
-          "core_np": 40.26380573100002,
-          "core_margin": 0.20904398575308317,
-          "da": 9.5,
-          "capex": 10,
-          "maintenance": 6,
-          "growth_capex": 4,
-          "nwc_increase": 8,
-          "operating_fcfe": 29.721496451000014,
-          "reserve_change": 2.042309280000003,
-          "closing_reserve": 38.86254928000001,
-          "excess_cash_interest": 1.1404642528642956,
-          "total_np": 41.40426998386432,
-          "cash_open": 86.60186284202669,
-          "dividend_total": 21.30178464558739,
-          "cash_close": 96.16203890030351
+          "end": "2028-12-31",
+          "fraction": 1.0,
+          "revenue": 185.0,
+          "core_np": 34,
+          "core_margin": 0.1837837837837838,
+          "total_np": 35.096652832100986,
+          "da": 9.0,
+          "capex": 7.0,
+          "nwc_increase": 4.0,
+          "operating_fcfe": 30.110133333333337,
+          "reserve_change": 1.8898666666666628,
+          "closing_reserve": 38.48133333333333,
+          "excess_cash_interest": 1.096652832100984,
+          "cash_open": 83.69839077263796,
+          "dividend_total": 16.142838585062787,
+          "cash_close": 98.7623383530095
         },
         {
-          "year": 3,
           "end": "2029-11-07",
-          "revenue": 214.14296637360007,
-          "core_np": 48.434375059046424,
-          "core_margin": 0.22617775348524125,
-          "da": 10,
-          "capex": 11.0,
-          "maintenance": 6.5,
-          "growth_capex": 4.5,
-          "nwc_increase": 8,
-          "operating_fcfe": 37.33448604954242,
-          "reserve_change": 2.099889009504002,
-          "closing_reserve": 40.962438289504014,
-          "excess_cash_interest": 1.2764414395054293,
-          "total_np": 49.71081649855185,
-          "cash_open": 96.16203890030351,
-          "dividend_total": 26.91277548951181,
-          "cash_close": 107.8601908998396
+          "fraction": 0.852054794520548,
+          "revenue": 205,
+          "core_np": 41,
+          "core_margin": 0.2,
+          "total_np": 42.280777329921776,
+          "da": 7.668493150684932,
+          "capex": 5.964383561643836,
+          "nwc_increase": 3.408219178082192,
+          "operating_fcfe": 31.24080365296804,
+          "reserve_change": 1.9893333333333345,
+          "closing_reserve": 40.470666666666666,
+          "excess_cash_interest": 1.091292464673075,
+          "cash_open": 98.7623383530095,
+          "dividend_total": 21.05799169926059,
+          "cash_close": 110.03644277139003
         }
       ],
       "dividends": [
         [
           "2026-12-31",
-          1.0
+          1
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.3269012485811578
         ],
         [
           "2028-07-17",
-          4.029849535676767
+          3.0538854682298124
         ],
         [
           "2029-07-17",
-          5.091330966612147
+          3.983729038830986
         ]
       ],
-      "terminal_excess_cash": 107.8601908998396
+      "terminal_excess_cash": 110.03644277139003
     }
   },
   "joint_scenarios": [
     {
       "id": "D",
       "business": "decline",
-      "weight": 0.15,
-      "pe": 12,
-      "pe_range": [
-        10,
-        14
-      ],
-      "terminal_operating_value": 136.62638945737112,
-      "terminal_cash": 75.34633604543215,
-      "terminal_value": 211.97272550280326,
+      "weight": 0.3,
+      "k": 0.1,
+      "g": 0,
+      "R": 0.1,
+      "pe": 10.0,
+      "terminal_operating_value": 111.6,
+      "terminal_cash": 74.97844452142667,
+      "terminal_value": 186.57844452142666,
       "dividends": [
         [
           "2026-12-31",
-          1.0
+          1
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.3269012485811578
         ],
         [
           "2028-07-17",
-          1.243912321344554
+          1.5708074932014355
         ],
         [
           "2029-07-17",
-          1.122230632631391
+          1.3483176320913717
         ]
       ],
-      "irr_at_a_price": -0.2828184209483079,
-      "irr_at_buy": -0.2031111043535891,
-      "cumulative_at_a_price": -0.5995250100289989,
-      "cumulative_at_buy": -0.46287659260771574,
-      "own_18pct_buy": 29.26637135947611
-    },
-    {
-      "id": "S",
-      "business": "stagnation",
-      "weight": 0.25,
-      "pe": 16,
-      "pe_range": [
-        14,
-        18
-      ],
-      "terminal_operating_value": 375.3964278739199,
-      "terminal_cash": 93.02939074920143,
-      "terminal_value": 468.4258186231213,
-      "dividends": [
-        [
-          "2026-12-31",
-          1.0
-        ],
-        [
-          "2027-07-17",
-          2.0126749905410524
-        ],
-        [
-          "2028-07-17",
-          2.554364107653322
-        ],
-        [
-          "2029-07-17",
-          2.6624652500646544
-        ]
-      ],
-      "irr_at_a_price": -0.05547821883244303,
-      "irr_at_buy": 0.04952242399473106,
-      "cumulative_at_a_price": -0.14723756474293137,
-      "cumulative_at_buy": 0.1437385015093855,
-      "own_18pct_buy": 61.23804348819286
-    },
-    {
-      "id": "R_low",
-      "business": "recovery",
-      "weight": 0.2,
-      "pe": 16,
-      "pe_range": [
-        14,
-        18
-      ],
-      "terminal_operating_value": 548.6870854596216,
-      "terminal_cash": 102.77011735573333,
-      "terminal_value": 651.4572028153549,
-      "dividends": [
-        [
-          "2026-12-31",
-          1.0
-        ],
-        [
-          "2027-07-17",
-          2.0126749905410524
-        ],
-        [
-          "2028-07-17",
-          3.261792111482196
-        ],
-        [
-          "2029-07-17",
-          3.752322137764438
-        ]
-      ],
-      "irr_at_a_price": 0.058740469780581006,
-      "irr_at_buy": 0.17640815294752843,
-      "cumulative_at_a_price": 0.17347073448380712,
-      "cumulative_at_buy": 0.5738775583132165,
-      "own_18pct_buy": 83.87530897472831
+      "irr_at_a_price": -0.311745233585521,
+      "irr_at_buy": -0.07580712233448222,
+      "cumulative_at_a_price": -0.6429937857861412,
+      "cumulative_at_buy": -0.19253942742263974,
+      "own_18pct_buy": 26.075979143707446
     },
     {
       "id": "R",
       "business": "recovery",
-      "weight": 0.2,
-      "pe": 20,
-      "pe_range": [
-        18,
-        22
-      ],
-      "terminal_operating_value": 685.858856824527,
-      "terminal_cash": 102.77011735573333,
-      "terminal_value": 788.6289741802603,
+      "weight": 0.4,
+      "k": 0.09,
+      "g": 0.015,
+      "R": 0.14,
+      "pe": 12.083333333333334,
+      "terminal_operating_value": 319.0,
+      "terminal_cash": 97.4724811275677,
+      "terminal_value": 416.4724811275677,
       "dividends": [
         [
           "2026-12-31",
-          1.0
+          1
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.3269012485811578
         ],
         [
           "2028-07-17",
-          3.261792111482196
+          2.370587579467043
         ],
         [
           "2029-07-17",
-          3.752322137764438
+          2.726799882099552
         ]
       ],
-      "irr_at_a_price": 0.12758166130746373,
-      "irr_at_buy": 0.2525898923542399,
-      "cumulative_at_a_price": 0.4019544457823898,
-      "cumulative_at_buy": 0.8803235352647767,
-      "own_18pct_buy": 99.90232235787141
+      "irr_at_a_price": -0.09372820535969356,
+      "irr_at_buy": 0.21580674689195545,
+      "cumulative_at_a_price": -0.24087039496998397,
+      "cumulative_at_buy": 0.7169651427153418,
+      "own_18pct_buy": 54.447293769165455
     },
     {
-      "id": "U_low",
-      "business": "strong",
-      "weight": 0.1,
-      "pe": 18,
-      "pe_range": [
-        16,
-        20
-      ],
-      "terminal_operating_value": 871.8187510628356,
-      "terminal_cash": 107.8601908998396,
-      "terminal_value": 979.6789419626753,
+      "id": "R_low",
+      "business": "recovery",
+      "weight": 0.15,
+      "k": 0.11,
+      "g": 0.015,
+      "R": 0.14,
+      "pe": 9.539473684210526,
+      "terminal_operating_value": 251.84210526315786,
+      "terminal_cash": 97.4724811275677,
+      "terminal_value": 349.3145863907256,
       "dividends": [
         [
           "2026-12-31",
-          1.0
+          1
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.3269012485811578
         ],
         [
           "2028-07-17",
-          4.029849535676767
+          2.370587579467043
         ],
         [
           "2029-07-17",
-          5.091330966612147
+          2.726799882099552
         ]
       ],
-      "irr_at_a_price": 0.21691417286739856,
-      "irr_at_buy": 0.35192524581217144,
-      "cumulative_at_a_price": 0.7387488414751924,
-      "cumulative_at_buy": 1.3320375197466605,
-      "own_18pct_buy": 123.68510368953847
+      "irr_at_a_price": -0.14446238342400447,
+      "irr_at_buy": 0.1485675389790838,
+      "cumulative_at_a_price": -0.3527336805409905,
+      "cumulative_at_buy": 0.4639578027270195,
+      "own_18pct_buy": 46.60063211989802
     },
     {
       "id": "U",
       "business": "strong",
-      "weight": 0.1,
-      "pe": 24,
-      "pe_range": [
-        22,
-        26
-      ],
-      "terminal_operating_value": 1162.4250014171141,
-      "terminal_cash": 107.8601908998396,
-      "terminal_value": 1270.2851923169537,
+      "weight": 0.15,
+      "k": 0.085,
+      "g": 0.025,
+      "R": 0.18,
+      "pe": 14.710648148148147,
+      "terminal_operating_value": 603.136574074074,
+      "terminal_cash": 110.03644277139003,
+      "terminal_value": 713.1730168454641,
       "dividends": [
+        [
+          "2026-12-31",
+          1
+        ],
+        [
+          "2027-07-17",
+          1.3269012485811578
+        ],
+        [
+          "2028-07-17",
+          3.0538854682298124
+        ],
+        [
+          "2029-07-17",
+          3.983729038830986
+        ]
+      ],
+      "irr_at_a_price": 0.08854269921784674,
+      "irr_at_buy": 0.4592735047509985,
+      "cumulative_at_a_price": 0.27043344792863344,
+      "cumulative_at_buy": 1.8734091409159066,
+      "own_18pct_buy": 90.4557216762387
+    }
+  ],
+  "sensitivity": {
+    "target_0.12": 57.89017367780329,
+    "target_0.15": 53.83078188204943,
+    "target_0.18": 50.160164320198916,
+    "target_0.2": 47.906137980441514,
+    "all_pe_shift_-4": 38.9352073598541,
+    "all_pe_shift_4": 61.38512128054374,
+    "weight_10pp_R_to_D": 47.323032857653125,
+    "weight_10pp_R_to_R_low": 49.37549815527218,
+    "weight_10pp_D_to_U": 56.598138573452054,
+    "holding_thresholds": {
+      "reasonable_sell_D_to_R": {
+        "required_shift": 1.0370864217857518,
+        "available": 0.3,
+        "reachable": false,
+        "full_shift_quote": 83.37253061122264
+      },
+      "reasonable_sell_D_to_U": {
+        "required_shift": 0.4566665381782625,
+        "available": 0.3,
+        "reachable": false,
+        "full_shift_quote": 98.93172937394104
+      },
+      "strict_sell_D_to_R": {
+        "required_shift": 0.8895140035161795,
+        "available": 0.3,
+        "reachable": false,
+        "full_shift_quote": 88.01487529812724
+      },
+      "strict_sell_D_to_U": {
+        "required_shift": 0.3916405070255908,
+        "available": 0.3,
+        "reachable": false,
+        "full_shift_quote": 104.46966755881668
+      }
+    },
+    "delay_1": {
+      "irr_at_a_price": -0.09204466712267995,
+      "irr_at_buy": 0.13318022626016457
+    },
+    "delay_2": {
+      "irr_at_a_price": -0.07445136749734566,
+      "irr_at_buy": 0.10574737182076699
+    },
+    "fixed_reserve": 50.26175133074015,
+    "cash_minus10": 48.94899795022282,
+    "cash_plus10": 51.37133069017502,
+    "dividend_tax_0.1": 49.60664623916395,
+    "dividend_tax_0.2": 49.053128158128985,
+    "yield_zero": 49.81507551608618,
+    "yield_2.4pct": 50.50980508093123,
+    "selling_ratio_shift_-0.02": [
+      54.07277979448054,
+      -0.09582710758954965
+    ],
+    "selling_ratio_shift_0.02": [
+      46.2475488459173,
+      -0.14565588673165558
+    ],
+    "selling_ratio_shift_0.03": [
+      44.291241108776504,
+      -0.15897712638353995
+    ],
+    "k_lower": [
+      492.01459355896543,
+      63.02167673591523,
+      -0.04337623539466057
+    ],
+    "k_higher": [
+      320.3050928200256,
+      42.95930939187227,
+      -0.16940896064934902
+    ],
+    "return_half": [
+      347.4984945092578,
+      46.13655940818293,
+      -0.1469676679110387
+    ],
+    "upgrade_required_0.02": 0.604512103173178,
+    "upgrade_required_0.04": 0.7141806208645408,
+    "upgrade_required_0.18": 1.6027582369731452,
+    "U_only": [
+      90.4557216762387,
+      0.08896830652424625
+    ],
+    "D_to_U": [
+      69.4740870799583,
+      -0.009506047614375512
+    ],
+    "U_majority": [
+      84.73345769543496,
+      0.06380157245533813
+    ],
+    "broker_recovery": {
+      "terminal_operating_value": 603.136574074074,
+      "terminal_cash": 106.62511652928038,
+      "terminal_value": 709.7616906033544,
+      "years": [
+        {
+          "revenue": 166.0,
+          "core_np": 29.364447381701037,
+          "total_np": 30.3,
+          "operating_fcfe": 23.77298071503437,
+          "reserve_change": 1.591466666666669,
+          "capex": 7.0,
+          "nwc_increase": 6.0,
+          "dividend_total": 8.574000000000002
+        },
+        {
+          "revenue": 185.0,
+          "core_np": 33.79848730939291,
+          "total_np": 34.9,
+          "operating_fcfe": 27.908620642726248,
+          "reserve_change": 1.8898666666666628,
+          "capex": 7.0,
+          "nwc_increase": 6.0,
+          "dividend_total": 18.18
+        },
+        {
+          "revenue": 205.0,
+          "core_np": 41.0,
+          "total_np": 42.24948458870637,
+          "operating_fcfe": 29.53669406392694,
+          "reserve_change": 1.9893333333333345,
+          "capex": 5.964383561643836,
+          "nwc_increase": 5.112328767123288,
+          "dividend_total": 20.939999999999998
+        }
+      ],
+      "a_buy_price": 90.60584681260266,
+      "a_equivalent_buy_market_cap": 478.9425062514176,
+      "a_price_irr": 0.08886846787347047,
+      "a_holding_irr": 0.08929564776349375,
+      "a_price": 113.45,
+      "weighted_net_cashflows": [
         [
           "2026-12-31",
           1.0
         ],
         [
           "2027-07-17",
-          2.0126749905410524
+          1.6220204313280369
         ],
         [
           "2028-07-17",
-          4.029849535676767
+          3.439273552780931
         ],
         [
           "2029-07-17",
-          5.091330966612147
+          3.9614074914869466
+        ],
+        [
+          "2029-11-07",
+          134.1645632332334
         ]
       ],
-      "irr_at_a_price": 0.32605088000714855,
-      "irr_at_buy": 0.4727007634834798,
-      "cumulative_at_a_price": 1.2228046639437666,
-      "cumulative_at_buy": 1.9812608651326538,
-      "own_18pct_buy": 157.63924904545868
-    }
-  ],
-  "sensitivity": {
-    "target_0.12": 97.81878661887595,
-    "target_0.15": 90.86955024428164,
-    "target_0.18": 84.58742811598928,
-    "target_0.2": 80.73056212625976,
-    "all_pe_shift_-4": 70.10992971961328,
-    "all_pe_shift_4": 99.06492651236529,
-    "weight_10pp_R_to_D": 77.52383301614975,
-    "weight_10pp_R_to_R_low": 82.98472677767498,
-    "weight_10pp_S_to_U": 94.22754867171588,
-    "holding_thresholds": {
-      "reasonable_sell_R_to_D": {
-        "required_shift": 0.0693220017696732,
-        "available": 0.2,
-        "reachable": true,
-        "full_shift_quote": 100.17067844281209
+      "a_buy_price_irr": 0.17999999999999983,
+      "reasonable_sell": {
+        "target_return": 0.04,
+        "pricing_date": "2026-12-12",
+        "terminal_date": "2029-11-07",
+        "price": 129.21225409763946,
+        "equivalent_market_cap": 683.0159751601221,
+        "net_sale_proceeds": 129.10888429436133,
+        "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
       },
-      "reasonable_sell_R_to_R_low": {
-        "required_shift": 0.3042190331964331,
-        "available": 0.2,
-        "reachable": false,
-        "full_shift_quote": 115.86326585161605
-      },
-      "strict_sell_R_to_D": {
-        "required_shift": 0.12839164312526663,
-        "available": 0.2,
-        "reachable": true,
-        "full_shift_quote": 105.75568558165286
-      },
-      "strict_sell_R_to_R_low": {
-        "required_shift": 0.563102793316775,
-        "available": 0.2,
-        "reachable": false,
-        "full_shift_quote": 122.34579744970341
+      "strict_sell": {
+        "target_return": 0.02,
+        "pricing_date": "2026-12-12",
+        "terminal_date": "2029-11-07",
+        "price": 136.47108556699126,
+        "equivalent_market_cap": 721.3861583071158,
+        "net_sale_proceeds": 136.36190869853766,
+        "return_metric": "irr_of_expected_cashflows_on_net_sale_proceeds"
       }
     },
-    "delay_1": {
-      "irr_at_a_price": 0.046399226248233005,
-      "irr_at_buy": 0.13271953798503466
+    "channel_damage": {
+      "residual": 96.92326411226666,
+      "flows": [
+        [
+          "2026-12-31",
+          1.0
+        ],
+        [
+          "2029-11-07",
+          18.321173950241555
+        ]
+      ],
+      "irr": [
+        -0.46454006518153756,
+        -0.28806237174665184
+      ]
     },
-    "delay_2": {
-      "irr_at_a_price": 0.03701604080224585,
-      "irr_at_buy": 0.10515169035352157
-    },
-    "fixed_reserve": 84.75826339554155,
-    "cash_minus10": 83.37409801220478,
-    "cash_plus10": 85.80075821977377,
-    "dividend_tax_0.1": 83.8624461811532,
-    "dividend_tax_0.2": 83.13746424631711,
-    "yield_zero": 84.20042974235697,
-    "yield_2.4pct": 84.98010156104655,
-    "selling_ratio_shift_-0.02": 90.76776633089638,
-    "holding_irr_selling_ratio_shift_-0.02": 0.08983752919146382,
-    "selling_ratio_shift_0.02": 78.4070899010822,
-    "holding_irr_selling_ratio_shift_0.02": 0.03398451589646101,
-    "selling_ratio_shift_0.03": 75.31692079362864,
-    "holding_irr_selling_ratio_shift_0.03": 0.019118665472670382,
-    "holding_irr_compressed_recovery": 0.03177581318967648,
-    "all_paths_pe25": 109.09553718038566
+    "fixed_pe_18.23": [
+      67.51324979628725,
+      -0.019205646652064645
+    ],
+    "fixed_pe_20": [
+      72.48029325123983,
+      0.006248384497149817
+    ],
+    "fixed_pe_23": [
+      80.89901097149843,
+      0.04675113050707924
+    ],
+    "fixed_pe_25": [
+      86.51148945167084,
+      0.07215714314007038
+    ]
   },
   "reverse_conditions": {
     "market_0": {
-      "terminal_equity_needed": 551.1488181244407,
-      "pe_on_expected_core": 14.65289806922754,
-      "core_np_at_20pe": 22.695471745403214
+      "terminal_equity_needed": 562.9980997564547,
+      "pe_on_expected_core": 19.584862826386708,
+      "core_np_at_20pe": 23.519461768207798,
+      "core_np_at_12pe": 39.199102947012996
+    },
+    "market_0.085": {
+      "terminal_equity_needed": 719.0299207870379,
+      "pe_on_expected_core": 26.081316362508915,
+      "core_np_at_20pe": 31.321052819736956,
+      "core_np_at_12pe": 52.2017546995616
     },
     "market_0.18": {
-      "terminal_equity_needed": 908.944576946587,
-      "pe_on_expected_core": 26.203098132120495,
-      "core_np_at_20pe": 40.585259686510526
+      "terminal_equity_needed": 923.61980057602,
+      "pe_on_expected_core": 34.59950604478813,
+      "core_np_at_20pe": 41.55054680918606,
+      "core_np_at_12pe": 69.25091134864344
     },
     "buy_0": {
-      "terminal_equity_needed": 398.41330446814135,
-      "pe_on_expected_core": 9.722359637898924,
-      "core_np_at_20pe": 15.058696062588245
+      "terminal_equity_needed": 228.07972863470775,
+      "pe_on_expected_core": 5.640389051644974,
+      "core_np_at_20pe": 6.773543212120449,
+      "core_np_at_12pe": 11.289238686867415
+    },
+    "buy_0.085": {
+      "terminal_equity_needed": 294.5497684922795,
+      "pe_on_expected_core": 8.407898413688931,
+      "core_np_at_20pe": 10.097045204999038,
+      "core_np_at_12pe": 16.828408674998396
     },
     "buy_0.18": {
-      "terminal_equity_needed": 661.9160123082868,
-      "pe_on_expected_core": 18.22863428656122,
-      "core_np_at_20pe": 28.23383145459552
+      "terminal_equity_needed": 381.93566629288347,
+      "pe_on_expected_core": 12.046248725979877,
+      "core_np_at_20pe": 14.466340095029235,
+      "core_np_at_12pe": 24.110566825048725
     }
   }
 }

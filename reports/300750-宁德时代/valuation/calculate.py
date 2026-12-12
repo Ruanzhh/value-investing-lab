@@ -8,6 +8,21 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+def terminal_multiple(k, g, R, n, mature_g=.03, mature_R=.12):
+    """期末当年归母经营利润的倍数。显式期过后维持稳定杠杆。"""
+    assert 0 <= mature_g < k and mature_R >= mature_g and 0 <= g <= R
+    q = (1+g)/(1+k)
+    stage = sum(q**i * (1-g/R) for i in range(1, n+1))
+    return stage + q**n * (1+mature_g)*(1-mature_g/mature_R)/(k-mature_g)
+
+
+def priced_cases(x):
+    cases = deepcopy(x['probability_assessment']['cases'])
+    for case in cases:
+        case['representative_pe'] = terminal_multiple(**case['valuation'])
+    return cases
+
+
 def bridge(x, s):
     f,c=x['facts'],x['common']
     debt=sum(f[k] for k in ('short_debt','long_debt','bonds','current_noncurrent_liabilities',
@@ -69,7 +84,12 @@ def simulate(x,name='base',*,pe,margin_shift=0,portfolio_override=None):
         if sale>portfolio+1e-8:raise ValueError('资金不足：须显式调整融资或投资，不隐含填平')
         portfolio-=sale;cash+=sale
         # 分红参考核心净利及资产现金收益，未假定全部权益法收益可以收到现金。
-        target=max(parent_income*fraction+financial_cash,0)*c['dividend_target_fraction']
+        if i == 0:
+            target=max(0, c['fy2026_reported']*s['payout']-c['already_paid'])
+        else:
+            prior = rows[-1]
+            annual = prior['parent_operating_net_income'] + prior['financial_cash_income']/prior['period_fraction']
+            target=max(annual,0)*s['payout']
         dividend=min(max(cash,0),target);cash-=dividend
         assert shares>0 and cash>=-1e-8 and portfolio>=-1e-8
         assert isclose(opening_cash+parent_fcfe+financial_cash+proceeds-buyback-fund+sale-dividend,cash,abs_tol=1e-7)
@@ -182,7 +202,7 @@ def self_checks(x):
 
 def probability_weighted_forecast(x, cases=None):
     assert x['decision_policy']['return_metric']=='irr_of_expected_cashflows'
-    cases=x['probability_assessment']['cases'] if cases is None else cases
+    cases=priced_cases(x) if cases is None else cases
     assert cases and all(0 <= item['probability'] <= 1 for item in cases)
     assert isclose(sum(item['probability'] for item in cases),1,abs_tol=1e-10)
     pairs=[(item,simulate(x,item['scenario'],pe=item['representative_pe'])) for item in cases]
@@ -248,6 +268,9 @@ def calculate(x):
     market=shares*f['a_price']
     scenarios={}
     for name,s in x['scenarios'].items():
+        pes=[item['representative_pe'] for item in priced_cases(x) if item['scenario']==name]
+        s['terminal_pe_range']=sorted(set(pes))
+    for name,s in x['scenarios'].items():
         bounds=[]
         for pe in s['terminal_pe_range']:
             z=simulate(x,name,pe=pe)
@@ -288,7 +311,7 @@ def calculate(x):
     weighted['reasonable_buy']['downside_cumulative_return']=cumulative_return(down,weighted['reasonable_buy']['entry_price'],c)
     weight_sensitivities=[]
     for target in ['downside','upside']:
-        cases=deepcopy(x['probability_assessment']['cases'])
+        cases=priced_cases(x)
         base_total=sum(z['probability'] for z in cases if z['scenario']=='base')
         target_total=sum(z['probability'] for z in cases if z['scenario']==target)
         for item in cases:
@@ -310,7 +333,7 @@ def calculate(x):
             'base_two_year_delay_a_annual_return':[irr(delayed_realization(z),f['a_price'],c) for z in base],
             'base_dividend_tax_20pct_a_annual_return':[irr(z,f['a_price'],c,.2) for z in base],
             'sensitivities':sensitivities,'margin_and_multiple_grid':sensitivity_grid,
-            'revision_comparison':revision_comparison(x),'weighted_stress':weighted_stress(x),
+            'challenges':challenges(x, weighted),'weighted_stress':weighted_stress(x),
             'verification':'现金/组合/股份守恒、利息与偿债口径、PE与经营分离、IRR和盈亏平衡逆推、单位及延迟、概率归一和期望现金流检查通过'}
 
 
@@ -320,38 +343,73 @@ def concise(z):
             'irr':z['a_irr_of_expected_cashflows']}
 
 
-def revision_comparison(x):
-    """按固定顺序归因；各项相互作用归入后一步，不伪装成唯一归因。"""
-    previous = x['revision_baseline']
-    y = deepcopy(x)
-    y['research_date'] = previous['research_date']
-    for field in ('pending_cancel', 'buyback_after_oct31'):
-        y['facts'][field] = previous[field]
-    for field in ('remaining_buyback', 'first_period_fraction'):
-        y['common'][field] = previous[field]
-    y['facts']['a_price'] = previous['reference_price']
-    y['common']['private_fund_call'] = 0
-    steps = []
-
-    def record(label):
-        values = concise(probability_weighted_forecast(y))
-        steps.append(dict(step=label, **values))
-
-    record('11月25日原模型')
-    for field in ('buy', 'sell'):
-        assert isclose(steps[0][field], previous[field], abs_tol=1e-9)
-    y['research_date'] = x['research_date']
-    y['common']['first_period_fraction'] = x['common']['first_period_fraction']
-    record('固定终点并缩短首期')
-    y['facts'].update({key: x['facts'][key] for key in ('pending_cancel', 'buyback_after_oct31')})
-    y['common']['remaining_buyback'] = x['common']['remaining_buyback']
-    record('更新已付款及股份')
-    y['common']['private_fund_call'] = x['common']['private_fund_call']
-    record('计入基金投资及对应权益')
-    y['facts']['a_price'] = x['facts']['a_price']
-    record('更新参考行情')
-    assert steps[-1]['buy'] == concise(probability_weighted_forecast(x))['buy']
-    return steps
+def challenges(x, weighted):
+    c = x['common']
+    f = x['facts']
+    price = f['a_price']
+    buy = weighted['reasonable_buy']['entry_price']
+    out = {}
+    cases = priced_cases(x)
+    paths = {item['id']:simulate(x,item['scenario'],pe=item['representative_pe']) for item in cases}
+    out['path_checks'] = {}
+    for key, z in paths.items():
+        out['path_checks'][key] = dict(
+            pe=z['terminal_pe'],value=z['terminal_per_share'],buy=price_for_return(z,.18,c),
+            irr_at_buy=irr(z,buy,c),cum_at_buy=cumulative_return(z,buy,c),
+            distributions=[r['dividend_per_share'] for r in z['rows']])
+    base = paths['normal']
+    out['implied_profit'] = {}
+    for rate in [0,.09,.18]:
+        earnings = base['rows'][-1]['parent_operating_net_income']
+        capital = earnings * required_pe(base,price,c,rate)
+        out['implied_profit'][rate] = [capital/m for m in (base['terminal_pe'],12)]
+    out['flip'] = {}
+    for a,b in [(0,2),(4,2),(0,1)]:
+        lhs,rhs = cases[a],cases[b]
+        vl,vr = [price_for_return(paths[i['id']],.18,c) for i in (lhs,rhs)]
+        need = (price-buy)/(vr-vl)
+        shift = min(need,lhs['probability'])
+        moved = deepcopy(cases)
+        moved[a]['probability']-=shift
+        moved[b]['probability']+=shift
+        z = probability_weighted_forecast(x,moved)
+        if need <= lhs['probability']:
+            assert isclose(z['a_irr_of_expected_cashflows'],.18,abs_tol=1e-9)
+        out['flip'][lhs['id']+'_'+rhs['id']] = dict(required=need,shift=shift,**concise(z))
+    for label,delta_k,mult_r in [('capital_plus1pp',.01,1),('return_minus20pct',0,.8),
+                                   ('capital_minus1pp',-.01,1)]:
+        y=deepcopy(x)
+        for item in y['probability_assessment']['cases']:
+            item['valuation']['k']+=delta_k
+            item['valuation']['R']*=mult_r
+        out[label] = concise(probability_weighted_forecast(y))
+    for label,key,value in [('no_buyback','remaining_buyback',0),('lower_attribution','operating_parent_fraction',.88),
+                            ('cash_attribution','cash_parent_fraction',.85)]:
+        y=deepcopy(x)
+        y['common'][key]=value
+        out[label]=concise(probability_weighted_forecast(y))
+    y=deepcopy(x)
+    s=y['scenarios']['base']
+    s['other_revenue'][0]=7407.55-s['battery_gwh'][0]*s['battery_asp_cny_kwh'][0]*.01
+    s['core_nopat_margin'][0]=953.72*.82/7407.55
+    s['growth_capex'][0]=407.26-s['maintenance_capex'][0]
+    s['working_capital_increase'][0]=-199.48
+    alternative=simulate(y,pe=base['terminal_pe'])
+    out['broker_first_year'] = dict(buy=price_for_return(alternative,.18,c),
+        distribution=alternative['rows'][1]['dividend_per_share'],fcfe=alternative['rows'][0]['parent_operating_fcfe'],
+        weighted=concise(probability_weighted_forecast(y)))
+    # 限制信用与大额召回同时发生，假设定增发生在首年，不与经营路径叠扣。
+    cash = f['cash_equivalents']-(f['buyback_at_oct31']-f['buyback_at_sep30']+f['buyback_after_oct31'])
+    obligations=f['short_debt']+f['current_noncurrent_liabilities']+50+330+98.8+600+46.87+c['private_fund_call']
+    gap=obligations+1500+800-cash
+    shares=base['bridge']['initial_shares']+gap/100
+    min_gap=max(0,gap-98.8-f['trading_assets']*.8)
+    out['failure']=dict(cash=cash,obligations=obligations,gap=gap,shares=shares,
+        gap_if_overlap=gap-98.8,min_gap=min_gap,
+        recovery_if_overlap_and_sale=200*8/(base['bridge']['initial_shares']+min_gap/100),
+        recovery=200*8/shares,recovery_with_trading_assets=200*8/(base['bridge']['initial_shares']+
+        max(0,gap-f['trading_assets']*.8)/100))
+    return out
 
 
 def weighted_stress(x):
