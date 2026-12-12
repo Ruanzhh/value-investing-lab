@@ -30,6 +30,8 @@ AI 在提出组合建议前，先用公开资料回答三组问题。每家公�
 
 新研究和重估先从经营事实独立估算，再对照[市场预期和第三方判断](skills/deep-valuation/SKILL.md#市场预期与第三方判断)，算出不同判断对每股现金和回报的影响。独立复核时，审查者先提交自己的估算，再看原报告核对差异。后续披露用来[检验当时的预测](skills/value-investing/references/quantitative-principles.md#历史检验与概率依据)。既有报告的复核方式与资料覆盖以各自附录为准。
 
+研究还会检验竞争对手如何回应，以及[期末倍数需要多高的再投资回报](skills/value-investing/references/quantitative-principles.md#用再投入检验期末倍数)。[事前记录与核验](skills/update-reports/SKILL.md#事前记录与核验)把本方预测、同期外部预测和简单历史基准留在公司证据附录，披露后用同一实绩评分。首个[古井贡酒样本](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)尚待年报核验。
+
 > **方法与基建**：[`value-investing`](skills/value-investing/SKILL.md) 维护投资理念与[量化原则](skills/value-investing/references/quantitative-principles.md)；[`deep-valuation`](skills/deep-valuation/SKILL.md) 指导取证、挑战与报告产出；[`valuation-review`](skills/valuation-review/SKILL.md) 审查已有研究的证据、分歧与估值推导；[`portfolio-decision`](skills/portfolio-decision/SKILL.md) 根据已有研究、个人持仓与可投资现金形成组合建议。
 
 ## 公司研究
