@@ -1,18 +1,19 @@
 {
-  "date": "2026-11-19",
+  "date": "2026-12-12",
   "end_date": "2029-11-19",
   "payment_dates": [
     "2027-11-19",
     "2028-11-19",
     "2029-11-19"
   ],
-  "reference_price": 5.65,
-  "reference_price_date": "2026-11-18",
+  "reference_price": 5.66,
+  "reference_price_date": "2026-12-11",
   "shares": 144.42199726,
   "new_shares": 15.34540509,
   "cash_consideration": 5.35225,
   "ppa_amortization": 0.54,
   "target_tax": 0.25,
+  "first_target_fraction": 0.5,
   "net_cash_yield": 0.012,
   "buy_fee": 0.0003,
   "sell_fee": 0.0008,

@@ -1,24 +1,25 @@
 {
-  "asof": "2026-12-07",
+  "asof": "2026-12-12",
   "end": "2029-11-19",
   "expected": {
     "operating": 438.6094612708935,
-    "terminal_equity": 7293.479121284596,
-    "terminal_per_share": 96.86504911783081,
-    "buy": 67.2350037271177,
-    "sell": 95.90451919737247,
-    "buy_cap": 4986.550433213213,
-    "sell_cap": 7112.853353763977,
-    "strict_sell": 101.29234777713773,
-    "strict_sell_cap": 7512.446979839303,
-    "reference_irr": 0.04587026710067488,
+    "terminal_equity": 7289.056988670798,
+    "terminal_per_share": 96.80625907237834,
+    "buy": 67.36116435908792,
+    "sell": 95.91395884622808,
+    "buy_cap": 4996.065844716908,
+    "sell_cap": 7113.779258160549,
+    "strict_sell": 101.2747568974652,
+    "strict_sell_cap": 7511.380758951669,
+    "holding_irr": 0.05028361913482138,
+    "reference_irr": 0.049532669621383474,
     "net_flows": {
-      "2027-07-15": 3.13442653657167,
+      "2027-07-15": 3.14591990301764,
       "2027-11-27": 0.5,
-      "2028-07-15": 2.9407368477764715,
+      "2028-07-15": 2.940428709208977,
       "2028-11-27": 0.5,
-      "2029-07-15": 3.1577901994692947,
-      "2029-11-19": 96.76818406871296
+      "2029-07-15": 3.157097875455958,
+      "2029-11-19": 96.70945281330596
     },
     "cases": [
       {
@@ -32,19 +33,19 @@
             "consumer": 3347.906249999999,
             "other": 1448.3999999999999,
             "operating": 402.8935620449999,
-            "total_recurring": 423.14855315375445,
-            "fcfe": 314.7858808782065,
+            "total_recurring": 423.10843924921085,
+            "fcfe": 310.03590057622023,
             "reinvest": 56.144999999999996,
-            "holders_dividend": 246.73429234609512,
-            "retained_liquid": 1401.7100093485096,
+            "holders_dividend": 247.63316805803981,
+            "retained_liquid": 1395.7141963789,
             "shares": 75.2175269,
-            "option_proceeds": 4.6002450432,
-            "conversion_cash": 73.8352384,
+            "option_proceeds": 4.5038157824,
+            "conversion_cash": 73.86714719999999,
             "put_premium": 0.0,
             "required_buffer": 514.8627520796427,
             "buffer_increase": 14.862752079642746,
-            "period_fraction": 0.9506849315068494,
-            "financial_income": 19.256114834898185
+            "period_fraction": 0.936986301369863,
+            "financial_income": 18.941063024219577
           },
           {
             "year": 2028,
@@ -52,11 +53,11 @@
             "consumer": 3482.4083835937486,
             "other": 1549.788,
             "operating": 434.9020370360677,
-            "total_recurring": 456.80375852417416,
+            "total_recurring": 456.7139516998198,
             "fcfe": 350.3189040171336,
             "reinvest": 61.07,
-            "holders_dividend": 275.0465595499404,
-            "retained_liquid": 1498.8840753038094,
+            "holders_dividend": 275.02048551198703,
+            "retained_liquid": 1492.8245295477986,
             "shares": 75.2175269,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
@@ -64,7 +65,7 @@
             "required_buffer": 538.3758850985769,
             "buffer_increase": 23.513133018934127,
             "period_fraction": 1.0,
-            "financial_income": 21.901721488106443
+            "financial_income": 21.811914663752066
           },
           {
             "year": 2029,
@@ -72,38 +73,38 @@
             "consumer": 3604.815038277069,
             "other": 1650.52422,
             "operating": 458.431652042322,
-            "total_recurring": 481.78910467888085,
+            "total_recurring": 481.69848864678585,
             "fcfe": 369.19304805563667,
             "reinvest": 65.995,
-            "holders_dividend": 296.92244304071323,
-            "retained_liquid": 1589.9712657936916,
+            "holders_dividend": 296.86406860488285,
+            "retained_liquid": 1583.8775160502164,
             "shares": 75.2175269,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
-            "put_premium": 4.5408671616,
+            "put_premium": 4.5428295528,
             "required_buffer": 561.6194890852622,
             "buffer_increase": 23.243603986685343,
             "period_fraction": 1.0,
-            "financial_income": 23.357452636558847
+            "financial_income": 23.26683660446384
           }
         ],
-        "opening_cash": 1235.9668225383002,
-        "base_shares": 74.16598730999999,
-        "nav": 160.97703779578845,
-        "terminal_equity": 8168.991432181988,
-        "terminal_per_share": 108.60489262087117,
+        "opening_cash": 1235.9994378540998,
+        "base_shares": 74.16834154,
+        "nav": 162.17862567678864,
+        "terminal_equity": 8164.0992703195125,
+        "terminal_per_share": 108.53985243590232,
         "flows": {
-          "2027-07-15": 3.280276585989364,
+          "2027-07-15": 3.292226935183106,
           "2027-11-27": 0.5,
-          "2028-07-15": 3.156681771997218,
+          "2028-07-15": 3.1563351235626316,
           "2028-11-27": 0.5,
-          "2029-07-15": 3.4475166929572802
+          "2029-07-15": 3.4467406180418156
         },
         "operating": 458.431652042322,
-        "reference_irr": 0.0872211508171955,
-        "cumulative": 0.2659112756386399,
-        "buy_irr": 0.22672750110643458,
-        "buy_cumulative": 0.7738007684502419
+        "reference_irr": 0.09124066349162152,
+        "cumulative": 0.27754161239311514,
+        "buy_irr": 0.22696770880926753,
+        "buy_cumulative": 0.7696755836483533
       },
       {
         "path": "base",
@@ -116,19 +117,19 @@
             "consumer": 3347.906249999999,
             "other": 1448.3999999999999,
             "operating": 402.8935620449999,
-            "total_recurring": 423.14855315375445,
-            "fcfe": 314.7858808782065,
+            "total_recurring": 423.10843924921085,
+            "fcfe": 310.03590057622023,
             "reinvest": 56.144999999999996,
-            "holders_dividend": 246.73429234609512,
-            "retained_liquid": 1401.7100093485096,
+            "holders_dividend": 247.63316805803981,
+            "retained_liquid": 1395.7141963789,
             "shares": 75.2175269,
-            "option_proceeds": 4.6002450432,
-            "conversion_cash": 73.8352384,
+            "option_proceeds": 4.5038157824,
+            "conversion_cash": 73.86714719999999,
             "put_premium": 0.0,
             "required_buffer": 514.8627520796427,
             "buffer_increase": 14.862752079642746,
-            "period_fraction": 0.9506849315068494,
-            "financial_income": 19.256114834898185
+            "period_fraction": 0.936986301369863,
+            "financial_income": 18.941063024219577
           },
           {
             "year": 2028,
@@ -136,11 +137,11 @@
             "consumer": 3482.4083835937486,
             "other": 1549.788,
             "operating": 434.9020370360677,
-            "total_recurring": 456.80375852417416,
+            "total_recurring": 456.7139516998198,
             "fcfe": 350.3189040171336,
             "reinvest": 61.07,
-            "holders_dividend": 275.0465595499404,
-            "retained_liquid": 1498.8840753038094,
+            "holders_dividend": 275.02048551198703,
+            "retained_liquid": 1492.8245295477986,
             "shares": 75.2175269,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
@@ -148,7 +149,7 @@
             "required_buffer": 538.3758850985769,
             "buffer_increase": 23.513133018934127,
             "period_fraction": 1.0,
-            "financial_income": 21.901721488106443
+            "financial_income": 21.811914663752066
           },
           {
             "year": 2029,
@@ -156,38 +157,38 @@
             "consumer": 3604.815038277069,
             "other": 1650.52422,
             "operating": 458.431652042322,
-            "total_recurring": 481.78910467888085,
+            "total_recurring": 481.69848864678585,
             "fcfe": 369.19304805563667,
             "reinvest": 65.995,
-            "holders_dividend": 296.92244304071323,
-            "retained_liquid": 1589.9712657936916,
+            "holders_dividend": 296.86406860488285,
+            "retained_liquid": 1583.8775160502164,
             "shares": 75.2175269,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
-            "put_premium": 4.5408671616,
+            "put_premium": 4.5428295528,
             "required_buffer": 561.6194890852622,
             "buffer_increase": 23.243603986685343,
             "period_fraction": 1.0,
-            "financial_income": 23.357452636558847
+            "financial_income": 23.26683660446384
           }
         ],
-        "opening_cash": 1235.9668225383002,
-        "base_shares": 74.16598730999999,
-        "nav": 160.97703779578845,
-        "terminal_equity": 6335.2648240127,
-        "terminal_per_share": 84.22591229880892,
+        "opening_cash": 1235.9994378540998,
+        "base_shares": 74.16834154,
+        "nav": 162.17862567678864,
+        "terminal_equity": 6330.372662150225,
+        "terminal_per_share": 84.16087211384007,
         "flows": {
-          "2027-07-15": 3.280276585989364,
+          "2027-07-15": 3.292226935183106,
           "2027-11-27": 0.5,
-          "2028-07-15": 3.156681771997218,
+          "2028-07-15": 3.1563351235626316,
           "2028-11-27": 0.5,
-          "2029-07-15": 3.4475166929572802
+          "2029-07-15": 3.4467406180418156
         },
         "operating": 458.431652042322,
-        "reference_irr": 0.0027303157855457227,
-        "cumulative": 0.007655558934791973,
-        "buy_irr": 0.1321018481558457,
-        "buy_cumulative": 0.4119316567979665
+        "reference_irr": 0.006003627079089413,
+        "cumulative": 0.016794949970336148,
+        "buy_irr": 0.13181615801785018,
+        "buy_cumulative": 0.40848421615698904
       },
       {
         "path": "up",
@@ -200,19 +201,19 @@
             "consumer": 3446.625,
             "other": 1523.2,
             "operating": 445.5681694275,
-            "total_recurring": 465.71471222290177,
-            "fcfe": 309.0589453337645,
+            "total_recurring": 465.67344726229885,
+            "fcfe": 304.1831484922918,
             "reinvest": 89.635,
-            "holders_dividend": 259.8335516999918,
-            "retained_liquid": 1382.7807142728193,
+            "holders_dividend": 260.77391381456476,
+            "retained_liquid": 1376.6180054306685,
             "shares": 75.2175269,
-            "option_proceeds": 4.6002450432,
-            "conversion_cash": 73.8352384,
+            "option_proceeds": 4.5038157824,
+            "conversion_cash": 73.86714719999999,
             "put_premium": 0.0,
             "required_buffer": 529.3213554644342,
             "buffer_increase": 29.32135546443419,
-            "period_fraction": 0.9506849315068494,
-            "financial_income": 19.15301465754635
+            "period_fraction": 0.936986301369863,
+            "financial_income": 18.838369916441675
           },
           {
             "year": 2028,
@@ -220,11 +221,11 @@
             "consumer": 3672.55126875,
             "other": 1705.9840000000002,
             "operating": 499.5879377054781,
-            "total_recurring": 521.0785302203358,
+            "total_recurring": 520.9862298885696,
             "fcfe": 361.1199275764369,
             "reinvest": 97.515,
-            "holders_dividend": 316.68600431157324,
-            "retained_liquid": 1448.7052300525406,
+            "holders_dividend": 316.6579441383632,
+            "retained_liquid": 1442.4782810518336,
             "shares": 75.2175269,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
@@ -232,7 +233,7 @@
             "required_buffer": 570.2743655934754,
             "buffer_increase": 40.95301012904122,
             "period_fraction": 1.0,
-            "financial_income": 21.4905925148577
+            "financial_income": 21.39829218309149
           },
           {
             "year": 2029,
@@ -240,38 +241,38 @@
             "consumer": 3876.1942366021876,
             "other": 1876.5824000000002,
             "operating": 543.6425696578798,
-            "total_recurring": 566.8083027704241,
+            "total_recurring": 566.7154516725415,
             "fcfe": 403.886001467378,
             "reinvest": 101.455,
-            "holders_dividend": 354.3334005498283,
-            "retained_liquid": 1595.2588024826346,
+            "holders_dividend": 354.2706363242273,
+            "retained_liquid": 1589.033675409646,
             "shares": 76.00309804,
             "option_proceeds": 0.0,
-            "conversion_cash": 73.8352384,
+            "conversion_cash": 73.86714719999999,
             "put_premium": 0.0,
             "required_buffer": 608.5759337839772,
             "buffer_increase": 38.301568190501825,
             "period_fraction": 1.0,
-            "financial_income": 23.1657331125443
+            "financial_income": 23.0728820146617
           }
         ],
-        "opening_cash": 1235.9668225383002,
-        "base_shares": 74.16598730999999,
-        "nav": 194.30185935494612,
-        "terminal_equity": 11031.484346021536,
-        "terminal_per_share": 145.14519316325408,
+        "opening_cash": 1235.9994378540998,
+        "base_shares": 74.16834154,
+        "nav": 195.74376481214637,
+        "terminal_equity": 11026.701124405748,
+        "terminal_per_share": 145.08225860217513,
         "flows": {
-          "2027-07-15": 3.4544282750140756,
+          "2027-07-15": 3.466930176543265,
           "2027-11-27": 0.5,
-          "2028-07-15": 3.7102687679774444,
+          "2028-07-15": 3.7098957143240403,
           "2028-11-27": 0.5,
-          "2029-07-15": 4.167259562671221
+          "2029-07-15": 4.16643375126064
         },
         "operating": 543.6425696578798,
-        "reference_irr": 0.19809274253822695,
-        "cumulative": 0.6683455020274665,
-        "buy_irr": 0.3516645762888505,
-        "buy_cumulative": 1.337693478592234
+        "reference_irr": 0.20315282486151276,
+        "cumulative": 0.6838850356127735,
+        "buy_irr": 0.35264833438210064,
+        "buy_cumulative": 1.332550426762774
       },
       {
         "path": "up",
@@ -284,19 +285,19 @@
             "consumer": 3446.625,
             "other": 1523.2,
             "operating": 445.5681694275,
-            "total_recurring": 465.71471222290177,
-            "fcfe": 309.0589453337645,
+            "total_recurring": 465.67344726229885,
+            "fcfe": 304.1831484922918,
             "reinvest": 89.635,
-            "holders_dividend": 259.8335516999918,
-            "retained_liquid": 1382.7807142728193,
+            "holders_dividend": 260.77391381456476,
+            "retained_liquid": 1376.6180054306685,
             "shares": 75.2175269,
-            "option_proceeds": 4.6002450432,
-            "conversion_cash": 73.8352384,
+            "option_proceeds": 4.5038157824,
+            "conversion_cash": 73.86714719999999,
             "put_premium": 0.0,
             "required_buffer": 529.3213554644342,
             "buffer_increase": 29.32135546443419,
-            "period_fraction": 0.9506849315068494,
-            "financial_income": 19.15301465754635
+            "period_fraction": 0.936986301369863,
+            "financial_income": 18.838369916441675
           },
           {
             "year": 2028,
@@ -304,11 +305,11 @@
             "consumer": 3672.55126875,
             "other": 1705.9840000000002,
             "operating": 499.5879377054781,
-            "total_recurring": 521.0785302203358,
+            "total_recurring": 520.9862298885696,
             "fcfe": 361.1199275764369,
             "reinvest": 97.515,
-            "holders_dividend": 316.68600431157324,
-            "retained_liquid": 1448.7052300525406,
+            "holders_dividend": 316.6579441383632,
+            "retained_liquid": 1442.4782810518336,
             "shares": 75.2175269,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
@@ -316,7 +317,7 @@
             "required_buffer": 570.2743655934754,
             "buffer_increase": 40.95301012904122,
             "period_fraction": 1.0,
-            "financial_income": 21.4905925148577
+            "financial_income": 21.39829218309149
           },
           {
             "year": 2029,
@@ -324,38 +325,38 @@
             "consumer": 3876.1942366021876,
             "other": 1876.5824000000002,
             "operating": 543.6425696578798,
-            "total_recurring": 566.8083027704241,
+            "total_recurring": 566.7154516725415,
             "fcfe": 403.886001467378,
             "reinvest": 101.455,
-            "holders_dividend": 354.3334005498283,
-            "retained_liquid": 1595.2588024826346,
+            "holders_dividend": 354.2706363242273,
+            "retained_liquid": 1589.033675409646,
             "shares": 76.00309804,
             "option_proceeds": 0.0,
-            "conversion_cash": 73.8352384,
+            "conversion_cash": 73.86714719999999,
             "put_premium": 0.0,
             "required_buffer": 608.5759337839772,
             "buffer_increase": 38.301568190501825,
             "period_fraction": 1.0,
-            "financial_income": 23.1657331125443
+            "financial_income": 23.0728820146617
           }
         ],
-        "opening_cash": 1235.9668225383002,
-        "base_shares": 74.16598730999999,
-        "nav": 194.30185935494612,
-        "terminal_equity": 8313.271497732138,
-        "terminal_per_share": 109.38069252594032,
+        "opening_cash": 1235.9994378540998,
+        "base_shares": 74.16834154,
+        "nav": 195.74376481214637,
+        "terminal_equity": 8308.48827611635,
+        "terminal_per_share": 109.31775796486137,
         "flows": {
-          "2027-07-15": 3.4544282750140756,
+          "2027-07-15": 3.466930176543265,
           "2027-11-27": 0.5,
-          "2028-07-15": 3.7102687679774444,
+          "2028-07-15": 3.7098957143240403,
           "2028-11-27": 0.5,
-          "2029-07-15": 4.167259562671221
+          "2029-07-15": 4.16643375126064
         },
         "operating": 543.6425696578798,
-        "reference_irr": 0.09472931900861303,
-        "cumulative": 0.2894786822250792,
-        "buy_irr": 0.2358952155380375,
-        "buy_cumulative": 0.8068235281948501
+        "reference_irr": 0.09884411402241822,
+        "cumulative": 0.3013639436228166,
+        "buy_irr": 0.23619966600608955,
+        "buy_cumulative": 0.8026747419644693
       },
       {
         "path": "down",
@@ -368,19 +369,19 @@
             "consumer": 2978.625,
             "other": 1326.0,
             "operating": 316.3929507375,
-            "total_recurring": 335.68540901553354,
-            "fcfe": 222.44110371526176,
+            "total_recurring": 335.660913633962,
+            "fcfe": 219.685652335296,
             "reinvest": 115.245,
-            "holders_dividend": 189.9708351458761,
-            "retained_liquid": 1291.378385527537,
-            "shares": 74.27829797999999,
-            "option_proceeds": 4.6002450432,
+            "holders_dividend": 190.68993644643186,
+            "retained_liquid": 1287.5527868146517,
+            "shares": 74.27829798,
+            "option_proceeds": 4.5038157824,
             "conversion_cash": 0.0,
             "put_premium": 0.0,
             "required_buffer": 468.7872220543615,
             "buffer_increase": -31.212777945638493,
-            "period_fraction": 0.9506849315068494,
-            "financial_income": 18.341049376651114
+            "period_fraction": 0.936986301369863,
+            "financial_income": 18.053817289287736
           },
           {
             "year": 2028,
@@ -388,19 +389,19 @@
             "consumer": 2889.861975,
             "other": 1326.0,
             "operating": 296.2481993970525,
-            "total_recurring": 316.0850724231284,
+            "total_recurring": 316.02775213042725,
             "fcfe": 228.04943953376974,
             "reinvest": 75.845,
-            "holders_dividend": 174.55641268807744,
-            "retained_liquid": 1364.7082853993052,
-            "shares": 74.27829797999999,
+            "holders_dividend": 174.54367508966027,
+            "retained_liquid": 1360.838103992136,
+            "shares": 74.27829798,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
             "put_premium": 0.0,
             "required_buffer": 461.14098191764424,
             "buffer_increase": -7.646240136717267,
             "period_fraction": 1.0,
-            "financial_income": 19.83687302607594
+            "financial_income": 19.779552733374747
           },
           {
             "year": 2029,
@@ -408,130 +409,130 @@
             "consumer": 2918.7605947499997,
             "other": 1359.1499999999999,
             "operating": 310.97415486416173,
-            "total_recurring": 332.2149450679242,
+            "total_recurring": 332.15702666164367,
             "fcfe": 266.32468062466876,
             "reinvest": 39.4,
-            "holders_dividend": 164.36423766002676,
-            "retained_liquid": 1483.3686514061096,
-            "shares": 74.27829797999999,
+            "holders_dividend": 164.33443110782218,
+            "retained_liquid": 1479.4683957536645,
+            "shares": 74.27829798,
             "option_proceeds": 0.0,
             "conversion_cash": 0.0,
-            "put_premium": 4.5408671616,
+            "put_premium": 4.5428295528,
             "required_buffer": 466.39045615713724,
             "buffer_increase": 5.249474239492997,
             "period_fraction": 1.0,
-            "financial_income": 21.240790203762458
+            "financial_income": 21.182871797481948
           }
         ],
-        "opening_cash": 1235.9668225383002,
-        "base_shares": 74.16598730999999,
-        "nav": 105.43566853052563,
-        "terminal_equity": 4387.571713714091,
-        "terminal_per_share": 59.06936255991594,
+        "opening_cash": 1235.9994378540998,
+        "base_shares": 74.16834154,
+        "nav": 106.2367271178591,
+        "terminal_equity": 4384.472516648979,
+        "terminal_per_share": 59.02763843390073,
         "flows": {
-          "2027-07-15": 2.5575550370988203,
+          "2027-07-15": 2.5672362134331155,
           "2027-11-27": 0.5,
-          "2028-07-15": 1.8500324783300517,
+          "2028-07-15": 1.8498609935388866,
           "2028-11-27": 0.5,
-          "2029-07-15": 1.7128164232341876
+          "2029-07-15": 1.7124151411233262
         },
         "operating": 310.97415486416173,
-        "reference_irr": -0.11873155155906506,
-        "cumulative": -0.29875137985866074,
-        "buy_irr": -0.006268970361460624,
-        "buy_cumulative": -0.017407171245981234
+        "reference_irr": -0.11642881773956121,
+        "cumulative": -0.29233639425024494,
+        "buy_irr": -0.007146742289691421,
+        "buy_cumulative": -0.019730557201969923
       }
     ]
   },
   "stress": {
     "margin_minus_2pp": {
-      "buy": 56.66130184445534,
-      "sell": 80.66280444952146,
-      "strict_sell": 85.17240569571624,
-      "reference_irr": -0.016675186142850185
+      "buy": 56.77238904189617,
+      "sell": 80.67698199533486,
+      "strict_sell": 85.16412390217833,
+      "reference_irr": -0.013512336487800314
     },
     "wc_extra_60": {
-      "buy": 65.78126887619429,
-      "sell": 93.79093427950616,
-      "strict_sell": 99.0542526682935,
-      "reference_irr": 0.03761232636431078
+      "buy": 65.91105171549967,
+      "sell": 93.80927413185367,
+      "strict_sell": 99.0466774432708,
+      "reference_irr": 0.041242071455975915
     },
     "lower_nav_300": {
-      "buy": 64.67370101034788,
-      "sell": 92.18685096804614,
-      "strict_sell": 97.35659822186066,
-      "reference_irr": 0.031257722384843256
+      "buy": 64.79457073090501,
+      "sell": 92.19504737174982,
+      "strict_sell": 97.33873777005486,
+      "reference_irr": 0.034794384676610446
     },
     "all_pe_10max": {
-      "buy": 56.97344799117586,
-      "sell": 80.97786990299434,
-      "strict_sell": 85.48525485539707,
-      "reference_irr": -0.015537775100342655
+      "buy": 57.076331946607624,
+      "sell": 80.97929324769075,
+      "strict_sell": 85.4633783576397,
+      "reference_irr": -0.012408623100154725
     },
     "base_ttm_margin": {
-      "buy": 63.34997895167343,
-      "sell": 90.29319365255539,
-      "strict_sell": 95.35603384396147,
-      "reference_irr": 0.023667723389466766
+      "buy": 63.469647263233185,
+      "sell": 90.30298446061242,
+      "strict_sell": 95.34039504974564,
+      "reference_irr": 0.027145676501556637
     },
     "supplier_credit_unwind": {
-      "buy": 65.25238517980908,
-      "sell": 93.02429724780727,
-      "strict_sell": 98.2428004624521,
-      "reference_irr": 0.0345846460257927
+      "buy": 65.40288093492674,
+      "sell": 93.07400382028409,
+      "strict_sell": 98.26864298495077,
+      "reference_irr": 0.03831474405134683
     },
     "downweight_to_40": {
-      "buy": 63.082405133611516,
-      "sell": 89.94539871246519,
-      "strict_sell": 94.9934477574144,
-      "reference_irr": 0.02227935548390325
+      "buy": 63.201040945956535,
+      "sell": 89.95449743406077,
+      "strict_sell": 94.9771910531558,
+      "reference_irr": 0.02573944112681803
     },
     "cb_cash": {
-      "buy": 67.52988611948867,
-      "sell": 96.31550894914466,
-      "strict_sell": 101.72502843382243,
-      "reference_irr": 0.047464446871070654
+      "buy": 67.65614065319757,
+      "sell": 96.32429694846363,
+      "strict_sell": 101.70662618610444,
+      "reference_irr": 0.05113921373606878
     },
     "cb_all_convert": {
-      "buy": 67.31316315444234,
-      "sell": 96.02319424442486,
-      "strict_sell": 101.41874187776268,
-      "reference_irr": 0.04632923878716155
+      "buy": 67.44012222113479,
+      "sell": 96.03360933962824,
+      "strict_sell": 101.40215182282898,
+      "reference_irr": 0.04999873692394685
     },
     "tax20": {
-      "buy": 65.65048936031896,
-      "sell": 93.97900805755262,
-      "strict_sell": 99.30707473255046,
-      "reference_irr": 0.038368856369080606
+      "buy": 65.77110999576118,
+      "sell": 93.98534833044661,
+      "strict_sell": 99.28686274756295,
+      "reference_irr": 0.04192115467157931
     },
     "cxmt_zero": {
-      "buy": 67.4907061271363,
-      "sell": 96.1971082579121,
-      "strict_sell": 101.59134829313362,
-      "reference_irr": 0.04701732858315266
+      "buy": 67.60495884772999,
+      "sell": 96.19244332825303,
+      "strict_sell": 101.55926864553706,
+      "reference_irr": 0.050640548605977664
     },
     "cxmt_146": {
-      "buy": 67.179601540447,
-      "sell": 95.84112490092222,
-      "strict_sell": 101.22756433200533,
-      "reference_irr": 0.04562201750652395
+      "buy": 67.30834221988215,
+      "sell": 95.85362054178935,
+      "strict_sell": 101.21311268538297,
+      "reference_irr": 0.049292892924233
     },
     "other_treasury_reissued": {
-      "buy": 66.663131239121,
-      "sell": 95.08808951493039,
-      "strict_sell": 100.42995307391975,
-      "reference_irr": 0.042694835383113694
+      "buy": 66.78821897243185,
+      "sell": 95.09744888557132,
+      "strict_sell": 100.41251201913735,
+      "reference_irr": 0.04632928033797812
     },
     "two_year_delay_no_further_dividends": {
-      "buy": 50.52948956145036,
-      "sell": 89.39974121376127,
-      "strict_sell": 97.74687595535322,
-      "reference_irr": 0.027751913695915786,
-      "irr_at_buy": 0.10676531694170655
+      "buy": 50.62791847311094,
+      "sell": 89.40963754237177,
+      "strict_sell": 97.73047625472061,
+      "reference_irr": 0.029893045396247486,
+      "irr_at_buy": 0.10655210155412498
     }
   },
   "uniform_pe_required": {
-    "0": 10.515013335455428,
-    "0.18": 20.252540462742388
+    "0": 10.368596266234212,
+    "0.18": 19.948601200715576
   }
 }

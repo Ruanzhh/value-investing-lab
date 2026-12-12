@@ -1,8 +1,16 @@
 # 古井贡酒：证据、口径与尚未解决的问题
 
+**独立复核通过（2026-12-12）。** 中期每股1元已在全年预算内。即使分红如期，销售费率高出假设2个百分点仍会把上限压到78.41元。评级取决于渠道利润和基酒占资。 [巨潮公告目录](https://www.cninfo.com.cn/new/disclosure/stock?stockCode=000596&orgId=gssz0000596) · [计算依据](../valuation/README.md)
+
+**增量核查截至 2026-12-12。** 从11月7日（含）检索[公告目录](https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=000596&begin_time=2026-11-07&end_time=2026-12-12)、调研及同业资料，未见比三季报更新的定期报告、新的分红实施日或可核实终端库存的说明会。复查三季报利润表、现金流量表和半年报量价。11月26日股东会通过中期预案，A/B均通过，合计同意99.9930%。[11月27日决议第2页](raw/20261127股东会决议.pdf#page=2) · [公开全文](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12725662&stockid=200596)
+
+[国泰海通12月6日公开正文](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/search/rptid/849913980137/index.phtml)以安徽宴席需求和密集终端支持费用回落，预计2026–2028归母23.1、30.3、34.9亿。比11月观点的后两年31.66、37.16亿低，仍高于本模型前两滚动年的24.98、28.33亿。该机构隐含本年第四季约0.50亿，本模型1.90亿，需要25.30亿收入实现约7.5%净利率，明显高于第三季，靠旺季费用回落才能成立。若首年一次性少1.4亿且等额少收现，旧审查估算当时买入价少0.21元，若费率持续高2个百分点，本次上限则降至78.41元。[12月11日古20零售监测](https://finance.sina.com.cn/chanjing/jync/2026-12-11/doc-inkctktv5007361.shtml)522元，无法判断价差中谁承担促销。[个人观点与同业比较](review-20261117.md)所质疑的返利、真实回款仍待验证，暂不提高强修复概率。
+
+[12月11日A股日线](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000596,day,2026-12-09,2026-12-11,4,)收113.45元，[B股日线](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz200596,day,2026-12-09,2026-12-11,4,)收54.77港元，[外汇局中间价](https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do)每百港元85.653元人民币。
+
 [2026-11-17重估必要性审查](review-20261117.md)：暂不整体重估，保留费用与现金条件；含分歧核验及压力复算，未替换正式估值。
 
-[返回主报告](../README.md)。检索截至2026-11-07；财报截至2026-09-30。以下页码均为PDF文件页序，从1开始，半年报页序比印刷页码大1。金额无特别说明均为亿元。原件中的电话、地址等是上市公司公开披露信息，本研究未采集私人联系方式。
+[返回主报告](../README.md)。下列原始资料首查截至2026-11-07；财报截至2026-09-30。以下页码均为PDF文件页序，从1开始，半年报页序比印刷页码大1。金额无特别说明均为亿元。原件中的电话、地址等是上市公司公开披露信息，本研究未采集私人联系方式。
 
 ## 核心原件与外部来源
 
@@ -12,7 +20,7 @@
 | F2 | [2026半年报](https://static.cninfo.com.cn/finalpage/2026-08-29/1225524329.PDF)，2026-08-29；[本地原件](raw/2026半年报.pdf)，142页，未经审计 | 第7页主要财务；10–14页产品、销量、经销商、区域、费用；22、24–25页治理和重大事项；34–44页报表；103页存货；114页保证金、预提费用；121–124页现金调节；132–136页关联方和或有事项。 |
 | F3 | [2026三季报](https://static.cninfo.com.cn/finalpage/2026-10-30/1225642369.PDF)，2026-10-30；[本地原件](raw/2026三季报.pdf)，12页，未经审计 | 第2页主要数据；4页变动解释、股东；6–10页合并报表；11–12页现金流。最新报告未提供半年报同等详细附注。 |
 | M1 | [投资者关系记录2026-001](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000933&gather=1&id=12352785)，2026-05-25；[本地原件](raw/2025年度业绩说明会.pdf)，11页 | 第2问现金流分类，第4、13问库存，第8问产品定位，第10、14问智能园，第15问费用，第17、20问减值，第18问利息与子公司借款，第19问B股，第22问分红。管理层答复不是独立验证。[下载地址](https://file.finance.sina.com.cn/211.154.219.97:9494/MRGG/CNSESZ_STOCK/2026/2026-5/2026-05-25/12352785.PDF)的网页/PDF索引标题曾显示其他公司，实际下载文件封面、代码、日期与正文均为古井，按正文确认。 |
-| C1 | [2026中期利润分配预案](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000933&gather=1&id=12678864)，2026-10-30 | 每股1元，合计5.286亿元；截至研究时仅董事会通过，仍须股东会批准。没有当作已发现金。 |
+| C1 | [2026中期利润分配预案](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=10000933&gather=1&id=12678864)，2026-10-30 | 每股1元，合计5.286亿元；原研究时仅董事会通过，11月26日已获股东会批准。没有当作已发现金。 |
 | C2 | [2026年7月年度分红实施记录](https://money.finance.sina.com.cn/corp/go.php/vISSUE_ShareBonus/stockid/000596.phtml)及[分红日期交叉来源](https://etnet.com.hk/www/sc/ashares/quote_dividend.php?code=000596) | 2025年度末期每股3.4元，2026-07-17除息/发放；2月已发每股1元。它们发生在研究日前，不再计入持有期收入。三季报股利支付总额交叉核验。 |
 | P1 | [迎驾2026三季报公告](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12674883&stockid=603198)，2026-10-30 | 前三季营收48.29、归母15.75、经营现金流15.91；同比+6.93%、+4.25%、+101.76%。同区域竞争对照，不据此推算古井丢失的份额。 |
 | P2 | [口子窖2026三季报公告](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12676005&stockid=603589)，2026-10-30 | 前三季营收26.14、归母3.84、经营现金流-2.06；营收及利润同比-17.62%、-48.23%。行业压力真实，但企业表现分化。 |

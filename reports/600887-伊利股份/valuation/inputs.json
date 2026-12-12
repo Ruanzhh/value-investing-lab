@@ -1,14 +1,14 @@
 {
-  "as_of": "2026-11-19",
+  "as_of": "2026-12-12",
   "terminal_date": "2029-11-19",
   "currency": "CNY",
-  "reference_price": 32.39,
-  "reference_price_date": "2026-11-18",
+  "reference_price": 34.7,
+  "reference_price_date": "2026-12-11",
   "issued_shares_100m": 63.25360667,
-  "treasury_shares_100m": 0.034806,
-  "buyback_paid_100m": 0.99994405,
+  "treasury_shares_100m": 0.06525,
+  "buyback_paid_100m": 1.9998469,
   "buyback_total_100m": 10,
-  "future_buyback_price": 32,
+  "future_buyback_price": 34.7,
   "future_buyback_date": "2027-03-15",
   "cash_after_tax_yield": 0.015,
   "buy_fee": 0.0003,
@@ -17,7 +17,7 @@
   "buy_return": 0.18,
   "sell_return": 0.04,
   "dividend_dates": [
-    "2026-12-20",
+    "2026-12-16",
     "2027-06-15",
     "2027-12-20",
     "2028-06-15",
@@ -297,5 +297,8 @@
       "pe": 12,
       "payout": 0.65
     }
-  ]
+  ],
+  "operating_start": "2026-11-19",
+  "buyback_open_paid_100m": 0.99994405,
+  "november_payment_date": "2026-11-30"
 }

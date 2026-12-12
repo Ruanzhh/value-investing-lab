@@ -1,5 +1,19 @@
 # 三一重工证据与未解问题
 
+**独立复核通过（2026-12-12）。** 按股本月报区分库存与注销，未把客户担保上限当作已损失现金。若仅延后一年兑现，新增年化降至3.66%，需跟踪海外备件及信用占用。 [巨潮公告目录](https://www.cninfo.com.cn/new/disclosure/stock?stockCode=600031&orgId=gssh0600031) · [计算依据](../valuation/README.md)
+
+**增量核查截至 2026-12-12**。自 2026-11-24 起复查[A 股公告目录](https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=600031&begin_time=2026-11-07&end_time=2026-12-12)、最近一期三季报和下列经营及股本证据。研究日为非交易日，按[12 月 11 日未复权收盘](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600031,day,2026-12-09,2026-12-11,4,)比较回报，未计周末至可交易日的价格变动。
+
+[11 月 27 日披露表第 1、4 页](https://static.cninfo.com.cn/finalpage/2026-11-28/1225692050.PDF)列新增回购 54,600 股、1,004,839 元。[12 月 3 日进度](https://static.cninfo.com.cn/finalpage/2026-12-03/1225704728.PDF)（[本地原件](raw/20261203回购进展.pdf) · [公告](https://pdf.dfcfw.com/pdf/H2_AN202612021832309555_1.pdf)）与[月报第 2、4 页](https://static.cninfo.com.cn/finalpage/2026-12-04/1225705573.PDF)对照，本轮累计 2,207.58 万股，所有库存为 42,326,713 股，扣库存 A 股 8,432,063,324 股，H 股 720,614,400 股。12 月 11 日 A 股收 18.60 元，[H 股收盘](https://longbridge.com/zh-HK/quote/06031.HK) 15.73 港元，按[外汇局](https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do)每港元 0.85653 元折算。
+
+[12 月 2 日业绩说明会，记录表第 1、3–7 问](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12739191&stockid=600031)确认电动和燃油毛利总体接近、巴西仍爬坡、中东短期承压、海外配件增储，以及部分对冲收益与汇损分类不同。第三季经营净现金按答复为 26.47 亿，提问所称 26.45 亿和前三季汇损 29.7 亿未直接采信。与三季报累计经营现金和扣非差额交叉核查，仍缺分地区库存和净敞口。[12 月 8 日协会数据及财信、中金观点，澎湃转述](https://www.thepaper.cn/newsDetail_forward_34654481)列 11 月内销 9,393、出口 11,207 台，累加 1–10 月与累计 123,424、131,675 台吻合。工时同比增 6.2% 与开工率下降 1.82 个百分点并存，海外规模可能提高利润，国内更新未必来自广泛复工。
+
+**12 月 3 日的治理反证。** [客户担保](https://pdf.dfcfw.com/pdf/H2_AN202612021832309553_1.pdf)拟定 2027 年 10 亿上限，[子公司担保](https://pdf.dfcfw.com/pdf/H2_AN202612021832309562_1.pdf)余额 626.52 亿元，均须与半年报第三方租赁回购义务分开。[子公司资助](https://pdf.dfcfw.com/pdf/H2_AN202612021832309556_1.pdf)拟限 36.5 亿，[三湘银行单日余额](https://static.cninfo.com.cn/finalpage/2026-12-03/1225704724.PDF)拟限 60 亿，[日常关联交易](https://pdf.dfcfw.com/pdf/H2_AN202612021832309551_1.pdf)预计采购等 142.11 亿、销售 81.05 亿。授权、关联交易额与实际资金损失须区分。若只有 10 亿客户担保全额转为未计提净损失，按期末一次支付，上限约减 0.07 元；若是系统性坏账则须同步下调利润和倍数。
+
+[装载机子公司激励公告](https://static.cninfo.com.cn/finalpage/2026-12-03/1225704721.PDF)拟授最多 3,000 万份、股权价值约 0.31 亿，含高管关联方，未改变母公司发行股数。按当下披露价值一次计成本，每股折现约 0.002 元，基准已含激励费用。未来少数权益随装载机盈利扩大，若末年归母再少 1 亿，按正常 14.11 倍且其余不变，买价约少 0.09 元。继续核对实际授予及关联回款。
+
+## 原研究证据及适用时点
+
 首次核查截止 2026-11-24 上海、香港收盘及当日晚股份披露。经营依据覆盖上一轮高峰和低谷、2023–2025 完整年度、2026 中报及三季报，检索期后分配、回购、股权激励及业绩沟通。A 股数据按中国企业会计准则，合并数与母公司数分别取表，千元转亿元除以 100,000。营业收入与包含金融利息收入的营业总收入分开。引用境外发行时以 06031 为准。
 
 ## 公司和交易所披露
@@ -12,7 +26,7 @@
 | [2026 三季报原件](raw/2026三季报.pdf) · [巨潮](https://static.cninfo.com.cn/finalpage/2026-10-30/1225639954.PDF) | 未审计。第 1–3 页重述和扣非，第 5–12 页合并三表，第 13–18 页母公司三表。2026 前三季度营业收入 781.10 亿、另列金融利息收入 3.04 亿，营业总收入 784.13 亿。按重述基数核对 EPS 与归母增长差，财务费用同比多 28.86 亿；三季报未单列本季度的精确汇兑金额。 |
 | [股东回报规划原件](raw/2026至2028股东回报规划.pdf) · [股东会通过决议](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12370534&stockid=600031) · [年末权益分派实施原件](raw/2025年度权益分派实施公告.pdf) | 规划和实施分开取证。2025 中期股息已于 2025 年 10 月发放，余下 0.18 元于 2026-07-17 向 A 股派发。[规划发布版](https://static.cninfo.com.cn/finalpage/2026-03-31/1225061334.PDF) · [实施公告发布版](https://static.cninfo.com.cn/finalpage/2026-07-10/1225416840.PDF) |
 | [员工持股非交易过户](https://epaper.cs.com.cn/zgzqb/wap/html/2026-08/26/nw.D110000zgzqb_20260826_7-B025.htm) · [首次回购公告](https://static.cninfo.com.cn/finalpage/2026-09-14/1225562045.PDF) · [11-20 进展](https://www.cnstock.com/commonDetail/831424) · [11-24 翌日披露原件](raw/20261124翌日披露报表.pdf) | 前两项为公司公告，11-20 为公告报道，最后为港交所表 FF305。7 月方案总支出 4–8 亿，11-20 已购 1,996.85 万股，11-24 加购 205.27 万股。11-24 表内在外 A 股 8,432,117,924 股，库存股 42,272,113 股，两者合计 8,474,390,037 股；另有 H 股 720,614,400 股。当日表在内地次日登载，以香港提交日取证。[港交所披露](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400898_c.pdf) · [内地镜像附原件](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12721619&stockid=600031) |
-| [半年报说明会上证路演](https://roadshow.sseinfo.com/stayTuned/40778) · [第三季度说明会通知](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12712545&stockid=600031) | 9 月 21 日公司公开回答，将部分扣非差额归因于套保、信用减值归因于应收及其他应收，称正推进人民币结算。引用公司答复处，将“可控”视为管理层判断。11 月 19 日公告预告 12 月 2 日说明会，研究日尚未举行。 |
+| [半年报说明会上证路演](https://roadshow.sseinfo.com/stayTuned/40778) · [第三季度说明会通知](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12712545&stockid=600031) | 9 月 21 日公司公开回答，将部分扣非差额归因于套保、信用减值归因于应收及其他应收，称正推进人民币结算。引用公司答复处，将“可控”视为管理层判断。11 月 19 日公告预告 12 月 2 日说明会，首次研究日尚未举行，现已取得交流记录。 |
 | [2020 年董事会工作报告](https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2021/2021-4/2021-04-21/7077622.PDF) · [2022 年董事会工作报告](https://static.cninfo.com.cn/finalpage/2023-04-14/1216407281.PDF) | 公司原始披露，在线核对历史高低点。2020 归母盈利 154.31 亿、经营净现金 133.63 亿；2022 盈利 42.73 亿、经营净现金 40.99 亿，当年继续投入国际化、研发。不能把高峰利润配上成长期倍数当常态。 |
 | [交易所公告入口](https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600031&tabActive=1) · [巨潮公告索引](https://www.cninfo.com.cn/new/disclosure/stock?orgId=gssh0600031&stockCode=600031) | 对照三季报后的回购、股份月报、说明会通知和 11 月控股股东可交换债解除质押公告；解除股东所持股份质押未作为新增上市公司现金。 |
 
@@ -24,10 +38,10 @@
 - **渠道治理。** 年报披露印尼竞争调查对公司子公司的罚款折合约 1.668 亿元，2025 年末未计提。雅加达商事法院 2026-07-23 撤销处罚，当地律所 10 月 2 日依据法院系统未见期限内上诉，判断已生效。案件涉及程序瑕疵；模型未将罚款计为确定债务。处罚涉及的集团主体范围与上市公司不完全相同。[法院判决](https://putusan3.mahkamahagung.go.id/direktori/putusan/zaf18eef64ea5abca870313035373036.html) · [当地律所对判决的解读](https://soemadipradjataher.com/news-insights/sany-group-case-commercial-court-annuls-kppu-decision-on-procedural-grounds)
 - **行情。** 11 月 24 日 15:00 上海收盘 18.28 元，昨收 18.49 元，成交约 7,226 万股；当日 17.98、18.23 等为盘中报价。按在外股数折合的 A 股等价市值与行情商按法定股本展示的市值口径不同。[长桥收盘](https://longbridge.com/zh-CN/quote/600031.SH) · [历史日线](https://hk.finance.yahoo.com/quote/600031.SS/history/)
 
-同日 H 股收报 15.47 港元，按 1 港元兑 0.85587 元人民币中间价折约 13.24 元，A 股相对溢价约 38%。这给“市场是否按期承认经营价值”提供了同一公司的反例；H 股投资者还需另算适用的交易费、股息税和汇兑。三年期人民币国债收益率约 1.24%，与 A 股模型 5.41% 名义年化相差约 4.17 个百分点，二者的风险与现金确定性不同。[H 股收盘](https://cn.investing.com/equities/sany-heavy-industry-historical-data) · [外汇交易中心中间价](https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2) · [中债收益率曲线](https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/more?locale=cn_ZH)
+同日 H 股收报 15.47 港元，按 1 港元兑 0.85587 元人民币中间价折约 13.24 元，A 股相对溢价约 38%。这给“市场是否按期承认经营价值”提供了同一公司的反例；H 股投资者还需另算适用的交易费、股息税和汇兑。三年期人民币国债收益率约 1.24%，与首次研究日 A 股模型 5.41% 名义年化相差约 4.17 个百分点，二者的风险与现金确定性不同。[H 股收盘](https://cn.investing.com/equities/sany-heavy-industry-historical-data) · [外汇交易中心中间价](https://www.chinamoney.com.cn/chinese/bkccpr/index.html?tab=2) · [中债收益率曲线](https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/more?locale=cn_ZH)
 
 ## 公开资料留下的缺口
 
 跨地区同机型调价后的留存率、经销商库存周转、客户融资回收率与残值的联合分布、新厂独立资本回报、9 月分币种净敞口和募集资金实际用途明细仍不足。报表未将维持与增长开支拆分，亦未逐项列出各法人可汇回的现金。估值将这些未知分别放入地区毛利、信用成本、占用、增长资本回报与实际分配，未来可用地区毛利、代垫、信用减值、募集资金使用及母公司分红覆盖检验。[量化影响](../valuation/README.md)
 
-[独立复核意见](review.md)保留了对留存现金可实现性的异议及复算结果。
+[首次独立复核意见](review.md)保留了对留存现金可实现性的异议及复算结果。

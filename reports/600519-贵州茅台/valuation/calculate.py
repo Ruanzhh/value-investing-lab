@@ -2,11 +2,11 @@
 from datetime import date
 
 SHARES = 12.50081601
-PRICE = 1442.66
+PRICE = 1542.00
 BUY_FEE, SELL_FEE = 0.00026, 0.00076
-START = date(2026, 11, 18)
+START = date(2026, 12, 12)
 DATES = [date(y, m, d) for y, m, d in (
-    (2026,12,24), (2027,6,25), (2027,12,24), (2028,6,25),
+    (2026,12,18), (2027,6,25), (2027,12,24), (2028,6,25),
     (2028,12,24), (2029,6,25), (2029,11,18))]
 TIMES = [(day - START).days / 365 for day in DATES]
 OPEN_CASH = 499.27 + 1560.56 + 10 + 11.13 + 23.99 + 4.09 + 40.16 - 378.83 - 92.17 - 400
@@ -18,17 +18,21 @@ SCENARIOS = {
     '品牌溢价回升': (.15, .03, .03, .485, 24, 30, 65),
 }
 
-def project(params, opening=OPEN_CASH, later_payout=.75):
+def project(params, opening=OPEN_CASH, later_payout=.75, variable_reserve=316):
     weight, volume, unit_price, margin, pe, expansion, working = params
     revenue, prior, cash = 1715, 824, opening
     flows = []
     for year in range(3):
+        previous = revenue
         revenue *= (1 + volume) * (1 + unit_price)
         operating = revenue * margin
         interest = cash * .01
         profit = operating + interest
         dividends = prior * (.75 if year == 0 else later_payout)
-        flows.extend([dividends * fraction / SHARES for fraction in (.46, .54)])
+        interim = 25.60 if year == 0 else dividends * .46 / SHARES
+        flows.extend([interim, dividends / SHARES - interim])
+        # 法定准备金固定，经营周转现金按收入同比例增减，与非现金营运资金分开。
+        cash -= variable_reserve * (revenue - previous) / 1715
         cash += operating + interest + 23 - 22 - expansion - working - dividends
         prior = profit
     equity = operating * pe + cash
@@ -38,11 +42,12 @@ def project(params, opening=OPEN_CASH, later_payout=.75):
 def pv(flows, rate, times=TIMES):
     return sum(f / (1+rate)**t for f,t in zip(flows,times))
 
-def irr(flows, price, times=TIMES):
+def irr(flows, price, times=TIMES, holding=False):
+    cost = price * (1-SELL_FEE if holding else 1+BUY_FEE)
     low, high = -.8, 2.
     for _ in range(90):
         mid = (low+high)/2
-        if pv(flows,mid,times) > price*(1+BUY_FEE):
+        if pv(flows,mid,times) > cost:
             low = mid
         else:
             high = mid
@@ -58,6 +63,10 @@ def main():
     metrics = weighted([m for _,m in rows])
     buy, sell = pv(flows,.18)/(1+BUY_FEE), pv(flows,.04)/(1-SELL_FEE)
     strict_sell = pv(flows, .02) / (1 - SELL_FEE)
+    for px, r in [(buy,.18), (sell,.04), (strict_sell,.02)]:
+        assert abs(irr(flows, px, holding=r!=.18)-r)<1e-10
+    print('holding IRR', irr(flows,PRICE,holding=True))
+    print('fixed reserve buy',pv(weighted([project(s,variable_reserve=0)[0] for s in SCENARIOS.values()]),.18)/(1+BUY_FEE))
     print('weighted revenue, operating, profit, net cash, equity', metrics)
     print('weighted flows', flows, 'reference IRR', irr(flows, PRICE))
     print("合理买入价（18%）、等价市值", buy, buy * SHARES)

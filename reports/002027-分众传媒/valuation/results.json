@@ -1,28 +1,29 @@
 {
-  "buy_price": 3.784496127231609,
-  "sell_price": 5.436420347901662,
-  "strict_sell_price": 5.748490775288573,
-  "strict_sell_market_cap": 830.2085189978617,
-  "buy_equity_equivalent": 546.5644893175241,
-  "sell_equity_equivalent": 785.1386845888621,
-  "reference_equity": 815.9842845190001,
+  "buy_price": 3.8145587991226098,
+  "sell_price": 5.436035653173766,
+  "strict_sell_price": 5.7410353719086915,
+  "strict_sell_market_cap": 829.1317947513602,
+  "buy_equity_equivalent": 550.9062004349945,
+  "sell_equity_equivalent": 785.083126207924,
+  "reference_equity": 817.4285044916,
   "expected_profit": [
-    45.469622499999986,
+    45.42546624999999,
     47.415603,
     49.817511999999994
   ],
   "expected_dps": [
-    0.24074067961534806,
+    0.24044555331419742,
     0.2518243090253901,
     0.2649057835546809
   ],
-  "expected_terminal_equity": 838.7840422856683,
-  "expected_terminal_price": 5.327572310301285,
-  "old_holder_equivalent_terminal_equity": 769.4186336007841,
-  "expected_irr": 0.025755511196349112,
-  "required_terminal_price_for_18": 8.396376800070035,
-  "required_terminal_price_for_breakeven": 4.898142741998179,
-  "uniform_pe_increase_for_18": 9.691621579893278,
+  "expected_terminal_equity": 836.379557914928,
+  "expected_terminal_price": 5.312375246730385,
+  "old_holder_equivalent_terminal_equity": 767.2238433273875,
+  "holding_irr": 0.025168301340918187,
+  "expected_irr": 0.024767284266672962,
+  "required_terminal_price_for_18": 8.316699663565485,
+  "required_terminal_price_for_breakeven": 4.908449113396449,
+  "uniform_pe_increase_for_18": 9.487986428680388,
   "paths": [
     {
       "id": "base",
@@ -33,54 +34,57 @@
       "illiquid_value": 16.8262636362,
       "annual": [
         {
-          "profit": 46.789749999999984,
+          "profit": 46.68287499999999,
           "old_profit": 46.575999999999986,
-          "target_profit": 0.21375,
-          "revenue": 142,
-          "fcfe": 42.89474999999999,
-          "dividend": 39.771287499999985,
-          "dps": 0.2489324287370814,
+          "target_profit": 0.106875,
+          "required_cash": 24.263488013187132,
+          "revenue": 133.5,
+          "fcfe": 42.321886986812856,
+          "dividend": 39.68044374999999,
+          "dps": 0.248363828705637,
           "investment_cash_income": 0.9407291952863999,
           "integration_cash": 1,
-          "liquid_end": 81.4582913024864
+          "liquid_end": 80.97627203929926
         },
         {
           "profit": 49.49399999999999,
           "old_profit": 48.443999999999996,
           "target_profit": 1.05,
+          "required_cash": 25.423991857487955,
           "revenue": 148.5,
-          "fcfe": 45.898999999999994,
+          "fcfe": 44.73849615569917,
           "dividend": 42.06989999999999,
           "dps": 0.2633196721058161,
-          "investment_cash_income": 0.9774994956298368,
+          "investment_cash_income": 0.9717152644715912,
           "integration_cash": 0.3,
-          "liquid_end": 85.96489079811624
+          "liquid_end": 84.31658345947002
         },
         {
           "profit": 52.131519999999995,
           "old_profit": 50.13652,
           "target_profit": 1.9950000000000003,
-          "revenue": 156,
-          "fcfe": 48.73652,
+          "required_cash": 26.747097327805044,
+          "revenue": 156.0,
+          "fcfe": 47.41341452968291,
           "dividend": 44.311792,
           "dps": 0.277351896245561,
-          "investment_cash_income": 1.0315786895773948,
+          "investment_cash_income": 1.0117990015136402,
           "integration_cash": 0,
-          "liquid_end": 91.42119748769363
+          "liquid_end": 88.43000499066657
         }
       ],
-      "terminal_assets": 108.24746112389363,
-      "terminal_equity": 942.3517811238935,
-      "terminal_price": 5.898273159999797,
+      "terminal_assets": 105.25626862686657,
+      "terminal_equity": 939.3605886268665,
+      "terminal_price": 5.879550989813452,
       "payments": [
-        0.2489324287370814,
+        0.248363828705637,
         0.2633196721058161,
-        6.170906437717358
+        6.152199245267162
       ],
-      "irr_at_reference": 0.059901948783165904,
-      "irr_at_buy_limit": 0.2192299568229269,
-      "total_return_at_reference": 0.18250516677921502,
-      "total_return_at_buy_limit": 0.7654012496479645
+      "irr_at_reference": 0.05953131692973879,
+      "irr_at_buy_limit": 0.21998216027444506,
+      "total_return_at_reference": 0.17701133936826285,
+      "total_return_at_buy_limit": 0.7464363591293113
     },
     {
       "id": "compression",
@@ -91,54 +95,57 @@
       "illiquid_value": 16.8262636362,
       "annual": [
         {
-          "profit": 46.789749999999984,
+          "profit": 46.68287499999999,
           "old_profit": 46.575999999999986,
-          "target_profit": 0.21375,
-          "revenue": 142,
-          "fcfe": 42.89474999999999,
-          "dividend": 39.771287499999985,
-          "dps": 0.2489324287370814,
+          "target_profit": 0.106875,
+          "required_cash": 24.263488013187132,
+          "revenue": 133.5,
+          "fcfe": 42.321886986812856,
+          "dividend": 39.68044374999999,
+          "dps": 0.248363828705637,
           "investment_cash_income": 0.9407291952863999,
           "integration_cash": 1,
-          "liquid_end": 81.4582913024864
+          "liquid_end": 80.97627203929926
         },
         {
           "profit": 49.49399999999999,
           "old_profit": 48.443999999999996,
           "target_profit": 1.05,
+          "required_cash": 25.423991857487955,
           "revenue": 148.5,
-          "fcfe": 45.898999999999994,
+          "fcfe": 44.73849615569917,
           "dividend": 42.06989999999999,
           "dps": 0.2633196721058161,
-          "investment_cash_income": 0.9774994956298368,
+          "investment_cash_income": 0.9717152644715912,
           "integration_cash": 0.3,
-          "liquid_end": 85.96489079811624
+          "liquid_end": 84.31658345947002
         },
         {
           "profit": 52.131519999999995,
           "old_profit": 50.13652,
           "target_profit": 1.9950000000000003,
-          "revenue": 156,
-          "fcfe": 48.73652,
+          "required_cash": 26.747097327805044,
+          "revenue": 156.0,
+          "fcfe": 47.41341452968291,
           "dividend": 44.311792,
           "dps": 0.277351896245561,
-          "investment_cash_income": 1.0315786895773948,
+          "investment_cash_income": 1.0117990015136402,
           "integration_cash": 0,
-          "liquid_end": 91.42119748769363
+          "liquid_end": 88.43000499066657
         }
       ],
-      "terminal_assets": 108.24746112389363,
-      "terminal_equity": 733.8257011238936,
-      "terminal_price": 4.59308776590304,
+      "terminal_assets": 105.25626862686657,
+      "terminal_equity": 730.8345086268665,
+      "terminal_price": 4.574365595716694,
       "payments": [
-        0.2489324287370814,
+        0.248363828705637,
         0.2633196721058161,
-        4.866765191935879
+        4.848057999485682
       ],
-      "irr_at_reference": -0.017135703811660463,
-      "irr_at_buy_limit": 0.13142162857301598,
-      "total_return_at_reference": -0.048247066981007225,
-      "total_return_at_buy_limit": 0.4209035736260418
+      "irr_at_reference": -0.01939799700449979,
+      "irr_at_buy_limit": 0.12991472159272954,
+      "total_return_at_reference": -0.053333204933019296,
+      "total_return_at_buy_limit": 0.4046536813933872
     },
     {
       "id": "upside",
@@ -149,54 +156,57 @@
       "illiquid_value": 22.4350181816,
       "annual": [
         {
-          "profit": 50.06339999999999,
+          "profit": 49.73339999999999,
           "old_profit": 49.40339999999999,
-          "target_profit": 0.6599999999999999,
-          "revenue": 148,
-          "fcfe": 44.96839999999999,
-          "dividend": 42.55388999999999,
-          "dps": 0.26634901346632545,
+          "target_profit": 0.32999999999999996,
+          "required_cash": 25.308159952748113,
+          "revenue": 139.0,
+          "fcfe": 43.127740047251876,
+          "dividend": 42.27338999999999,
+          "dps": 0.2645933361762516,
           "investment_cash_income": 0.9407291952863999,
           "integration_cash": 1,
-          "liquid_end": 80.74933880248639
+          "liquid_end": 79.18917884973828
         },
         {
           "profit": 56.1093,
           "old_profit": 53.9118,
           "target_profit": 2.1975,
-          "revenue": 161,
-          "fcfe": 51.2143,
+          "required_cash": 27.629167641349767,
+          "revenue": 161.0,
+          "fcfe": 48.89329231139835,
           "dividend": 47.692904999999996,
           "dps": 0.2985146174907437,
-          "investment_cash_income": 0.9689920656298368,
+          "investment_cash_income": 0.9502701461968595,
           "integration_cash": 0.3,
-          "liquid_end": 84.93972586811623
+          "liquid_end": 81.03983630733349
         },
         {
           "profit": 62.40167999999999,
           "old_profit": 58.38167999999999,
           "target_profit": 4.0200000000000005,
-          "revenue": 175,
-          "fcfe": 57.60668,
+          "required_cash": 30.112776955967682,
+          "revenue": 175.0,
+          "fcfe": 55.12307068538208,
           "dividend": 53.04142799999999,
           "dps": 0.3319915528438207,
-          "investment_cash_income": 1.0192767104173948,
+          "investment_cash_income": 0.9724780356880018,
           "integration_cash": 0,
-          "liquid_end": 90.52425457853363
+          "liquid_end": 84.09395702840358
         }
       ],
-      "terminal_assets": 112.95927276013363,
-      "terminal_equity": 1236.1895127601335,
-      "terminal_price": 7.737432633798678,
+      "terminal_assets": 106.52897521000358,
+      "terminal_equity": 1229.7592152100035,
+      "terminal_price": 7.697184764361311,
       "payments": [
-        0.26634901346632545,
+        0.2645933361762516,
         0.2985146174907437,
-        8.06323424053546
+        8.023018569393642
       ],
-      "irr_at_reference": 0.1574993719947445,
-      "irr_at_buy_limit": 0.33123267686227276,
-      "total_return_at_reference": 0.5266389767127433,
-      "total_return_at_buy_limit": 1.2791700475953807
+      "irr_at_reference": 0.15855751802314388,
+      "irr_at_buy_limit": 0.3337385590412413,
+      "total_return_at_reference": 0.5165285260818637,
+      "total_return_at_buy_limit": 1.2502081917304988
     },
     {
       "id": "bear",
@@ -207,54 +217,57 @@
       "illiquid_value": 7.01094318175,
       "annual": [
         {
-          "profit": 35.80968000000001,
+          "profit": 36.23718,
           "old_profit": 36.664680000000004,
-          "target_profit": -0.855,
-          "revenue": 132,
-          "fcfe": 30.414680000000008,
-          "dividend": 25.066776000000004,
-          "dps": 0.1568954344334059,
+          "target_profit": -0.4275,
+          "required_cash": 22.499347386097686,
+          "revenue": 124.5,
+          "fcfe": 32.140332613902316,
+          "dividend": 25.366026,
+          "dps": 0.15876846983110507,
           "investment_cash_income": 0.9290941872863999,
           "integration_cash": 2,
-          "liquid_end": 81.7015137944864
+          "liquid_end": 83.12791640838871
         },
         {
           "profit": 31.448680000000007,
           "old_profit": 32.41368000000001,
           "target_profit": -0.9650000000000001,
-          "revenue": 126,
-          "fcfe": 27.053680000000004,
+          "required_cash": 21.4546754465367,
+          "revenue": 126.0,
+          "fcfe": 28.098351939560988,
           "dividend": 22.014076000000003,
           "dps": 0.1377882826921984,
-          "investment_cash_income": 0.9804181655338369,
+          "investment_cash_income": 0.9975349969006646,
           "integration_cash": 1,
-          "liquid_end": 86.72153596002025
+          "liquid_end": 89.20972734485036
         },
         {
           "profit": 30.125400000000003,
           "old_profit": 30.950400000000002,
           "target_profit": -0.825,
-          "revenue": 124,
-          "fcfe": 26.7304,
+          "required_cash": 21.12947219450418,
+          "revenue": 124.0,
+          "fcfe": 27.05560325203252,
           "dividend": 21.087780000000002,
           "dps": 0.13199050425695302,
-          "investment_cash_income": 1.040658431520243,
+          "investment_cash_income": 1.0705167281382044,
           "integration_cash": 0.5,
-          "liquid_end": 92.90481439154048
+          "liquid_end": 95.74806732502108
         }
       ],
-      "terminal_assets": 99.91575757329048,
-      "terminal_equity": 401.1697575732905,
-      "terminal_price": 2.5109612578819682,
+      "terminal_assets": 102.75901050677108,
+      "terminal_equity": 404.0130105067711,
+      "terminal_price": 2.5287574596832085,
       "payments": [
-        0.1568954344334059,
+        0.15876846983110507,
         0.1377882826921984,
-        2.6409429931326156
+        2.658724957972415
       ],
-      "irr_at_reference": -0.20400138742289392,
-      "irr_at_buy_limit": -0.0851629483167557,
-      "total_return_at_reference": -0.4805758785181755,
-      "total_return_at_buy_limit": -0.22453447230263124
+      "irr_at_reference": -0.2066699243651377,
+      "irr_at_buy_limit": -0.08739971447189515,
+      "total_return_at_reference": -0.47802201556923063,
+      "total_return_at_buy_limit": -0.2254948612778761
     },
     {
       "id": "unclosed",
@@ -268,117 +281,130 @@
           "profit": 45.69532,
           "old_profit": 45.69532,
           "target_profit": 0.0,
+          "required_cash": 20.16260162601626,
           "revenue": 124,
-          "fcfe": 41.395320000000005,
+          "fcfe": 41.232718373983744,
           "dividend": 38.841022,
           "dps": 0.2689411774999573,
           "investment_cash_income": 0.8464024710431998,
           "integration_cash": 0,
-          "liquid_end": 73.93423972464319
+          "liquid_end": 73.77163809862692
         },
         {
           "profit": 47.06804,
           "old_profit": 47.06804,
           "target_profit": 0.0,
+          "required_cash": 20.8130081300813,
           "revenue": 128,
-          "fcfe": 43.06804000000001,
+          "fcfe": 42.41763349593497,
           "dividend": 40.007834,
           "dps": 0.2770203622649997,
-          "investment_cash_income": 0.8872108766957183,
+          "investment_cash_income": 0.8852596571835231,
           "integration_cash": 0,
-          "liquid_end": 77.88165660133892
+          "liquid_end": 77.06669725174541
         },
         {
           "profit": 48.44076,
           "old_profit": 48.44076,
           "target_profit": 0.0,
+          "required_cash": 21.463414634146343,
           "revenue": 132,
-          "fcfe": 44.64076,
+          "fcfe": 43.990353495934954,
           "dividend": 41.174645999999996,
           "dps": 0.2850995470300422,
-          "investment_cash_income": 0.934579879216067,
+          "investment_cash_income": 0.9248003670209449,
           "integration_cash": 0,
-          "liquid_end": 82.28235048055498
+          "liquid_end": 80.8072051147013
         }
       ],
-      "terminal_assets": 99.10861411675498,
-      "terminal_equity": 777.2792541167549,
-      "terminal_price": 5.3820004491243445,
+      "terminal_assets": 97.6334687509013,
+      "terminal_equity": 775.8041087509013,
+      "terminal_price": 5.371786316971069,
       "payments": [
         0.2689411774999573,
         0.2770203622649997,
-        5.662794395795087
+        5.652588434947535
       ],
-      "irr_at_reference": 0.03334328283337251,
-      "irr_at_buy_limit": 0.1895513997193291,
-      "total_return_at_reference": 0.09856528626545558,
-      "total_return_at_buy_limit": 0.6400846133089373
+      "irr_at_reference": 0.03284847251766554,
+      "irr_at_buy_limit": 0.19016014436078021,
+      "total_return_at_reference": 0.09482172569297975,
+      "total_return_at_buy_limit": 0.6244843227603603
     }
   ],
   "sensitivities": {
     "pe_minus_2": {
-      "buy_price": 3.399523631681709,
-      "sell_price": 4.8734427785219525,
-      "expected_irr": -0.012720222245918567
+      "buy_price": 3.4255529305435877,
+      "sell_price": 4.8716659512081435,
+      "expected_irr": -0.014626860587153623
     },
     "investment_zero": {
-      "buy_price": 3.7218549659539026,
-      "sell_price": 5.344814923807996,
-      "expected_irr": 0.01969682438449183
+      "buy_price": 3.751261343763297,
+      "sell_price": 5.344203706918537,
+      "expected_irr": 0.018562585397427944
     },
     "tax_25pct": {
-      "buy_price": 3.508030824457675,
-      "sell_price": 5.039996884858922,
-      "expected_irr": -0.0008667817823458379
+      "buy_price": 3.535196957742447,
+      "sell_price": 5.038631913028102,
+      "expected_irr": -0.0024866772631872425
     },
     "three_year_capex_plus_2": {
-      "buy_price": 3.761023680363586,
-      "sell_price": 5.402094620121349,
-      "expected_irr": 0.023493891324453675
+      "buy_price": 3.790840430441419,
+      "sell_price": 5.401625044633051,
+      "expected_irr": 0.022451098943282344
     },
     "persistent_capex_plus_2": {
-      "buy_price": 3.638227016378317,
-      "sell_price": 5.222518758942967,
-      "expected_irr": 0.01149087524380421
+      "buy_price": 3.666757220642333,
+      "sell_price": 5.221605127738088,
+      "expected_irr": 0.010159709430887953
     },
     "payout_60pct": {
-      "buy_price": 3.762067667853258,
-      "sell_price": 5.431060533146125,
-      "expected_irr": 0.025580153625546775
+      "buy_price": 3.791924717669691,
+      "sell_price": 5.430669311659206,
+      "expected_irr": 0.024600162524611613
     },
     "operating_cash_plus_10": {
-      "buy_price": 3.744432751428771,
-      "sell_price": 5.377832313194377,
-      "expected_irr": 0.021889091145386952
+      "buy_price": 3.7706443098287257,
+      "sell_price": 5.372324513479926,
+      "expected_irr": 0.020470590794103072
     },
     "stub_zero": {
-      "buy_price": 3.761259369265963,
-      "sell_price": 5.402439287771437,
-      "expected_irr": 0.02351665163239669
+      "buy_price": 3.7910785886663407,
+      "sell_price": 5.401970564578315,
+      "expected_irr": 0.022474408018832492
     },
     "bear_weight_plus_10pp": {
-      "buy_price": 3.552931406070534,
-      "sell_price": 5.101893277566298,
-      "expected_irr": 0.003330799657978889
+      "buy_price": 3.583020195214836,
+      "sell_price": 5.104171321743873,
+      "expected_irr": 0.0020512185594098176
     },
     "synergy_zero": {
-      "buy_price": 3.7028237984727825,
-      "sell_price": 5.317819692656625,
-      "expected_irr": 0.01790570421511395
+      "buy_price": 3.7326579172708816,
+      "sell_price": 5.31787167918935,
+      "expected_irr": 0.01677675552671365
     },
     "no_acquisition_all": {
-      "buy_price": 3.9789703224487796,
-      "sell_price": 5.712900654772065,
-      "expected_irr": 0.0436212757927793
+      "buy_price": 4.013166231561757,
+      "sell_price": 5.716158239998583,
+      "expected_irr": 0.04325727315125405
     },
     "only_9002_percent": {
-      "buy_price": 3.7859313491964985,
-      "sell_price": 5.4385875644444255,
-      "expected_irr": 0.025898403488716304
+      "buy_price": 3.8176460290763745,
+      "sell_price": 5.440574975215883,
+      "expected_irr": 0.025072476328865778
+    },
+    "first_target_full": {
+      "buy_price": 3.8154774362055894,
+      "sell_price": 5.437286535749619,
+      "expected_irr": 0.02485073163920226
+    },
+    "first_target_zero": {
+      "buy_price": 3.8136401620396305,
+      "sell_price": 5.434784770597916,
+      "expected_irr": 0.024683829390632073
     },
     "two_year_delay_frozen_value": {
-      "irr_at_reference": 0.01596070867900312,
-      "irr_at_buy_limit": 0.10926098150960983
+      "irr_at_reference": 0.015222229622819383,
+      "irr_at_buy_limit": 0.1083013885428622
     }
   }
 }

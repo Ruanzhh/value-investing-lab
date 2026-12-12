@@ -26,13 +26,17 @@ def path(s, inp):
     rem = inp['buyback_total_100m'] - inp['buyback_paid_100m']
     current = inp['issued_shares_100m'] - inp['treasury_shares_100m']
     shares = current - rem / inp['future_buyback_price']
-    first_fraction = years(inp['future_buyback_date'], '2027-11-19') / years(inp['as_of'], '2027-11-19')
+    paid = inp['buyback_paid_100m'] - inp['buyback_open_paid_100m']
+    invested = rem + paid
+    first_year = sum(amount * years(day, '2027-11-19') for amount, day in
+                     [(paid, inp['november_payment_date']), (rem, inp['future_buyback_date'])])
+    first_year /= years(inp['operating_start'], '2027-11-19')
     profits, fcfe = [], []
     for j in range(3):
         p = ((s['revenue'][j] * s['core_margin'][j] + s['net_finance'][j]
               + s['equity_income'][j] - s['recurring_impairment'][j]
               - s['other_expense'][j]) * (1 - s['tax_rate']) - s['minority_profit'][j])
-        p -= rem * inp['cash_after_tax_yield'] * (first_fraction if j == 0 else 1)
+        p -= inp['cash_after_tax_yield'] * (first_year if j == 0 else invested)
         profits.append(p)
         fcfe.append(p + s['da'][j] - s['maintenance_capex'][j] - s['growth_capex'][j]
                     - s['working_capital_increase'][j] - s['other_cash_cost'][j])
@@ -43,7 +47,7 @@ def path(s, inp):
             dividend_2028 * 0.35, dividend_2028 * 0.65]
     total_dividend_cash = divs[0] * current + sum(divs[1:]) * shares
     # 所有基期资产与收益已含于整体PE；仅增加未来新增、未分配现金。
-    retention = sum(fcfe) - total_dividend_cash - rem
+    retention = sum(fcfe) - total_dividend_cash - invested
     value = profits[-1] * s['pe'] + retention
     price = value / shares
     cash = [(d, v * (1 - inp['dividend_tax'])) for d, v in zip(inp['dividend_dates'], divs)]
@@ -52,7 +56,7 @@ def path(s, inp):
     reserve = 0
     for j in range(3):
         paid = (divs[0] * current + divs[1] * shares) if j == 0 else sum(divs[j*2:j*2+2]) * shares
-        reserve += fcfe[j] - paid - (rem if j == 0 else 0)
+        reserve += fcfe[j] - paid - (invested if j == 0 else 0)
         yearly_reserve.append(reserve)
     assert abs(reserve - retention) < 1e-8
     return dict(id=s['id'], probability=s['probability'], profits=profits, fcfe=fcfe,
@@ -98,6 +102,8 @@ def model(inp):
     result['delay_2y_irr_at_buy']=irr(buy,delayed,inp)
     assert abs(pv(cash,.18,inp['as_of'])-buy*(1+inp['buy_fee']))<1e-8
     assert abs(pv(cash,.04,inp['as_of'])-sell*(1-inp['sell_fee']))<1e-8
+    for quote,rate in [(buy,.18),(sell,.04),(strict_sell,.02)]:
+        assert abs(irr(quote,cash,inp,holding=rate!=.18)-rate)<1e-10
     return result
 
 def main():

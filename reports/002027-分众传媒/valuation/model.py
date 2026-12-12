@@ -42,6 +42,7 @@ def path(s, data):
                    - a['target_minority_reserve'] - data['cash_consideration'])
     opening_liquid = liquid
     annual = []
+    reserve = a['operating_cash'] + (a['target_operating_cash'] if acquired else 0)
     for i in range(3):
         revenue = s['revenue'][i]
         margin = (s['gross_margin'][i] - s['selling_ratio'][i]
@@ -50,10 +51,11 @@ def path(s, data):
                       - s['credit_loss'][i] + s['subsidy'][i])
         old_np = old_pretax * (1 - s['tax']) - s['minority_profit'][i]
         target_pretax = 0
-        amort = data['ppa_amortization'] if acquired else 0
+        fraction = data['first_target_fraction'] if i==0 else 1.
+        amort = data['ppa_amortization'] * fraction if acquired else 0
         if acquired:
             target_pretax = (s['target_revenue'][i] * s['target_margin'][i]
-                             + s['synergy'][i])
+                             + s['synergy'][i]) * fraction
         # 目标业务税率单列；现有分众境外少数归属已在 old_np 扣除。
         # 亏损不预支现金退税。PPA摊销的递延税转回不是现金税盾。
         ppa_net_charge = amort * (1 - data['target_tax'])
@@ -65,13 +67,19 @@ def path(s, data):
         capex = s['maintenance_capex'][i] + s['growth_capex'][i]
         fcfe = (profit + noncash - capex - s['working_capital_increase'][i]
                 - s['lease_cash_gap'][i])
+        # 原业务与新潮各按收入相对起点估计必要经营现金，非现金营运资金另列。
+        buffer = a['operating_cash'] * revenue / 123
+        if acquired:
+            buffer += a['target_operating_cash'] * s['target_revenue'][i] / 17.2664
+        fcfe -= buffer - reserve
+        reserve = buffer
         investment_cash_income = max(liquid, 0) * data['net_cash_yield']
         dividend = max(profit, 0) * s['payout'][i]
         integration = s['integration_cash'][i] if acquired else 0
         liquid += fcfe + investment_cash_income - dividend - integration
         assert liquid >= 0, '预测需要外部融资，必须重新建模'
         annual.append(dict(profit=profit, old_profit=old_np, target_profit=target_np,
-                           revenue=revenue + (s['target_revenue'][i] if acquired else 0),
+                           required_cash=buffer, revenue=revenue + (s['target_revenue'][i]*fraction if acquired else 0),
                            fcfe=fcfe, dividend=dividend, dps=dividend/shares,
                            investment_cash_income=investment_cash_income,
                            integration_cash=integration, liquid_end=liquid))
@@ -104,6 +112,8 @@ def calculate(data):
     buy = pv(data['buy_return'])/(1+data['buy_fee'])
     sell = pv(data['sell_return'])/(1-data['sell_fee'])
     strict_sell = pv(.02)/(1-data['sell_fee'])
+    for threshold,rate in ((sell,data['sell_return']),(strict_sell,.02)):
+        assert abs(irr(threshold,weighted_payments,times,-data['sell_fee'])-rate)<1e-9
     for p in paths:
         p['irr_at_buy_limit'] = irr(buy,p['payments'],times,data['buy_fee'])
         p['total_return_at_reference'] = sum(p['payments'])/(data['reference_price']*(1+data['buy_fee']))-1
@@ -124,6 +134,7 @@ def calculate(data):
                 expected_terminal_equity=terminal_equity,
                 expected_terminal_price=terminal_price,
                 old_holder_equivalent_terminal_equity=terminal_price*data['shares'],
+                holding_irr=irr(data['reference_price'],weighted_payments,times,-data['sell_fee']),
                 expected_irr=irr(data['reference_price'],weighted_payments,times,data['buy_fee']),
                 required_terminal_price_for_18=needed18,
                 required_terminal_price_for_breakeven=needed_terminal_price(0,data['reference_price']),
@@ -135,8 +146,11 @@ def main():
     data = json.loads((HERE/'inputs.json').read_text())
     result = calculate(data)
     sensitivities = {}
-    for label in ['pe_minus_2','investment_zero','tax_25pct','three_year_capex_plus_2','persistent_capex_plus_2','payout_60pct','operating_cash_plus_10','stub_zero','bear_weight_plus_10pp','synergy_zero','no_acquisition_all','only_9002_percent']:
+    for label in ['pe_minus_2','investment_zero','tax_25pct','three_year_capex_plus_2','persistent_capex_plus_2','payout_60pct','operating_cash_plus_10','stub_zero','bear_weight_plus_10pp','synergy_zero','no_acquisition_all','only_9002_percent','first_target_full','first_target_zero']:
+
         d=copy.deepcopy(data)
+        if label=='first_target_full': d['first_target_fraction']=1.
+        if label=='first_target_zero': d['first_target_fraction']=0.
         if label=='operating_cash_plus_10': d['assets']['operating_cash']+=10
         if label=='stub_zero': d['assets']['stub_fcfe']=0
         if label=='only_9002_percent':

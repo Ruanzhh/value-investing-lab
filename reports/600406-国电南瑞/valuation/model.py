@@ -2,10 +2,10 @@
 from dataclasses import dataclass, replace
 from datetime import date
 
-START = date(2026, 12, 1)
+START = date(2026, 12, 12)
 END = date(2029, 11, 30)
 FISCAL_END = date(2029, 12, 31)
-SPOT = 24.47
+SPOT = 24.90
 BUY_FEE, SELL_FEE = .00021, .00071
 # 预测支付日，节假日前后数日的误差不改变定价结论。
 PAY_DATES = [date(y, m, d) for y, m, d in (
@@ -14,8 +14,8 @@ PAY_DATES = [date(y, m, d) for y, m, d in (
 REGISTERED = 80.31756156
 CANCELLED = .00143730
 TERMINAL_SHARES = REGISTERED - CANCELLED
-TREASURY_OCT = .53935307
-PLAN_PAID_SEP, PLAN_PAID_OCT = 1.312715344, 2.011566648
+TREASURY_NOV = .53935307 + (10_815_852 - 8_778_052) / 1e8
+PLAN_PAID_SEP, PLAN_PAID_NOV = 1.312715344, 2.512615068
 INTERIM_PAID = 12.2135755735
 PARENT = 82.789717 / 88.580722
 BASE_SALES = (350., 220., 170.)  # FY26估计：电网智能、能源低碳、其余收入
@@ -68,10 +68,10 @@ def path(state, months=2, deposit_multiplier=1, cash_share=PARENT, plan=7.5,
     # 普通债务滚续，运营净利中保留融资成本。3.7693为应付股利等既有权利人的索取。
     available = LIQUID + DEPOSIT_PROXY * (deposit_multiplier - 1) - EARMARKED - 3.769259
     surplus = cash_share * (available + s.q4_cfo + q4_cash_shift - 9.2 - .25
-                            - reserve * sum(sales)) - (PLAN_PAID_OCT - PLAN_PAID_SEP)
-    # 未披露的10/31后回购统一在下个预测年扣，假设完成注销、库存最终全部授出。
-    remaining_purchase = plan - PLAN_PAID_OCT
-    new_treasury = TREASURY_OCT + remaining_purchase / SPOT
+                            - reserve * sum(sales)) - (PLAN_PAID_NOV - PLAN_PAID_SEP)
+    # 未披露的11/30后回购统一在下个预测年扣，假设完成注销、库存最终全部授出。
+    remaining_purchase = plan - PLAN_PAID_NOV
+    new_treasury = TREASURY_NOV + remaining_purchase / SPOT
     shares = [TERMINAL_SHARES - new_treasury, TERMINAL_SHARES - new_treasury / 2, TERMINAL_SHARES]
     initial_surplus = surplus
     prior_profit, prior_interim = s.profit26, INTERIM_PAID
@@ -189,6 +189,14 @@ def report():
         alt = estimate(new_states)
         print("调整权重或终值参数后的买价、卖价、参考价年化",
               round(alt["buy"], 3), round(alt["sell"], 3), f'{alt["rate"]:.2%}')
+
+    buy, sell, strict_sell = e["buy"], e["sell"], e["strict_sell"]
+    holding = lambda price: annual_return(price * (1-SELL_FEE)/(1+BUY_FEE), e["divs"], e["quote"])
+    print("按收盘持有年化", holding(SPOT))
+    assert abs(annual_return(buy, e["divs"], e["quote"]) - .18) < 1e-9
+    print("加权现金台账", [tuple(round(sum(s.weight * path(s)["ledger"][i][j] for s in STATES), 2) for j in range(6)) for i in range(3)])
+    assert abs(holding(sell) - .04) < 1e-9 and abs(holding(strict_sell) - .02) < 1e-9
+    print("三档报价", buy, sell, strict_sell)
 
 
 if __name__ == "__main__":

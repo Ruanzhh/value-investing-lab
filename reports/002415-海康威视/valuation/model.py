@@ -1,10 +1,10 @@
 """人民币、亿元、亿股。以实际天数/365折现，打印报告的研究结果。"""
 from datetime import date
 
-START = date(2026, 11, 18)
+START = date(2026, 12, 12)
 END = date(2029, 11, 18)
 SHARES = 91.64871550
-QUOTE = 35.29
+QUOTE = 34.78
 BUY_FEE, SELL_FEE = 0.00026, 0.00076
 # 路径、权重、期末收入、归母经营净利率、PE、独立净资产、三次年度现金分配总额/股
 PATHS = [
@@ -49,6 +49,12 @@ def calculate():
     sell = pv(expected, .04) / (1 - SELL_FEE)
     strict_sell = pv(expected, .02) / (1 - SELL_FEE)
     print("期望盈利、价值、期末每股、分配与期末净款",profit,value,value/SHARES,expected)
+    print("持有年化", irr(QUOTE*(1-SELL_FEE)/(1+BUY_FEE), expected))
+    for level, rate in ((sell,.04),(strict_sell,.02)):
+        assert abs(irr(level*(1-SELL_FEE)/(1+BUY_FEE),expected)-rate)<1e-10
+    compressed = expected.copy()
+    compressed[-1] -= 1225*.01*(.20*13+.45*17)*(1-SELL_FEE)/SHARES
+    print("常态经营净利率低1个百分点，参考卖出价", pv(compressed,.04)/(1-SELL_FEE))
     print("行情市值、行情IRR", QUOTE * SHARES, irr(QUOTE, expected))
     print("合理买入价（18%）、等价市值", buy, buy * SHARES)
     print("参考卖出价（4%）、等价市值", sell, sell * SHARES)

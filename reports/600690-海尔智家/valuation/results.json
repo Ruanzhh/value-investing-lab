@@ -1,80 +1,80 @@
 {
-  "alternative_retained_cash_value_uplift": 41.230800000000016,
+  "alternative_retained_cash_value_uplift": 39.66035,
   "expected_profit_2029": 207.20000000000002,
-  "expected_value": 2413.8,
-  "expected_terminal_price": 26.18492762839432,
+  "expected_value": 2410.051705929198,
+  "expected_terminal_price": 26.262869918248413,
   "expected_dividend_ps": [
-    1.1278134066144732,
-    1.1683307256516977,
-    1.248063602471939
+    1.16690986008478,
+    1.1736308740748858,
+    1.2537254601886316
   ],
-  "buy": 18.571529679850002,
-  "buy_equiv_cap": 1726.8807749194395,
-  "sell": 26.584178056762582,
-  "sell_equiv_cap": 2471.9399421937824,
-  "reference_equiv_cap": 2101.469625064,
+  "buy": 18.856591529718266,
+  "buy_equiv_cap": 1753.3873598204443,
+  "sell": 26.76755941156659,
+  "sell_equiv_cap": 2488.9917274558934,
+  "reference_equiv_cap": 2218.6312059304,
   "at_reference": {
-    "irr": 0.1007403302763138,
-    "total_return": 0.3141273291034685
+    "irr": 0.08353401858854992,
+    "total_return": 0.2500912683723011
   },
   "at_buy": {
     "irr": 0.17999999999999983,
-    "total_return": 0.5991831663690004
+    "total_return": 0.581790516931707
   },
   "delay_1yr_reference": {
-    "irr": 0.07629173395625954,
-    "total_return": 0.3141273291034685
+    "irr": 0.06301890146975586,
+    "total_return": 0.2500912683723011
   },
   "delay_1yr_buy": {
-    "irr": 0.1354064035560122,
-    "total_return": 0.5991831663690004
+    "irr": 0.13465722195113095,
+    "total_return": 0.581790516931707
   },
-  "required_value_18pct_reference": 3024.8980188040996,
-  "required_value_break_even_reference": 1758.6482440971092,
-  "required_value_break_even_buy": 1386.8837437458112,
+  "required_value_18pct_reference": 3157.7758223555375,
+  "required_value_break_even_reference": 1861.8618567254168,
+  "required_value_break_even_buy": 1402.2110989360447,
   "sensitivity_buy": {
-    "pe_shift_-2": 15.8397288078113,
-    "pe_shift_-1": 17.20562924383065,
-    "pe_shift_1": 19.93743011586935,
-    "pe_shift_2": 21.303330551888706,
-    "retained_cash_separate_net_of_interest": 18.84333068225071,
-    "bear_probability_plus_10pp": 17.511176187174165,
-    "all_dividends_tax_20pct": 18.03966628486795,
-    "dilution_2pct": 18.20738203906863
+    "pe_shift_-2": 16.083626976970677,
+    "pe_shift_-1": 17.47010925334447,
+    "pe_shift_1": 20.243073806092063,
+    "pe_shift_2": 21.629556082465854,
+    "retained_cash_separate_net_of_interest": 19.1219794271593,
+    "bear_probability_plus_10pp": 17.781049442945346,
+    "all_dividends_tax_20pct": 18.310653508924474,
+    "dilution_2pct": 18.48685444090026
   },
   "paths": [
     {
       "name": "温和修复",
       "p": 0.45,
       "profit_2029": 218,
-      "value": 2834,
-      "terminal_price": 30.743261620212735,
+      "value": 2830.706519854107,
+      "terminal_price": 30.8468390635641,
       "dividend_total": [
-        104.39999999999999,
+        107.55,
         111.0,
         120.0
       ],
       "dividend_ps": [
-        1.1325322911609772,
-        1.2041291601424182,
-        1.3017612542080197
+        1.16690986008478,
+        1.2095917086565675,
+        1.307666712061154
       ],
       "fcfe": [
         129,
         142,
         157
       ],
-      "retained_cash": 92.60000000000002,
+      "retained_cash": 89.44999999999999,
       "at_reference": {
-        "irr": 0.1576590649877384,
-        "total_return": 0.5197692779081311
+        "irr": 0.14095529723890887,
+        "total_return": 0.4457661810055371
       },
       "at_buy": {
-        "irr": 0.24077696111846525,
-        "total_return": 0.8494322370219087
+        "irr": 0.24222530544335774,
+        "total_return": 0.8293858157995277
       },
-      "cash_after_reserve": 72.60000000000002,
-      "alternative_cash_asset_adjustment": 53.72400000000002,
+      "cash_after_reserve": 69.44999999999999,
+      "alternative_cash_asset_adjustment": 51.392999999999994,
       "attribution_tests": {
         "0.03": {
           "fcfe_gross_adverse": [
@@ -82,7 +82,7 @@
             135.58,
             150.25
           ],
-          "cash_after_dividends_and_reserve": 53.25
+          "cash_after_dividends_and_reserve": 50.099999999999966
         },
         "0.06": {
           "fcfe_gross_adverse": [
@@ -90,7 +90,7 @@
             129.16,
             143.5
           ],
-          "cash_after_dividends_and_reserve": 33.900000000000034
+          "cash_after_dividends_and_reserve": 30.75
         }
       }
     },
@@ -98,34 +98,34 @@
       "name": "经营修复但倍数压缩",
       "p": 0.2,
       "profit_2029": 218,
-      "value": 2180,
-      "terminal_price": 23.648662784779024,
+      "value": 2176.706519854107,
+      "terminal_price": 23.72005548283081,
       "dividend_total": [
-        104.39999999999999,
+        107.55,
         111.0,
         120.0
       ],
       "dividend_ps": [
-        1.1325322911609772,
-        1.2041291601424182,
-        1.3017612542080197
+        1.16690986008478,
+        1.2095917086565675,
+        1.307666712061154
       ],
       "fcfe": [
         129,
         142,
         157
       ],
-      "retained_cash": 92.60000000000002,
+      "retained_cash": 89.44999999999999,
       "at_reference": {
-        "irr": 0.06839458164693502,
-        "total_return": 0.20619418422537916
+        "irr": 0.0508846512496669,
+        "total_return": 0.14740295929859126
       },
       "at_buy": {
-        "irr": 0.14558714476026668,
-        "total_return": 0.46783754668687805
+        "irr": 0.14474826078408742,
+        "total_return": 0.4518548893482568
       },
-      "cash_after_reserve": 72.60000000000002,
-      "alternative_cash_asset_adjustment": 58.08000000000002,
+      "cash_after_reserve": 69.44999999999999,
+      "alternative_cash_asset_adjustment": 55.559999999999995,
       "attribution_tests": {
         "0.03": {
           "fcfe_gross_adverse": [
@@ -133,7 +133,7 @@
             135.58,
             150.25
           ],
-          "cash_after_dividends_and_reserve": 53.25
+          "cash_after_dividends_and_reserve": 50.099999999999966
         },
         "0.06": {
           "fcfe_gross_adverse": [
@@ -141,7 +141,7 @@
             129.16,
             143.5
           ],
-          "cash_after_dividends_and_reserve": 33.900000000000034
+          "cash_after_dividends_and_reserve": 30.75
         }
       }
     },
@@ -149,33 +149,33 @@
       "name": "需求与利润率受损",
       "p": 0.25,
       "profit_2029": 160,
-      "value": 1280,
-      "terminal_price": 13.885453378218877,
+      "value": 1273.6744270213796,
+      "terminal_price": 13.879513751828515,
       "dividend_total": [
-        101.5,
+        107.55,
         93.0,
         93.0
       ],
       "dividend_ps": [
-        1.10107306085095,
-        1.0088649720112153,
-        1.0088649720112153
+        1.16690986008478,
+        1.0134417018473945,
+        1.0134417018473945
       ],
       "fcfe": [
         79,
         94,
         114
       ],
-      "retained_cash": -0.5,
+      "retained_cash": -6.550000000000011,
       "at_reference": {
-        "irr": -0.09737285215337971,
-        "total_return": -0.24831630066777832
+        "irr": -0.11611160434592066,
+        "total_return": -0.2851179262898993
       },
       "at_buy": {
-        "irr": -0.03161419677258831,
-        "total_return": -0.08526373983398128
+        "irr": -0.036410257439527915,
+        "total_return": -0.09543109888970203
       },
-      "cash_after_reserve": -20.5,
+      "cash_after_reserve": -26.55000000000001,
       "alternative_cash_asset_adjustment": 0.0,
       "attribution_tests": {
         "0.03": {
@@ -184,7 +184,7 @@
             87.67,
             107.94
           ],
-          "cash_after_dividends_and_reserve": -39.55000000000001
+          "cash_after_dividends_and_reserve": -45.60000000000002
         },
         "0.06": {
           "fcfe_gross_adverse": [
@@ -192,7 +192,7 @@
             81.34,
             101.88
           ],
-          "cash_after_dividends_and_reserve": -58.599999999999994
+          "cash_after_dividends_and_reserve": -64.65
         }
       }
     },
@@ -200,34 +200,34 @@
       "name": "渠道与海外提效兑现",
       "p": 0.1,
       "profit_2029": 255,
-      "value": 3825,
-      "terminal_price": 41.493639977880626,
+      "value": 3824.7386126868337,
+      "terminal_price": 41.67902805121277,
       "dividend_total": [
-        107.3,
+        107.55,
         123.0,
         138.0
       ],
       "dividend_ps": [
-        1.1639915214710044,
-        1.3343052855632203,
-        1.4970254423392226
+        1.16690986008478,
+        1.340358379862683,
+        1.5038167188703273
       ],
       "fcfe": [
         136,
         153,
         177
       ],
-      "retained_cash": 97.69999999999999,
+      "retained_cash": 97.44999999999999,
       "at_reference": {
-        "irr": 0.2747985194824799,
-        "total_return": 1.0107139236667835
+        "irr": 0.25909019529825195,
+        "total_return": 0.9129537663256593
       },
       "at_buy": {
-        "irr": 0.36601536709042704,
-        "total_return": 1.4468708533026091
+        "irr": 0.37035910606487665,
+        "total_return": 1.4205369667469365
       },
-      "cash_after_reserve": 77.69999999999999,
-      "alternative_cash_asset_adjustment": 54.389999999999986,
+      "cash_after_reserve": 77.44999999999999,
+      "alternative_cash_asset_adjustment": 54.21499999999999,
       "attribution_tests": {
         "0.03": {
           "fcfe_gross_adverse": [
@@ -235,7 +235,7 @@
             145.77,
             169.38
           ],
-          "cash_after_dividends_and_reserve": 56.160000000000025
+          "cash_after_dividends_and_reserve": 55.910000000000025
         },
         "0.06": {
           "fcfe_gross_adverse": [
@@ -243,11 +243,12 @@
             138.54,
             161.76
           ],
-          "cash_after_dividends_and_reserve": 34.61999999999995
+          "cash_after_dividends_and_reserve": 34.36999999999995
         }
       }
     }
   ],
-  "strict_sell_price": 28.09732345598438,
-  "strict_sell_market_cap": 2612.640344617231
+  "holding_irr": 0.08396423564288813,
+  "strict_sell_price": 28.25503873624513,
+  "strict_sell_market_cap": 2627.305560142737
 }

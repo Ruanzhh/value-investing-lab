@@ -17,10 +17,14 @@ def irr(c,p):
 rows=[]; ec=[0.,0.,0.]; ev=ep=0
 for s in x['scenarios']:
  cash=x['opening_surplus']; div=[]; profits=[]; bridges=[]
+ last_revenue=x["base_revenue"]
  for revenue,margin in zip(s['revenue'],s['margin']):
   profit=revenue*margin; interest=cash*x['cash_yield']; fc=profit*s['conversion']+interest
+  reserve_change=x["operating_cash"]*(revenue-last_revenue)/x["base_revenue"]
+  last_revenue=revenue
+  fc-=reserve_change
   dividend=(profit+interest)*s['payout']; cash+=fc-dividend
-  profits.append(profit); div.append(dividend/n*(1-tax)); bridges.append({'profit':profit,'interest':interest,'fcfe':fc,'dividend':dividend,'closing_surplus':cash})
+  profits.append(profit); div.append(dividend/n*(1-tax)); bridges.append({'reserve_change':reserve_change,'profit':profit,'interest':interest,'fcfe':fc,'dividend':dividend,'closing_surplus':cash})
  value=profits[-1]*s['pe']+cash
  c=div.copy(); c[-1]+=value/n*(1-sf)
  for i in range(3):ec[i]+=s['p']*c[i]
@@ -29,7 +33,7 @@ for s in x['scenarios']:
 limit=pv(ec,.18)/(1+bf)
 for r in rows:
  r['irr_at_limit']=irr(r['cashflows'],limit);r['loss_at_limit']=sum(r['cashflows'])/(limit*(1+bf))-1
-out=dict(expected_profit=ep,expected_terminal_value=ev,expected_terminal_price=ev/n,expected_cashflows=ec,irr=irr(ec,price),buy_limit=limit,buy_market_cap=limit*n,reference_market_cap=price*n,scenarios=rows,target_sensitivity={str(r):pv(ec,r)/(1+bf) for r in [.12,.15,.18,.20]},pe_shift_limit_per_turn=sum(s['p']*r['profit'] for s,r in zip(x['scenarios'],rows))/n*(1-sf)/(1.18**t[-1])/(1+bf))
+out=dict(holding_irr=irr(ec,price*(1-sf)/(1+bf)),expected_profit=ep,expected_terminal_value=ev,expected_terminal_price=ev/n,expected_cashflows=ec,irr=irr(ec,price),buy_limit=limit,buy_market_cap=limit*n,reference_market_cap=price*n,scenarios=rows,target_sensitivity={str(r):pv(ec,r)/(1+bf) for r in [.12,.15,.18,.20]},pe_shift_limit_per_turn=sum(s['p']*r['profit'] for s,r in zip(x['scenarios'],rows))/n*(1-sf)/(1.18**t[-1])/(1+bf))
 # 继续持有以立即卖出的净额为机会成本；未来现金流已扣分红税及期末卖出费。
 for field, rate in (('reasonable_sell', x['sell_target_return']),
                     ('strict_sell', x.get('strict_sell_target_return', 0.02))):

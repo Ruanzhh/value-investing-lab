@@ -1,5 +1,5 @@
 {
-  "research_date": "2026-11-25",
+  "research_date": "2026-12-12",
   "currency": "CNY",
   "amount_unit": "亿元",
   "shares_unit": "亿股",
@@ -10,8 +10,8 @@
   ],
   "facts": {
     "balance_date": "2026-09-30",
-    "share_date": "2026-11-23",
-    "quote_date": "2026-11-24",
+    "share_date": "2026-12-02",
+    "quote_date": "2026-12-11",
     "cash_equivalents": 3333.97571,
     "trading_assets": 627.79978,
     "short_debt": 398.97579,
@@ -30,17 +30,12 @@
     "registered_a": 44.08949386,
     "registered_h": 2.183003,
     "employee_treasury": 0.28319044,
-    "pending_cancel": 0.22239416,
-    "a_price": 227.37,
+    "pending_cancel": 0.26159295,
+    "a_price": 206.34,
     "h_price_hkd": 380,
     "hkd_cny": 0.8516,
-    "buyback_after_oct31": 6.2040364817,
-    "h_quote_date": "2026-11-06",
-    "intraday_a": {
-      "cny": 210.03,
-      "timestamp": "2026-11-25T14:19:15+08:00",
-      "source": "https://qt.gtimg.cn/q=sz300750"
-    }
+    "buyback_after_oct31": 14.5036024145,
+    "h_quote_date": "2026-11-06"
   },
   "common": {
     "operating_parent_fraction": 0.93,
@@ -51,7 +46,7 @@
     "cash_aftertax_yield": 0.02,
     "portfolio_cash_yield": 0.02,
     "dividend_target_fraction": 0.5,
-    "remaining_buyback": 140.1947073919,
+    "remaining_buyback": 131.8951414591,
     "buyback_execution_price": 250,
     "employee_transfer_shares": 0.08081586,
     "employee_transfer_price": 158.42,
@@ -61,9 +56,10 @@
     "repay_debt_at_start": false,
     "normal_tax_rate": 0.18,
     "buyback_deduction_at_parent": true,
-    "first_period_fraction": 0.9506849315068493,
+    "first_period_fraction": 0.9041095890410958,
     "opening_cash_adjustment": 0,
-    "scale_operating_cash": true
+    "scale_operating_cash": true,
+    "private_fund_call": 24.90907
   },
   "scenarios": {
     "base": {
@@ -324,10 +320,10 @@
   },
   "source_map": {
     "balance_and_cash": "F3（第6—12页）",
-    "share_capital": "10月底月报及C5/C6。待注销为10月底19,605,919股加11月截至23日的7笔。11月2日支出按9,995,049元更正。",
+    "share_capital": "11月月报、11月底回购公告及12月2日翌日披露报表。",
     "employee_plan": "C3",
-    "quotes": "11月24日A股不复权收盘227.37元。H股旧快照不参与定价。",
-    "all_forecasts": "11月25日复评保留经营路径与主观权重，随收入调整经营现金储备。见估值附录及证据索引。",
+    "quotes": "12月11日A股不复权收盘206.34元。H股旧快照不参与定价。",
+    "all_forecasts": "12月12日复评保留经营路径与主观权重，随收入调整经营现金储备。见估值附录及证据索引。",
     "parent_fractions": "经营93%、现金93%、投资80%均为近似；四川时代实际79.2%已核对。投资按归母账面代理，非逐项已确认净处置值",
     "price_units": "电池价格统一元/kWh；原0.53元/Wh换为530元/kWh，收入换算因子由10改为0.01，计算收入不变",
     "risk_treatment": "旧义务一次储备；未来质保返利在利润率内、营运资金不再扣旧义务。投资情景值已反映损失；不再叠加出售折价",
@@ -438,13 +434,13 @@
   },
   "scope": "本次A股定价；H股报价和汇率仅保留原日历史快照，不与新A股报价拼接当前市值",
   "revision_baseline": {
-    "research_date": "2026-11-17",
-    "first_period_fraction": 0.9726027397260274,
-    "pending_cancel": 0.20059419,
-    "buyback_after_oct31": 1.09935327,
-    "remaining_buyback": 145.2993906036,
-    "reference_price": 240.5,
-    "buy": 229.8476547309274,
-    "sell": 332.51907604838243
+    "research_date": "2026-11-25",
+    "first_period_fraction": 0.9506849315068493,
+    "pending_cancel": 0.22239416,
+    "buyback_after_oct31": 6.2040364817,
+    "remaining_buyback": 140.1947073919,
+    "reference_price": 227.37,
+    "buy": 227.20114549040804,
+    "sell": 327.78395079216045
   }
 }

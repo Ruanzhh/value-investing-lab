@@ -1,6 +1,17 @@
 # 可复核的材料与口径
 
-研究截至 2026-11-18。下列原始披露以发布机构的 PDF 或公告全文为入口。当地工作目录未保存原文件副本。
+**独立复核通过（2026-12-12）。** 终止分拆尚有股东会程序。若常态归母经营利润率从17%降至16%，参考线仅高于收盘0.52元，库存转化仍会改变判断。 [巨潮公告目录](https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002415&orgId=9900012688) · [计算依据](../valuation/README.md)
+
+## 2026-12-12 重估
+
+增量核查截至 2026-12-12。检索 11 月 18 日 至 12 月 12 日[东方财富公告索引](https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=002415&begin_time=2026-11-07&end_time=2026-12-12)、投资者交流及行业增量，最新定期报表仍为三季报。[腾讯未复权 A 股日线](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002415,day,2026-12-09,2026-12-11,4,)取 12 月 11 日收盘，计价采用 12 月 12 日可知信息，周五收盘价可能尚未反映盘后公告。新增材料以在线链接为准。
+
+- 12 月 12 日[终止分拆公告第三、四节](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?CompanyCode=80132852&gather=1&id=12757889)及[股东会通知](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12757885&stockid=002415)显示仍需股东会批准。公司判断无重大不利影响，未给出后续融资方案。同期[可交换债进展](https://pdf.dfcfw.com/pdf/H2_AN202612111832636231_1.pdf)涉及控股股东一致行动人，未据此向上市公司加债或增股。
+- [上证报采访](https://m.cnstock.com/commonDetail/730728)提供硬盘调价与编码替代的背景。[12 月 9 日工程场景文章](https://post.smzdm.com/p/am9ox05k/)的公开摘录提示大华、宇视等也有压缩方案。未核实渠道报价样本，不据此调整毛利。即使客户节省存储费用，供应商也未必能独享价差。未见新一期分类库存和回款数据，三季报 333.34 亿元存货仍是跟踪起点。
+
+## 截至 2026-11-18 的原始依据
+
+原研究截至 2026-11-18。下列原始披露以发布机构的 PDF 或公告全文为入口。当地工作目录未保存原文件副本。
 
 | 材料 | 可复核位置及用途 |
 |---|---|

@@ -2,12 +2,12 @@
 from dataclasses import dataclass, replace
 from datetime import date
 
-START = date(2026, 11, 24)
+START = date(2026, 12, 12)
 END = date(2029, 11, 23)
 DATES = (date(2027, 7, 16), date(2028, 7, 17), date(2029, 7, 17), END)
 ISSUED = 91.95004437
-CURRENT = ISSUED - 0.42272113
-PRICE = 18.28
+CURRENT = ISSUED - 0.42326713
+PRICE = 18.60
 BUY_FEE, SELL_FEE = .00026, .00076
 
 
@@ -37,7 +37,7 @@ states = (normal, replace(normal, name='常态压倍数', prob=.20, k=.115),
 
 def project(s):
     domestic, overseas = 365., 650.
-    cash = 0.        # 估值日起新增的可归母闲置现金
+    cash = -1_004_839 / 1e8  # 11月27日新增回购，从原估值日后的现金扣除
     previous_profit = 98.    # 2026所属年预测，用于首次分配
     distributions, rows = [], []
     for year in range(1, 4):
@@ -120,6 +120,12 @@ def main():
     print('全部新增现金无法实现时买价/卖价',
           pv(no_cash, .18) / (1 + BUY_FEE), pv(no_cash, .04) / (1 - SELL_FEE))
     print('期末成交价低于内在值10%', irr(flows[:3] + [flows[3]*.9], PRICE))
+
+    holding = lambda price: irr(flows, price * (1-SELL_FEE)/(1+BUY_FEE))
+    print("按收盘持有年化", holding(PRICE))
+    assert abs(irr(flows, buy) - .18) < 1e-9
+    assert abs(holding(sell) - .04) < 1e-9 and abs(holding(strict_sell) - .02) < 1e-9
+    print("三档报价", buy, sell, strict_sell)
 
 
 if __name__ == '__main__':

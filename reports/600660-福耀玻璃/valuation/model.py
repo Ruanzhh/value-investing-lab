@@ -3,10 +3,10 @@ import copy
 import datetime as dt
 import json
 
-START = dt.date(2026, 11, 19)
+START = dt.date(2026, 12, 12)
 END = dt.date(2029, 11, 19)
 SHARES = 26.09743532
-REFERENCE_PRICE = 58.20  # 2026-11-18 收盘，冻结的行情比较基准
+REFERENCE_PRICE = 55.56  # 2026-12-11 收盘，冻结的行情比较基准
 BUY_FEE = 0.0003
 SELL_FEE = 0.0008
 DIVIDEND_TAX = 0.0  # 境内个人持有超过一年；另测20%情形
@@ -16,9 +16,9 @@ SCENARIOS = [
          da=[32,35,38], maintenance=[28,30,32], capex=[60,58,55], wc=[7,8,8], lease_delta=[1,1,1], payout=.60, pe=16),
     dict(name="经营正常但估值压缩", p=.20, revenue=[500,540,580], margin=[.195,.20,.205],
          da=[32,35,38], maintenance=[28,30,32], capex=[60,58,55], wc=[7,8,8], lease_delta=[1,1,1], payout=.60, pe=13),
-    dict(name="升级与份额超预期", p=.15, revenue=[510,575,650], margin=[.20,.21,.22],
+    dict(name="升级与份额超预期", p=.10, revenue=[510,575,650], margin=[.20,.21,.22],
          da=[33,37,42], maintenance=[28,31,34], capex=[65,65,60], wc=[9,12,14], lease_delta=[1,1,1], payout=.55, pe=21),
-    dict(name="需求与回报受损", p=.20, revenue=[460,460,480], margin=[.17,.16,.16],
+    dict(name="需求与回报受损", p=.25, revenue=[460,460,480], margin=[.17,.16,.16],
          da=[32,34,36], maintenance=[29,30,32], capex=[50,48,48], wc=[5,4,5], lease_delta=[1,1,1], payout=.50, pe=12),
 ]
 
@@ -74,7 +74,8 @@ def aggregate(scenarios=SCENARIOS, tax=DIVIDEND_TAX, delay=0):
                 expected_dividends=[sum(p['p']*p['years'][i]['dividend'] for p in paths) for i in range(3)],
                 flows=flows, buy=buy, sell=sell, buy_equivalent_cap=buy*SHARES,
                 strict_sell_price=strict_sell, strict_sell_market_cap=strict_sell*SHARES,
-                sell_equivalent_cap=sell*SHARES, reference_irr=irr(flows,REFERENCE_PRICE*(1+BUY_FEE)),paths=paths)
+                sell_equivalent_cap=sell*SHARES, holding_irr=irr(flows,REFERENCE_PRICE*(1-SELL_FEE)),
+                reference_irr=irr(flows,REFERENCE_PRICE*(1+BUY_FEE)),paths=paths)
 
 def result():
     a=aggregate()
@@ -139,4 +140,5 @@ if __name__=='__main__':
     assert abs(irr(out['flows'],out['buy']*(1+BUY_FEE))-.18)<1e-10
     assert abs(irr(out['flows'],out['sell']*(1-SELL_FEE))-.04)<1e-10
     assert abs(sum(x['p']*x['equity'] for x in out['paths'])-out['expected_equity'])<1e-8
+    assert abs(irr(out['flows'],out['strict_sell_price']*(1-SELL_FEE))-.02)<1e-10
     print(json.dumps(out,ensure_ascii=False,indent=2,default=str))

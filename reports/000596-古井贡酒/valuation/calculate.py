@@ -37,14 +37,19 @@ def operating_case(d, case):
     initial_cash = cash
     revenue = c['revenue_start']
     rows, dividends = [], []
-    start = date(d['research_date'])
+    start = date(d['operating_start'])
+    reserve = l['operating_reserve']
     for i, end_s in enumerate(d['cashflow_year_ends']):
         end = date(end_s)
+        previous = revenue
         revenue *= (1+c['volume_growth'][i]) * (1+c['mix_price_growth'][i])
         pretax_margin = c['gross_margin'][i] - sum(c[k][i] for k in ['selling_ratio', 'admin_ratio', 'surtax_ratio', 'rd_ratio', 'interest_cost_ratio'])
-        core_np = revenue * (pretax_margin * .75 - c['nci_profit_ratio'][i]) + l['operating_reserve'] * l['reserve_aftertax_yield']
+        # 固定保证金之外的周转现金按收入调整，未含在非现金营运资金中。
+        change = l['variable_reserve'] * (revenue - previous) / c['revenue_start']
+        core_np = revenue * (pretax_margin * .75 - c['nci_profit_ratio'][i]) + reserve * l['reserve_aftertax_yield']
         capex = c['maintenance'][i] + c['growth_capex'][i]
-        operating_fcfe = core_np + c['da'][i] - capex - c['nwc_increase'][i]
+        operating_fcfe = core_np + c['da'][i] - capex - c['nwc_increase'][i] - change
+        reserve += change
         if i == 0:
             annual_dividend = d['fy2026_profit_estimate'] * d['fy2026_total_payout_assumption'] - d['initial_dividend']['per_share'] * d['shares']
         else:
@@ -69,7 +74,7 @@ def operating_case(d, case):
         row = dict(year=i+1, end=end_s, revenue=revenue, core_np=core_np,
                    core_margin=core_np/revenue, da=c['da'][i], capex=capex,
                    maintenance=c['maintenance'][i], growth_capex=c['growth_capex'][i],
-                   nwc_increase=c['nwc_increase'][i], operating_fcfe=operating_fcfe,
+                   nwc_increase=c['nwc_increase'][i], operating_fcfe=operating_fcfe, reserve_change=change, closing_reserve=reserve,
                    excess_cash_interest=interest_total, total_np=core_np+interest_total,
                    cash_open=cash_open, dividend_total=sum(events.values()), cash_close=cash)
         assert abs(cash_open+operating_fcfe+interest_total-sum(events.values())-cash) < 1e-8
@@ -114,9 +119,10 @@ def run(d):
     buy=pv(flows,d['research_date'],d['target_return'])/(1+d['tax_fees']['a_buy'])
     price=d['market']['a_price']
     expected={k:sum(p['weight']*p[k] for p in paths) for k in ['terminal_operating_value','terminal_cash','terminal_value']}
-    expected['years']=[{k:sum(s['weight']*cases[s['business']]['rows'][i][k] for s in paths) for k in ['revenue','core_np','total_np','operating_fcfe','capex','nwc_increase','dividend_total']} for i in range(3)]
+    expected['years']=[{k:sum(s['weight']*cases[s['business']]['rows'][i][k] for s in paths) for k in ['revenue','core_np','total_np','operating_fcfe','reserve_change','capex','nwc_increase','dividend_total']} for i in range(3)]
     expected.update(a_buy_price=buy, a_equivalent_buy_market_cap=buy*d['shares'],
                     a_price_irr=irr(price*(1+d['tax_fees']['a_buy']),flows,d['research_date']),
+                    a_holding_irr=irr(price*(1-d['tax_fees']['a_sell']),flows,d['research_date']),
                     a_price=price, weighted_net_cashflows=flows,
                     a_buy_price_irr=irr(buy*(1+d['tax_fees']['a_buy']),flows,d['research_date']))
     assert abs(expected['a_buy_price_irr']-d['target_return'])<1e-9
@@ -175,6 +181,9 @@ def run(d):
 def main():
     d=json.loads((ROOT/'inputs.json').read_text())
     result=run(d)
+    alt=copy.deepcopy(d)
+    alt['liquidity']['variable_reserve']=0
+    result['sensitivity']['fixed_reserve']=run(alt)['expected']['a_buy_price']
     for name,delta in [('cash_minus10',-10),('cash_plus10',10)]:
         alt=copy.deepcopy(d);alt['liquidity']['sep30_to_research_net_change_assumption']+=delta
         result['sensitivity'][name]=run(alt)['expected']['a_buy_price']

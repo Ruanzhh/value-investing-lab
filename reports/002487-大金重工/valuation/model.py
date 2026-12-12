@@ -2,19 +2,19 @@
 from datetime import date
 from math import isclose
 
-START = date(2026, 11, 24)
+START = date(2026, 12, 12)
 END = date(2029, 11, 23)
 PAY = [date.fromisoformat(d) for d in ("2027-06-25", "2027-09-22", "2028-06-23",
                                       "2028-09-22", "2029-06-25", "2029-09-21")]
 SHARES = 7.40085849
-QUOTE = 25.64
+QUOTE = 26.05
 BUY_FEE, SELL_FEE = .00031, .00081
 # 经营现值与期末净现金同口径。H股历史股息已除权，留在9月末现金中的应付部分扣除。
 LIQUID = 70.8648310072 + 17.0348072529 - .089425443
 ADVANCES = 31.5461696381
 STUB_FCF = -3.0
 
-# 每行预测自研究日起连续12个月（末期止于最后一个周五）。
+# 每行预测自原估值基日2026-11-24起连续12个月（末期止于最后一个周五）。
 # 海工量/全口径价/毛利率，塔筒及其他收入/毛利率，对外造船收入/毛利率，
 # 电站收入/毛利率，税金期间费用及净融资成本（剔除闲置现金利息），
 # 非租赁折摊、维持开支、增长开支、经营营运资金净增加（不含现金储备）。
@@ -129,7 +129,7 @@ def main():
               irr(QUOTE, stressed_divs, term))
     print("持有门槛与收盘重合所需额外现金",
           (QUOTE*(1-SELL_FEE)-pv(.04,weighted,terminal))*1.04**years(END)*SHARES/(1-SELL_FEE))
-    h_price = 17.76 * .85587
+    h_price = 15.70 * .85653
     for ratio in (h_price / QUOTE, .8, 1.):
         print("H股期末实现比例、条件年化", ratio, irr(h_price, weighted, terminal * ratio,
               entry_fee=.0016, exit_fee=.0016, div_tax=(.20,) * 6))
@@ -137,6 +137,12 @@ def main():
         ann, _, _ = project(state, 1)
         print(state, "收入、毛利、储备、流动资源", [
             tuple(round(row[k],2) for k in ("revenue","gross","reserve","liquid")) for row in ann])
+
+    holding = lambda price: irr(price, weighted, terminal, entry_fee=-SELL_FEE)
+    print("按收盘持有年化", holding(QUOTE))
+    assert isclose(irr(buy, weighted, terminal), .18)
+    assert abs(holding(sell) - .04) < 1e-9 and abs(holding(strict_sell) - .02) < 1e-9
+    print("三档报价", buy, sell, strict_sell)
 
 
 if __name__ == "__main__":

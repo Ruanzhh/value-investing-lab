@@ -1,5 +1,15 @@
 # 证据与口径
 
+**独立复核通过（2026-12-12）。** 2028年的独立续单仍待证实。同业融资困难没有带来可确认的新授标，期末可用现金增加约6.59亿元就可能改变减持复核信号。 [巨潮公告目录](https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002487&orgId=9900014996) · [计算依据](../valuation/README.md)
+
+**增量核查截至 2026-12-12**。自 2026-11-24 起复查[A 股公告目录](https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=002487&begin_time=2026-11-07&end_time=2026-12-12)、最近一期三季报和下列经营及股本证据。研究日为非交易日，按[12 月 11 日未复权收盘](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz002487,day,2026-12-09,2026-12-11,4,)比较回报，未计周末至可交易日的价格变动。
+
+[港交所 12 月 2 日月报第 1、3 页](https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200958.pdf)列 A 股 637,749,349、H 股 102,336,500，11 月两类库存股均为零。[港交所公告序列](https://www1.hkexnews.hk/search/titlesearch.xhtml?category=0&lang=EN&market=SEHK&stockId=1000303976)未见随后回购披露。境内 11 月 25 日股东会决议与 24 日港交所表决为同一事项。12 月 11 日 A 股收 26.05 元，H 股按[老虎行情当日收盘快照](https://www.laohu8.com/m/hq/s/01081/)15.70 港元，按[外汇局中间价](https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do)每港元 0.85653 元人民币折算，折价近一半。授权量若全部按此价注销，现金也须减少约 1.38 亿元。
+
+[Sif 12 月 4 日公告](https://sif-group.com/newsroom/sif-confirms-very-advanced-discussions-on-bridge-financing-package/)称正与贷款人及客户深入谈判过桥资金以交付在手订单，该日未达成完整协议。对比[6 月 23 日公司原预计](https://sif-group.com/newsroom/sif-update-on-190-kt-exclusive-negotiation-and-production-for-2026/)19 万吨项目可望 2027 年 5–8 月开工，排期在最终投资决定前仍可能推迟。未见该项目转给大金的证据。复查大金三季报与业主到港记录，仍缺 B 期客户签收、收款和后续独立授标的逐笔勾稽，保持续单受阻 25% 的防守路径。
+
+## 原研究证据及适用时点
+
 首次研究，公开信息核查截至北京时间 2026-11-24 晚间。经营历史以 2023–2025 全年和 2026 年中报、三季报为主，期后检索覆盖三季报至 11 月 24 日的 A、H 公告，另核对业主、竞争者和市场研究。下列原件用文件印刷页码。网页行情会滚动，保留实际采用的日期与读数。
 
 | 材料 | 支持或限制了哪项判断 |
@@ -25,4 +35,4 @@
 
 逐船造价、项目预收和成本的对应关系、自有船稳态航次利用率、项目保证金覆盖以及 2028 年后基础结构确定单量均未披露至可逐项建模的程度。分部成本与未来订单用情景估计。受限额、客户预付款和垫资的不确定性对卖出价的影响见[估值附录](../valuation/README.md)。除列有本地原件的材料外，保留公开来源链接。
 
-[独立复核意见](review.md)记录德国两期授标归因的更正、锁产协议及陆风项目融资的补查，并给出独立复算与仍会改变持有判断的现金缺口。
+[首次独立复核意见](review.md)记录德国两期授标归因的更正、锁产协议及陆风项目融资的补查，并给出独立复算与仍会改变持有判断的现金缺口。

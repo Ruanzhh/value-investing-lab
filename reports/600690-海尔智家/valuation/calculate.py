@@ -22,7 +22,14 @@ assert abs(sum(s['p'] for s in I['scenarios'])-1)<1e-10
 paths=[]
 for x in I['scenarios']:
  divs=[x['profit_2026']*x['payout'][0],x['profit'][0]*x['payout'][1],x['profit'][1]*x['payout'][2]]
- ds=[d/S*(1-tax) for d in divs]; val=x['profit'][-1]*x['pe']; v=val/S
+ extra=max(I['first_dividend_floor']-divs[0],0)
+ divs[0]+=extra
+ first_shares=I['first_distribution_shares']/1e8
+ assert I['terminal_shares']==I['first_distribution_shares']-I['planned_cancellation']
+ ds=[divs[0]/first_shares*(1-tax)]+[d/S*(1-tax) for d in divs[1:]]
+ # 额外股息占用原已由整体PE计价的资产，扣除本金及至到期日的利息。
+ val=x['profit'][-1]*x['pe']-extra*(1+I['retained_cash_after_tax_yield'])**(T-ts[0])
+ v=val/S
  fcfe=[n+da-cap-wc-lease-gap for n,da,cap,wc,lease,gap in zip(x['profit'],x['da'],x['capex'],x['wc'],x['lease_adjust'],x['associate_cash_gap'])]
  paths.append({'name':x['name'],'p':x['p'],'profit_2029':x['profit'][-1],'value':val,'terminal_price':v,'dividend_total':divs,'dividend_ps':ds,'fcfe':fcfe,'retained_cash':sum(fcfe)-sum(divs),'at_reference':metrics(I['reference_price'],ds,v)})
 eds=[sum(x['p']*x['dividend_ps'][j] for x in paths) for j in range(3)]
@@ -48,7 +55,7 @@ for raw,x in zip(I['scenarios'],paths):
 def required_value(price,r):return (price*(1+bf)-sum(d/(1+r)**t for d,t in zip(eds,ts)))*(1+r)**T/(1-sf)*S
 sens={}
 for delta in [-2,-1,1,2]:
- vv=sum(x['p']*x['profit'][-1]*(x['pe']+delta)/S for x in I['scenarios'])
+ vv=ev+delta*ep/S
  sens['pe_shift_'+str(delta)]=pv(eds,vv,.18)/(1+bf)
 # 把温和修复10个百分点转到不利路径
 alt=[.35,.20,.35,.10]
@@ -59,6 +66,8 @@ sens['bear_probability_plus_10pp']=pv(ads,av,.18)/(1+bf)
 sens['all_dividends_tax_20pct']=pv([d*.8 for d in eds],ev,.18)/(1+bf)
 sens['dilution_2pct']=pv([d/1.02 for d in eds],ev/1.02,.18)/(1+bf)
 R={'alternative_retained_cash_value_uplift':cash_uplift,'expected_profit_2029':ep,'expected_value':ev*S,'expected_terminal_price':ev,'expected_dividend_ps':eds,'buy':buy,'buy_equiv_cap':buy*S0,'sell':sell,'sell_equiv_cap':sell*S0,'reference_equiv_cap':I['reference_price']*S0,'at_reference':metrics(I['reference_price'],eds,ev),'at_buy':metrics(buy,eds,ev),'delay_1yr_reference':metrics(I['reference_price'],eds,ev,1),'delay_1yr_buy':metrics(buy,eds,ev,1),'required_value_18pct_reference':required_value(I['reference_price'],.18),'required_value_break_even_reference':required_value(I['reference_price'],0),'required_value_break_even_buy':required_value(buy,0),'sensitivity_buy':sens,'paths':paths}
+R['holding_irr']=irr(I['reference_price']*(1-sf)/(1+bf),eds,ev)
+assert abs(pv(eds,ev,.02)-strict_sell*(1-sf))<1e-9
 assert abs(R['at_buy']['irr']-.18)<1e-9
 R['strict_sell_price'] = strict_sell
 R['strict_sell_market_cap'] = strict_sell * S0

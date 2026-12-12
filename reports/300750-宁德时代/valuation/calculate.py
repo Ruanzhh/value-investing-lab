@@ -62,7 +62,9 @@ def simulate(x,name='base',*,pe,margin_shift=0,portfolio_override=None):
         transfer=c['employee_transfer_shares'] if i==0 else 0
         proceeds=transfer*c['employee_transfer_price']
         shares+=transfer-buyback/c['buyback_execution_price']
-        cash+=parent_fcfe+financial_cash+proceeds-buyback
+        fund=c['private_fund_call'] if i==0 else 0
+        cash+=parent_fcfe+financial_cash+proceeds-buyback-fund
+        portfolio+=fund*s['portfolio_realization']
         sale=max(-cash,0)
         if sale>portfolio+1e-8:raise ValueError('资金不足：须显式调整融资或投资，不隐含填平')
         portfolio-=sale;cash+=sale
@@ -70,8 +72,8 @@ def simulate(x,name='base',*,pe,margin_shift=0,portfolio_override=None):
         target=max(parent_income*fraction+financial_cash,0)*c['dividend_target_fraction']
         dividend=min(max(cash,0),target);cash-=dividend
         assert shares>0 and cash>=-1e-8 and portfolio>=-1e-8
-        assert isclose(opening_cash+parent_fcfe+financial_cash+proceeds-buyback+sale-dividend,cash,abs_tol=1e-7)
-        assert isclose(opening_portfolio-sale,portfolio,abs_tol=1e-7)
+        assert isclose(opening_cash+parent_fcfe+financial_cash+proceeds-buyback-fund+sale-dividend,cash,abs_tol=1e-7)
+        assert isclose(opening_portfolio+fund*s['portfolio_realization']-sale,portfolio,abs_tol=1e-7)
         assert isclose(opening_shares+transfer-buyback/c['buyback_execution_price'],shares,abs_tol=1e-10)
         rows.append({'date':ds,'years_from_research':t,'revenue':revenue,'group_nopat':nopat,
                      'group_interest_expense':interest,'group_aftertax_interest':aftertax_interest,
@@ -80,7 +82,7 @@ def simulate(x,name='base',*,pe,margin_shift=0,portfolio_override=None):
                      'period_fraction':fraction,'group_net_reinvestment':reinvestment,'parent_operating_fcfe':parent_fcfe,
                      'financial_cash_income':financial_cash,'dividend':dividend,
                      'dividend_per_share':dividend/shares,'buyback':buyback,
-                     'employee_proceeds':proceeds,'employee_transfer_shares':transfer,
+                     'private_fund_call':fund,'employee_proceeds':proceeds,'employee_transfer_shares':transfer,
                      'cash':cash,'portfolio':portfolio,'portfolio_sale':sale,'shares':shares})
     operating=rows[-1]['parent_operating_net_income']*pe
     equity=operating+cash+portfolio
@@ -199,11 +201,12 @@ def probability_weighted_forecast(x, cases=None):
         weighted['rows'].append(out)
     c=x['common'];price=x['facts']['a_price']
     weighted['a_irr_of_expected_cashflows']=irr(weighted,price,c)
+    weighted['holding_irr']=irr(weighted,price*(1-c['exit_fee']),dict(c,entry_fee=0))
     weighted['probability_weighted_a_scenario_irr']=sum(item['probability']*irr(z,price,c) for item,z in pairs)
     weighted['a_expected_cumulative_return']=cumulative_return(weighted,price,c)
     weighted['cases']=[{'scenario':item['scenario'],'probability':item['probability'],
                        'representative_pe':item['representative_pe'],'terminal_equity':z['terminal_equity'],
-                       'a_scenario_irr':irr(z,price,c)} for item,z in pairs]
+                       'a_scenario_irr':irr(z,price,c),'cumulative_return':cumulative_return(z,price,c)} for item,z in pairs]
     shares=bridge(x,x['scenarios']['base'])['initial_shares']
     weighted['price_return_relationship']=[{'target_return':rate,'entry_price':price_for_return(weighted,rate,c),
             'entry_equity':price_for_return(weighted,rate,c)*shares}
@@ -294,14 +297,7 @@ def calculate(x):
         z=probability_weighted_forecast(x,cases)
         weight_sensitivities.append({'move_10pp_from_base_to':target,'terminal_equity':z['terminal_equity'],
                                     'a_irr_of_expected_cashflows':z['a_irr_of_expected_cashflows']})
-    snapshot = f['intraday_a']
-    intraday_price = snapshot['cny']
-    intraday = dict(snapshot, expected_irr=irr(weighted,intraday_price,c),
-                   downside_cumulative_return=cumulative_return(down,intraday_price,c),
-                   delayed_irr=irr(delayed_realization(weighted),intraday_price,c),
-                   normal_required_pe=required_pe(base[0],intraday_price,c,.18))
     return {'research_date':x['research_date'],'currency':x['currency'],'amount_unit':'亿元',
-            'intraday_comparison':intraday,
             'method':x['valuation_policy']['method'],'current_fair_equity':None,'current_downside_equity':None,
             'missing_reason':'本次提供三年后概率加权价值预测及目标回报下的合理买入价，未单独估计当前合理价值',
             'selected_target_return':x['decision_policy']['selected_target_return'],'a_equivalent_market_equity_at_snapshot':market,
@@ -334,14 +330,14 @@ def revision_comparison(x):
     for field in ('remaining_buyback', 'first_period_fraction'):
         y['common'][field] = previous[field]
     y['facts']['a_price'] = previous['reference_price']
-    y['common']['scale_operating_cash'] = False
+    y['common']['private_fund_call'] = 0
     steps = []
 
     def record(label):
         values = concise(probability_weighted_forecast(y))
         steps.append(dict(step=label, **values))
 
-    record('11月17日原模型')
+    record('11月25日原模型')
     for field in ('buy', 'sell'):
         assert isclose(steps[0][field], previous[field], abs_tol=1e-9)
     y['research_date'] = x['research_date']
@@ -350,8 +346,8 @@ def revision_comparison(x):
     y['facts'].update({key: x['facts'][key] for key in ('pending_cancel', 'buyback_after_oct31')})
     y['common']['remaining_buyback'] = x['common']['remaining_buyback']
     record('更新已付款及股份')
-    y['common']['scale_operating_cash'] = x['common']['scale_operating_cash']
-    record('按经营规模调整必要现金')
+    y['common']['private_fund_call'] = x['common']['private_fund_call']
+    record('计入基金投资及对应权益')
     y['facts']['a_price'] = x['facts']['a_price']
     record('更新参考行情')
     assert steps[-1]['buy'] == concise(probability_weighted_forecast(x))['buy']

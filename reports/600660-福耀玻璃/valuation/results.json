@@ -1,50 +1,51 @@
 {
-  "expected_operating_profit": 114.095,
-  "expected_total_profit": 114.37218424999999,
-  "expected_equity": 1841.54263425,
-  "expected_incremental_cash": 41.55263425000002,
+  "expected_operating_profit": 110.785,
+  "expected_total_profit": 111.074057125,
+  "expected_equity": 1737.728532125,
+  "expected_incremental_cash": 41.80853212500002,
   "expected_dividends": [
-    54.26,
-    59.441875,
-    65.8485
+    53.410000000000004,
+    57.96125000000001,
+    63.83599999999999
   ],
   "flows": [
     [
       "2027-06-30",
-      1.0395657530074875
+      1.0232806278682254
     ],
     [
       "2027-09-30",
-      1.0395657530074875
+      1.0232806278682254
     ],
     [
       "2028-06-30",
-      1.1388451445733865
+      1.1104778935035982
     ],
     [
       "2028-09-30",
-      1.1388451445733865
+      1.1104778935035982
     ],
     [
       "2029-06-30",
-      1.261589485567887
+      1.2230320569293398
     ],
     [
       "2029-09-30",
-      1.261589485567887
+      1.2230320569293398
     ],
     [
       "2029-11-19",
-      70.5076716382336
+      66.53291129985641
     ]
   ],
-  "buy": 48.03187164019372,
-  "sell": 69.14318710923827,
-  "buy_equivalent_cap": 1253.5086634284978,
-  "strict_sell_price": 73.13537832449694,
-  "strict_sell_market_cap": 1908.645805427289,
-  "sell_equivalent_cap": 1804.4598534020033,
-  "reference_irr": 0.10362455956225836,
+  "buy": 45.97114411212006,
+  "sell": 65.61513626999113,
+  "buy_equivalent_cap": 1199.728960052452,
+  "strict_sell_price": 69.31343265523851,
+  "strict_sell_market_cap": 1808.9028255272628,
+  "sell_equivalent_cap": 1712.3867748190794,
+  "holding_irr": 0.10328730731453184,
+  "reference_irr": 0.10285534109796501,
   "paths": [
     {
       "name": "恢复兑现",
@@ -114,10 +115,10 @@
           74.2167924284753
         ]
       ],
-      "reference_irr": 0.12465684864897286,
-      "reference_total_return": 0.40292957753296554,
-      "buy_limit_irr": 0.2027065139117029,
-      "buy_limit_total_return": 0.6999233763793695
+      "reference_irr": 0.14645011369360528,
+      "reference_total_return": 0.4695914581068863,
+      "buy_limit_irr": 0.2268786353302369,
+      "buy_limit_total_return": 0.7761250669176158
     },
     {
       "name": "经营正常但估值压缩",
@@ -187,14 +188,14 @@
           60.55971710173396
         ]
       ],
-      "reference_irr": 0.05579984616717548,
-      "reference_total_return": 0.16834230205338718,
-      "buy_limit_irr": 0.1293623720227327,
-      "buy_limit_total_return": 0.415675043622616
+      "reference_irr": 0.07480358421582578,
+      "reference_total_return": 0.2238574870321659,
+      "buy_limit_irr": 0.1505105711389073,
+      "buy_limit_total_return": 0.4791348636802786
     },
     {
       "name": "升级与份额超预期",
-      "p": 0.15,
+      "p": 0.1,
       "pe": 21,
       "years": [
         {
@@ -260,14 +261,14 @@
           116.84917993880481
         ]
       ],
-      "reference_irr": 0.29834037722667694,
-      "reference_total_return": 1.1395181590992225,
-      "buy_limit_irr": 0.3876985511336598,
-      "buy_limit_total_return": 1.5924444042562516
+      "reference_irr": 0.3275456694505391,
+      "reference_total_return": 1.2411799290780192,
+      "buy_limit_irr": 0.41989003988857154,
+      "buy_limit_total_return": 1.7086547281894973
     },
     {
       "name": "需求与回报受损",
-      "p": 0.2,
+      "p": 0.25,
       "pe": 12,
       "years": [
         {
@@ -333,10 +334,10 @@
           37.353973171261025
         ]
       ],
-      "reference_irr": -0.10909627421434637,
-      "reference_total_return": -0.28314093598063295,
-      "buy_limit_irr": -0.047815713119541525,
-      "buy_limit_total_return": -0.1313851386333591
+      "reference_irr": -0.09668210883692957,
+      "reference_total_return": -0.2490785182518509,
+      "buy_limit_irr": -0.033929349617353444,
+      "buy_limit_total_return": -0.09244813607047941
     }
   ],
   "historical_checks": {
@@ -355,36 +356,36 @@
     "compression": 12.824513891441452
   },
   "sensitivity": {
-    "pe_minus_2": 42.71840478197704,
-    "pe_plus_2": 53.34533849841041,
-    "margin_minus_1pp": 45.53994748808638,
-    "margin_plus_1pp": 50.523795792301065,
-    "shift_10pp_base_to_down": 45.56354594846516,
-    "capex_plus_5_payout_minus_6pp": 47.582406008077996,
-    "dividend_tax_20pct": 47.00166257363044,
-    "delay_2years_reference_irr": 0.0625767225907704,
-    "delay_2years_buy_limit_irr": 0.10751257503525469
+    "pe_minus_2": 40.757734160903794,
+    "pe_plus_2": 51.18455406333633,
+    "margin_minus_1pp": 43.55043494217797,
+    "margin_plus_1pp": 48.39185328206216,
+    "shift_10pp_base_to_down": 43.47693986291894,
+    "capex_plus_5_payout_minus_6pp": 45.51862326703238,
+    "dividend_tax_20pct": 44.95445847865927,
+    "delay_2years_reference_irr": 0.06161923083546361,
+    "delay_2years_buy_limit_irr": 0.10663252772119314
   },
   "reverse": {
     "reference_r0": {
-      "required_equity": 1340.8487008053314,
-      "required_profit_at_16pe": 81.20600415970821,
-      "required_pe_at_expected_profit": 11.38784404711277
+      "required_equity": 1276.2222262120831,
+      "required_profit_at_16pe": 77.15085588044269,
+      "required_pe_at_expected_profit": 11.142426267879976
     },
     "reference_r0.18": {
-      "required_equity": 2278.218964852526,
-      "required_profit_at_16pe": 139.79164566265786,
-      "required_pe_at_expected_profit": 19.603543806499196
+      "required_equity": 2145.255049118335,
+      "required_profit_at_16pe": 131.46540731208344,
+      "required_pe_at_expected_profit": 18.986744748777678
     },
     "buy_limit_r0": {
-      "required_equity": 1075.1944966248263,
-      "required_profit_at_16pe": 64.60261639842665,
-      "required_pe_at_expected_profit": 9.059484310222414
+      "required_equity": 1025.7021904928617,
+      "required_profit_at_16pe": 61.493353647991356,
+      "required_pe_at_expected_profit": 8.881108980167546
     },
     "buy_limit_r0.18": {
-      "required_equity": 1841.5426342499998,
-      "required_profit_at_16pe": 112.49937499999999,
-      "required_pe_at_expected_profit": 15.776239098996449
+      "required_equity": 1737.7285321249997,
+      "required_profit_at_16pe": 105.99499999999998,
+      "required_pe_at_expected_profit": 15.308209595161797
     }
   }
 }

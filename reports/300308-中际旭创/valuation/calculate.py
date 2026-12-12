@@ -11,10 +11,12 @@ def simulate(x,case):
     f,c=x['facts'],x['common'];s=x['scenarios'][case['scenario']]
     cash=(f['cash_equivalents']-c['nci_cash_exclusion']-c['operating_cash_buffer']
           -c['old_equipment_payable_reserve']-c['old_warranty_reserve']
-          -f['post_balance_dividend']+c['opening_parent_cash_adjustment'])
+          -f['post_balance_dividend']-f['buyback_paid']+c['opening_parent_cash_adjustment'])
     portfolio=f['financial_assets']*c['portfolio_parent_fraction']*s['portfolio_realization']
     shares=f['registered_shares']-f['treasury_shares']
     revenue=c['revenue_anchor_2026'];nwc=c['opening_nwc'];rows=[]
+    prior_buffer=c['operating_cash_buffer']
+    remaining=c['buyback_budget']-f['buyback_paid']
     for i,ds in enumerate(x['forecast_dates']):
         t=(date.fromisoformat(ds)-date.fromisoformat(x['research_date'])).days/365.25
         revenue*= (1+s['volume_growth'][i])*(1+s['mix_asp_change'][i])
@@ -32,15 +34,20 @@ def simulate(x,case):
         fraction=c.get('first_period_fraction',1) if i==0 else 1
         # 流量按剩余年度缩短；期末营运资金余额是存量目标，不能整体按天打折。
         period_reinvestment=(capex-s['da'][i]+s['other_investment_cash'][i])*fraction+change_nwc
-        fcfe=parent_profit*fraction-period_reinvestment*funding
+        buffer=c['operating_cash_buffer']*(revenue/c['revenue_anchor_2026'] if c['scale_reserve'] else 1)
+        reserve_change=buffer-prior_buffer
+        prior_buffer=buffer
+        fcfe=parent_profit*fraction-period_reinvestment*funding-reserve_change
         financial_cash=(cash*c['cash_yield_aftertax']+portfolio*c['portfolio_yield_aftertax'])*fraction
         vest=f['awards_shares']*c['awards_vesting_fractions'][i]
         proceeds=vest*c['award_proceeds_price_proxy']
         start_cash,start_portfolio,start_shares=cash,portfolio,shares
-        shares+=vest
+        purchase=remaining if i==0 else 0
+        released=(f['treasury_shares']+remaining/c['buyback_price'])*c['employee_release_fraction'] if i==1 else 0
+        shares+=vest-purchase/c['buyback_price']+released
         # 0.5亿元已公告基金认缴，首期全额缴足的代理；对应资产一并加入，不作为纯损失。
         fund=.5 if i==0 else 0
-        cash+=fcfe+financial_cash+proceeds-fund
+        cash+=fcfe+financial_cash+proceeds-fund-purchase
         portfolio+=fund*s['portfolio_realization']
         sale=max(0,c['liquidity_reserve']-cash)
         sale=min(sale,portfolio)
@@ -48,10 +55,10 @@ def simulate(x,case):
         if cash<0:raise ValueError('现金不足，需要显式融资/稀释；不自动补资金')
         dividend=min(max(cash-c['liquidity_reserve'],0),max(parent_profit*fraction+financial_cash,0)*s['payout'])
         cash-=dividend
-        assert isclose(cash,start_cash+fcfe+financial_cash+proceeds-fund+sale-dividend,abs_tol=1e-8)
+        assert isclose(cash,start_cash+fcfe+financial_cash+proceeds-fund-purchase+sale-dividend,abs_tol=1e-8)
         assert isclose(portfolio,start_portfolio+fund*s['portfolio_realization']-sale,abs_tol=1e-8)
-        assert isclose(shares,start_shares+vest,abs_tol=1e-10)
-        rows.append(dict(date=ds,years=t,revenue=revenue,ebit_margin=ebit_rate,group_aftertax_interest=interest*(1-c['tax_rate']),group_operating_profit=group_profit,parent_fraction=ownership,parent_operating_profit=parent_profit,nwc=next_nwc,change_nwc=change_nwc,capex=capex,da=s['da'][i],net_reinvestment=net_reinvestment,period_fraction=fraction,period_net_reinvestment=period_reinvestment,fcfe=fcfe,financial_cash=financial_cash,dividend=dividend,dps=dividend/shares,shares=shares,cash=cash,portfolio=portfolio,portfolio_sale=sale,award_proceeds=proceeds))
+        assert isclose(shares,start_shares+vest-purchase/c['buyback_price']+released,abs_tol=1e-10)
+        rows.append(dict(date=ds,years=t,revenue=revenue,ebit_margin=ebit_rate,group_aftertax_interest=interest*(1-c['tax_rate']),group_operating_profit=group_profit,parent_fraction=ownership,parent_operating_profit=parent_profit,nwc=next_nwc,change_nwc=change_nwc,capex=capex,da=s['da'][i],net_reinvestment=net_reinvestment,period_fraction=fraction,period_net_reinvestment=period_reinvestment,fcfe=fcfe,financial_cash=financial_cash,dividend=dividend,dps=dividend/shares,shares=shares,cash=cash,portfolio=portfolio,portfolio_sale=sale,award_proceeds=proceeds,reserve_change=reserve_change,buyback=purchase,employee_release= released))
         nwc=next_nwc
     # 对合约不完备的赎回权作经济压力代理：只在结算额高于取得权益价值时行权。
     # 结算款与取得少数股权同时入桥，不将负债本金与永久少数利润双扣。
@@ -103,6 +110,7 @@ def weighted(x):
         z[prefix + '_equivalent_market_cap'] = price * shares
         assert isclose(irr(z, net_sale_proceeds, c, entry_fee=0), rate, abs_tol=1e-10)
     z['reference_irr']=irr(z,p,c)
+    z['holding_irr']=irr(z,p,c,entry_fee=-c['exit_fee'])
     for v in cases:
         v['reference_irr']=irr(v,p,c)
         v['buy_irr']=irr(v,z['buy_price'],c)
@@ -120,7 +128,7 @@ def stresses(x,z,cases):
         y=deepcopy(x)
         for s in y['scenarios'].values():s[field]=[v+delta for v in s[field]]
         out[f'{field}_{delta:+g}']=concise(weighted(y)[0])
-    for field,val in [('opening_parent_cash_adjustment',-100),('opening_parent_cash_adjustment',100),('redemption_cost_multiplier',2),('capex_funding_fraction_override',1),('dividend_tax',.2),('award_proceeds_price_proxy',0),('portfolio_parent_fraction',.5)]:
+    for field,val in [('employee_release_fraction',1),('buyback_budget',40),('scale_reserve',False),('opening_parent_cash_adjustment',-100),('opening_parent_cash_adjustment',100),('redemption_cost_multiplier',2),('capex_funding_fraction_override',1),('dividend_tax',.2),('award_proceeds_price_proxy',0),('portfolio_parent_fraction',.5)]:
         y=deepcopy(x);y['common'][field]=val;out[f'{field}_{val}']=concise(weighted(y)[0])
     # 倍数压缩与政策概率分别调整，不用平均IRR。
     for dest in ['access','upside']:

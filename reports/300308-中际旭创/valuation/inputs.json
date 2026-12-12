@@ -1,5 +1,5 @@
 {
-  "research_date": "2026-11-18",
+  "research_date": "2026-12-12",
   "forecast_dates": [
     "2027-11-17",
     "2028-11-17",
@@ -9,10 +9,10 @@
   "amount_unit": "亿元",
   "shares_unit": "亿股",
   "facts": {
-    "reference_price": 393.0,
-    "price_date": "2026-11-17",
-    "registered_shares": 11.77909641,
-    "treasury_shares": 0.05653063,
+    "reference_price": 416.75,
+    "price_date": "2026-12-11",
+    "registered_shares": 11.72256578,
+    "treasury_shares": 0.00696362,
     "awards_shares": 0.1474697,
     "cash_equivalents": 534.8946712097,
     "post_balance_dividend": 14.067078936,
@@ -38,7 +38,8 @@
       0.2084336343,
       0.1390437883
     ],
-    "interest_expense_9m2026": 0.4555926939
+    "interest_expense_9m2026": 0.4555926939,
+    "buyback_paid": 3.2200790895
   },
   "common": {
     "revenue_anchor_2026": 1050,
@@ -72,7 +73,11 @@
     "buy_return": 0.18,
     "sell_return": 0.04,
     "strict_sell_return": 0.02,
-    "first_period_fraction": 0.9972602739726028
+    "first_period_fraction": 0.9315068493150684,
+    "buyback_budget": 20,
+    "buyback_price": 420,
+    "scale_reserve": true,
+    "employee_release_fraction": 0
   },
   "scenarios": {
     "normal": {
@@ -441,5 +446,5 @@
     }
   ],
   "assumption_status": "所有未来量价、利润率、投入、归属与联合概率均为可挑战的研究假设，非管理层指引；详细依据见README。",
-  "model_boundary": "2026全年1050亿元为9月累计加Q4假设的收入锚；未来三期为滚动年度代理，非精确自然年；11月18日起至原2027年11月17日的首期364天：当期利润及期间经营投入按364/365，期末营运资金仍按收入目标重建，不将存量资金需求按天缩减；其后两期年度现金预算不变。TeraHop回购义务与换股只作明确合约不完备下的条件测算。"
+  "model_boundary": "2026全年1050亿元为9月累计加Q4假设的收入锚；未来三期为滚动年度代理，非精确自然年；12月12日起至原2027年11月17日的首期340天：当期利润及期间经营投入按340/365，期末营运资金仍按收入目标重建，不将存量资金需求按天缩减；其后两期年度现金预算不变。TeraHop回购义务与换股只作明确合约不完备下的条件测算。"
 }

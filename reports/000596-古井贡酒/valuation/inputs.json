@@ -1,6 +1,6 @@
 {
   "schema": "gujing-valuation-v1",
-  "research_date": "2026-11-07",
+  "research_date": "2026-12-12",
   "terminal_date": "2029-11-07",
   "currency": "CNY",
   "units": "财务金额为亿元；股份为亿股；每股金额为元",
@@ -12,10 +12,10 @@
   "a_shares": 4.086,
   "b_shares": 1.2,
   "market": {
-    "date": "2026-11-06",
-    "a_price": 105.01,
-    "b_price_hkd": 54.81,
-    "cny_per_hkd": 0.85712
+    "date": "2026-12-11",
+    "a_price": 113.45,
+    "b_price_hkd": 54.77,
+    "cny_per_hkd": 0.85653
   },
   "tax_fees": {
     "a_buy": 0.0003,
@@ -35,12 +35,13 @@
     "sep30_to_research_net_change_assumption": 0,
     "excess_cash_aftertax_yield": 0.012,
     "reserve_aftertax_yield": 0.012,
-    "other_assets_added": 0
+    "other_assets_added": 0,
+    "variable_reserve": 14.92
   },
   "initial_dividend": {
     "date": "2026-12-31",
     "per_share": 1,
-    "status": "董事会预案未获股东会通过；模型假定获批，支付日期为假设"
+    "status": "11月26日股东会已通过，支付日待定，暂估12月31日"
   },
   "cashflow_year_ends": [
     "2027-11-07",
@@ -462,5 +463,6 @@
     "period": "三段持有年度利润，参考相邻自然年度经营规模，非已披露年度预测；第三段年化经营净利用于期末PE。",
     "cash": "9月30日现金基准平移至研究日，估计变动0；不假称掌握11月7日余额。金融资产收益与经营PE分开。",
     "probabilities": "研究者暂定主观分布，未经统计校准；依据与更新条件见README。"
-  }
+  },
+  "operating_start": "2026-11-07"
 }

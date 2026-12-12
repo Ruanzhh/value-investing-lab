@@ -7,7 +7,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 m = runpy.run_path(str(ROOT / 'calculate.py'))
 x = json.loads((ROOT / 'inputs.json').read_text())
-old = json.loads((ROOT / 'results.json').read_text())['expected']
+# 固定原时点及储备口径，避免以新行情覆写历史复核。
+x['research_date']='2026-11-07'
+x['market']['a_price']=105.01
+x['liquidity']['variable_reserve']=0
+old = json.loads((ROOT / 'review-20261117.json').read_text())['original']
 
 def evaluate(data):
     z = m['run'](data)['expected']
@@ -18,8 +22,8 @@ def evaluate(data):
 out = {'status': '原时点条件压力测试，不是新正式估值；金额亿元，每股元',
        'original_pricing_date': x['research_date'], 'original_price': x['market']['a_price'],
        'original': evaluate(x), 'tests': {}}
-assert abs(out['original']['buy'] - old['a_buy_price']) < 1e-9
-assert abs(out['original']['sell'] - old['reasonable_sell']['price']) < 1e-9
+assert abs(out['original']['buy'] - old['buy']) < 1e-9
+assert abs(out['original']['sell'] - old['sell']) < 1e-9
 for shift in [.02, .04]:
     y = copy.deepcopy(x)
     for case in y['business_cases'].values():
@@ -49,5 +53,5 @@ out['broker_2026_2028_parent_profit'] = {
     'china_merchants_eps_times_shares': [v*x['shares'] for v in [4.37, 4.96, 5.2]],
     'soochow': [24.3, 26.5, 29.6]}
 out['time_passage_only_buy_nov17'] = out['original']['buy'] * 1.18**(10/365.25)
-(ROOT / 'review-20261117.json').write_text(json.dumps(out, ensure_ascii=False, indent=2)+'\n')
+assert out == json.loads((ROOT / 'review-20261117.json').read_text())
 print(json.dumps(out, ensure_ascii=False, indent=2))

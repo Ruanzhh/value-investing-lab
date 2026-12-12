@@ -19,7 +19,7 @@ def opening(x, s):
     reserve = sum(b[k] for k in ('pledged_deposits', 'operating_buffer', 'nci_cash_buffer',
                                   'after_q3_net_repurchase_cost', 'other_settlement_reserve'))
     debt = sum(b[k] for k in ('short_loans', 'long_loans', 'current_debt_and_leases', 'long_leases'))
-    liquid -= reserve + debt + 2 * x['cb_par_hkd'] * x['hkd_cny'] + shares * x['old_interim_per_share']
+    liquid -= reserve + debt + 2 * x['cb_par_hkd'] * x['hkd_cny'] + x['old_interim_paid_or_reserved']
     assets = sum(b[k] for k in ('trade_assets', 'other_equity_assets', 'associates')) + cxmt_change(x)
     nav = assets * s['nav_fraction'] * b['nav_parent_share'] - b['financial_trading_liability']
     return shares, liquid, nav
@@ -35,7 +35,7 @@ def path(x, case):
     base_shares = shares
     consumer, other = x['fy26_consumer_sales'], x['fy26_other_sales']
     prior_total = x['fy26_reported_profit_proxy'] + cxmt_change(x) * (1 - x['income_tax'])
-    last_interim = shares * x['old_interim_per_share']
+    last_interim = x['old_interim_paid_or_reserved']
     flows, rows = {}, []
     initial_spending = (consumer + other) * (1 - 0.0947)
     previous_buffer = x['balance']['operating_buffer']
@@ -140,6 +140,7 @@ def evaluate(x, delay=0):
     count = cases[0]['base_shares']
     return dict(**weights, buy=buy, sell=sell, buy_cap=buy*count, sell_cap=sell*count,
                 strict_sell=strict_sell, strict_sell_cap=strict_sell * count,
+                holding_irr=irr(expected,x['reference']*(1-x['exit_fee']),x['asof']),
                 reference_irr=irr(expected,x['reference']*(1+x['entry_fee']),x['asof']),
                 net_flows=expected,cases=cases)
 

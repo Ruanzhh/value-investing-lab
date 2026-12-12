@@ -2,11 +2,11 @@
 from dataclasses import dataclass, replace
 from datetime import date
 
-START = date(2026, 11, 24)
+START = date(2026, 12, 12)
 END = date(2029, 11, 24)
-SPOT = 73.62
+SPOT = 66.25
 REGISTERED = 20.73211424
-OUT = REGISTERED - 0.17637543
+OUT = REGISTERED - (15_384_014 + 5_715_430 - 3_047_601) / 1e8
 BUY_FEE, SELL_FEE = 0.00021, 0.00071
 TIMES = [date(y, m, d) for y in range(2027, 2030) for m, d in [(5, 20), (9, 20)]]
 PARENT = 494.445692 / 524.566393
@@ -14,7 +14,8 @@ PARENT = 494.445692 / 524.566393
 OPERATING_CASH = 3.5 * 551.940716 / 9
 OPENING_POOL = (266.233792 + 45.281323 - OPERATING_CASH
                  - 8.943208 - 0.7927 + 24.230214 * 0.70)
-START_ASSETS = OPENING_POOL * PARENT - 1.7504
+POST_Q3_BUYBACK = (529_993_956.07 - 324_964_267.85) / 1e8
+START_ASSETS = OPENING_POOL * PARENT - POST_Q3_BUYBACK
 
 
 @dataclass(frozen=True)
@@ -43,7 +44,7 @@ STATES = [
     GROWTH,
     replace(GROWTH, name="放量但倍数收缩", weight=.05, pe=12),
 ]
-# 研究日滚动基数近似。时间步长为每年11月24日到下一年同日。
+# 原估值基日滚动基数近似。时间步长为每年11月24日到下一年同日。
 SEED_SALES, SEED_PROFIT = 745, 82
 
 
@@ -53,7 +54,7 @@ def path(s, margin_change=0.0, equity_share=PARENT):
     gross = storage * (s.storage_margin + margin_change) + s.inverter * s.inverter_margin + s.other * s.other_margin
     # 费用含销售、管理、研发、正常融资净成本及税金；减值净额另计。
     profit = (gross - revenue * (s.costs + .012)) * (1 - .18) * .99
-    assets = OPENING_POOL * equity_share - 1.7504
+    assets = OPENING_POOL * equity_share - POST_Q3_BUYBACK
     previous_revenue = SEED_SALES
     previous_profit = SEED_PROFIT
     distributions, audit = [], []
@@ -146,6 +147,12 @@ def show():
         print("归属比例/期末价值/买价", share, stressed,
               pv(.18, d, stressed / REGISTERED) / (1 + BUY_FEE))
     print("期望期末独立资产", assets)
+
+    holding = lambda price: irr(price * (1-SELL_FEE)/(1+BUY_FEE), d, end)
+    print("按收盘持有年化", holding(SPOT))
+    assert abs(irr(buy, d, end) - .18) < 1e-9
+    assert abs(holding(sell) - .04) < 1e-9 and abs(holding(strict_sell) - .02) < 1e-9
+    print("三档报价", buy, sell, strict_sell)
 
 
 if __name__ == "__main__":

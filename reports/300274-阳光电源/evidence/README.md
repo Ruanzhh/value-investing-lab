@@ -1,5 +1,17 @@
 # 阳光电源｜证据与缺口
 
+**独立复核通过（2026-12-12）。** 德国4GWh项目的计划投运日期不能代替客户验收日。库存消化和回款决定毛利恢复能转化成多少现金。 [巨潮公告目录](https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300274&orgId=9900021300) · [计算依据](../valuation/README.md)
+
+**增量核查截至 2026-12-12**。自 2026-11-24 起复查[A 股公告目录](https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=100&page_index=1&ann_type=A&stock_list=300274&begin_time=2026-11-07&end_time=2026-12-12)、最近一期三季报和下列经营及股本证据。研究日为非交易日，按[12 月 11 日未复权收盘](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz300274,day,2026-12-09,2026-12-11,4,)比较回报，未计周末至可交易日的价格变动。
+
+12月2日回购进展第1页（[本地原件](raw/20261202回购进展.pdf) · [公告](https://pdf.dfcfw.com/pdf/H2_AN202612021832304768_1.pdf)）披露11月底累计5,715,430股、529,993,956.07元。相较9月底已付324,964,267.85元，新增约2.0503亿元，前者不含交易费用、后者含费用，差额为近似。专户由15,384,014股加本轮净增2,667,829股推算为18,051,843股，未见更新的完整专户余额。12月10日[股东质押公告](https://pdf.dfcfw.com/pdf/H2_AN202612101832582779_1.pdf)第1–2页披露解除266万股、新押250万股，合计在押占总股本0.90%。这笔融资用于个人需求，未新增公司融资现金和股份。
+
+[LEAG业主12月4日发布](https://www.leag.de/de/news/details/leag-clean-power-und-sungrow-realisieren-gigabattery-boxberg-1000/)与[阳光项目说明](https://www.sungrowpower.com/en/leag-clean-power-and-sungrow-to-deliver-gigabattery-boxberg-1000)是同一项目双方信息。Boxberg 1000为1 GW、4 GWh，计划2027年8月开工，阳光负责电池系统、集成和建设。计划工期不能当作当年已验收数字，亦未披露合同净价。项目已由现有总量情景覆盖。
+
+[上海有色网12月11日](https://newenergy.smm.cn/content/14042/WGZKVEKWYU7AY2DFKAXAJSLEDZGT4SXBSDLV5HA)碳酸锂主力LC2701收85,940元/吨，较11月24日主力报价低约3.4%，合约切换和库存传导均会使其与采购价偏离。[行业分析正文](https://cj.sina.com.cn/articles/view/2853016445/aa0d937d020019tuy)看重当地准入和电芯成本双重约束；[储能联盟解读](https://www.cnesa.org/information/detail/?column_id=2&id=8846)强调美国产品豁免逐项适用。未核实到足以重估阳光具体型号收入的新增批准。三季报存货上升和交流中的21%单季毛利尚无后续财务数据推翻，维持29%部分修复假设，仍以验收和收现检验。12月11日收盘66.25元，前收67.49元。
+
+## 原研究证据及适用时点
+
 首次研究，公开信息核查至 2026-11-24 深市收盘及当日晚间。财务截止 2026-09-30。下列四份公司原件已保存，可按报告印刷页码或表名定位。其余为在线原文或注明性质的公开材料。
 
 ## 财务与业务原件
@@ -28,7 +40,7 @@
 ## 股东现金与股数
 
 - 2025利润所属期每股上半年0.95元、下半年0.69元，实际分别派19.50亿、14.20亿元，合计约为全年归母的25%。2026H1的0.64元已于9月21日派发约13.17亿元。2024–26年规划有适用条件和分配构成限制，2027年起的25%为研究假设。[2025上半年分派](https://static.cninfo.com.cn/finalpage/2025-10-14/1224708450.PDF) · [下半年分派](https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-05-06/46ee8a1b-56e3-4d95-93b6-fa25677d413d.PDF) · [2026上半年分派](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12605360&stockid=300274) · [回报规划](https://static.cninfo.com.cn/finalpage/2024-10-14/1221386409.PDF)
-- 9月底法定股本2,073,211,424股，回购专户15,384,014股。本轮9月底累计购回3,047,601股，11月20日累计5,301,130股，约耗资5亿元，已达到5亿至10亿元方案的下限。故最后披露可推专户17,637,543股，经济流通在外股数2,055,573,881股，包括高管限售股。9月底34.3万股激励过户已反映，后续转出专户会摊薄每股权益。9月底以来多支付约1.75亿元，两次披露的交易费口径略异。11月23–24日即时专户余额未披露。[季末进度](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12635501&stockid=300274) · [11月进度](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12716489&stockid=300274) · [归属公告](https://static.cninfo.com.cn/finalpage/2026-10-01/1225590078.PDF)
+- 9月底法定股本2,073,211,424股，回购专户15,384,014股。本轮9月底累计购回3,047,601股，11月20日累计5,301,130股，约耗资5亿元，已达到5亿至10亿元方案的下限。故当时可推专户17,637,543股，经济流通在外股数2,055,573,881股，包括高管限售股。9月底34.3万股激励过户已反映，后续转出专户会摊薄每股权益。9月底以来多支付约1.75亿元，两次披露的交易费口径略异。11月23–24日即时专户余额未披露。[季末进度](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12635501&stockid=300274) · [11月进度](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12716489&stockid=300274) · [归属公告](https://static.cninfo.com.cn/finalpage/2026-10-01/1225590078.PDF)
 - 9月底后另有储能基金认缴1.74亿元、香港子公司氢能基金认缴1,000万欧元，尚需跟踪实缴和退出。H股4月更新递表，10月26日公司回复上市时间仍待确定。模型不预记募资、发行收益或折价损失。[储能基金公告](https://static.cninfo.com.cn/finalpage/2026-10-20/1225612858.PDF) · [氢能基金公告](https://static.cninfo.com.cn/finalpage/2026-10-29/1225643527.PDF) · [递表](https://static.cninfo.com.cn/finalpage/2026-04-24/1225185813.PDF) · [公司答复转载](https://yuanchuang.10jqka.com.cn/20261027/c681108513.shtml)
 - 2026-11-24未复权A股收盘73.62元，涨4.83%。当日70.68元是大宗成交价。行情链接随交易日滚动，查历史行。已检索定期报告、股本、分红、激励、期后投资及回购公告至研究日。[历史日线](https://cn.investing.com/equities/sungrow-power-supply-historical-data) · [当日盘后报道](https://m.sohu.com/a/1105802760_115377) · [公司公告序列](https://money.finance.sina.com.cn/corp/go.php/vCB_AllBulletin/stockid/300274.phtml)
 
@@ -45,6 +57,6 @@
 
 交易条款、验收存量的年龄分布、采购调价公式、质保现金索赔率、境外逐项目准入、维持性资本开支和每个子公司的现金归属均缺乏完整披露。财报金额可核对，预测采用区间及归属代理，结果对毛利、回款和资本成本的依赖见[估值附录](../valuation/README.md)。
 
-## 独立复核意见
+## 首次独立复核意见
 
 2026-11-24，独立复核人按 valuation-review 从公司原件、监管公告、机构和个人分析出发，以独立实现复算五条联合路径、六笔股息及末期净回款，结论通过，保留C级和10%上限。实质修订是将期初3.5个月的必要经营现金随规模滚动补足。在同一组最终经营和倍数假设下，这一修订使原可独立计价的期末资产减少74.94亿元，买价由55.39元降至53.19元。按相同口径调整合并现金归属，影响显著小于储能单位毛利的不确定性。逐项目验收、境外准入与质保整改仍待后续披露。独立复算确认期望整体价值1,729.26亿元，当前价格关系见[主报告](../README.md)。
