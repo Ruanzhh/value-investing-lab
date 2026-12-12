@@ -28,6 +28,8 @@ AI 在提出组合建议前，先用公开资料回答三组问题。每家公�
 - **03 · 接受挑战**
   最强反方解释是什么？哪些证据出现后，必须改变判断？
 
+新研究和重估先从经营事实独立估算，再对照[市场预期和第三方判断](skills/deep-valuation/SKILL.md#市场预期与第三方判断)，算出不同判断对每股现金和回报的影响。独立复核时，审查者先提交自己的估算，再看原报告核对差异。后续披露用来[检验当时的预测](skills/value-investing/references/quantitative-principles.md#历史检验与概率依据)。既有报告的复核方式与资料覆盖以各自附录为准。
+
 > **方法与基建**：[`value-investing`](skills/value-investing/SKILL.md) 维护投资理念与[量化原则](skills/value-investing/references/quantitative-principles.md)；[`deep-valuation`](skills/deep-valuation/SKILL.md) 指导取证、挑战与报告产出；[`valuation-review`](skills/valuation-review/SKILL.md) 审查已有研究的证据、分歧与估值推导；[`portfolio-decision`](skills/portfolio-decision/SKILL.md) 根据已有研究、个人持仓与可投资现金形成组合建议。
 
 ## 公司研究

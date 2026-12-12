@@ -164,6 +164,27 @@ def run(d):
         for p in alt:
             p['weight']+= .1 if p['id']==dst else (-.1 if p['id']==src else 0)
         sensitivity['weight_10pp_'+src+'_to_'+dst]=pv(weighted_flows(d,alt),d['research_date'],.18)/(1+d['tax_fees']['a_buy'])
+    # 仅转移一对路径的概率，其他条件不动。按当前卖出净额反求持有门槛。
+    thresholds = {}
+    source = next(p for p in paths if p['id'] == 'R')
+    net_now = price * (1 - d['tax_fees']['a_sell'])
+    for field in ('reasonable_sell', 'strict_sell'):
+        rate = expected[field]['target_return']
+        current = pv(flows, d['research_date'], rate)
+        values = {p['id']: pv(flows_for(d, p), d['research_date'], rate) for p in paths}
+        for dst in ('D', 'R_low'):
+            slope = values[dst] - values['R']
+            shift = 0. if current == net_now else ((net_now - current) / slope if slope else None)
+            reachable = shift is not None and 0 <= shift <= source['weight']
+            thresholds[field + '_R_to_' + dst] = dict(
+                required_shift=shift, available=source['weight'], reachable=reachable,
+                full_shift_quote=(current + slope * source['weight']) / (1 - d['tax_fees']['a_sell']))
+            if reachable:
+                alt = copy.deepcopy(paths)
+                for p in alt:
+                    p['weight'] += shift * ((p['id'] == dst) - (p['id'] == 'R'))
+                assert abs(irr(net_now, weighted_flows(d, alt), d['research_date']) - rate) < 1e-9
+    sensitivity['holding_thresholds'] = thresholds
     for delay in [1,2]:
         delayed=weighted_flows(d,paths,delay_years=delay)
         sensitivity['delay_'+str(delay)]=dict(irr_at_a_price=irr(price*(1+d['tax_fees']['a_buy']),delayed,d['research_date']),irr_at_buy=irr(buy*(1+d['tax_fees']['a_buy']),delayed,d['research_date']))
@@ -193,11 +214,19 @@ def main():
     for name,y in [('yield_zero',0),('yield_2.4pct',.024)]:
         alt=copy.deepcopy(d);alt['liquidity']['excess_cash_aftertax_yield']=y
         result['sensitivity'][name]=run(alt)['expected']['a_buy_price']
-    for change in [-.02,.02]:
+    for change in [-.02,.02,.03]:
         alt=copy.deepcopy(d)
         for case in alt['business_cases'].values():
             case['selling_ratio']=[x+change for x in case['selling_ratio']]
-        result['sensitivity']['selling_ratio_shift_'+str(change)]=run(alt)['expected']['a_buy_price']
+        e=run(alt)['expected']
+        result['sensitivity']['selling_ratio_shift_'+str(change)]=e['a_buy_price']
+        result['sensitivity']['holding_irr_selling_ratio_shift_'+str(change)]=e['a_holding_irr']
+    alt=copy.deepcopy(d)
+    for scenario in alt['joint_scenarios']:
+        if scenario['id'] in ('R','U'):
+            low=next(p for p in d['joint_scenarios'] if p['id']==scenario['id']+'_low')
+            scenario.update(pe=low['pe'],pe_range=low['pe_range'])
+    result['sensitivity']['holding_irr_compressed_recovery']=run(alt)['expected']['a_holding_irr']
     alt=copy.deepcopy(d)
     for scenario in alt['joint_scenarios']:
         scenario['pe']=25

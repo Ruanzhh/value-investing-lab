@@ -657,6 +657,32 @@
     "weight_10pp_R_to_D": 77.52383301614975,
     "weight_10pp_R_to_R_low": 82.98472677767498,
     "weight_10pp_S_to_U": 94.22754867171588,
+    "holding_thresholds": {
+      "reasonable_sell_R_to_D": {
+        "required_shift": 0.0693220017696732,
+        "available": 0.2,
+        "reachable": true,
+        "full_shift_quote": 100.17067844281209
+      },
+      "reasonable_sell_R_to_R_low": {
+        "required_shift": 0.3042190331964331,
+        "available": 0.2,
+        "reachable": false,
+        "full_shift_quote": 115.86326585161605
+      },
+      "strict_sell_R_to_D": {
+        "required_shift": 0.12839164312526663,
+        "available": 0.2,
+        "reachable": true,
+        "full_shift_quote": 105.75568558165286
+      },
+      "strict_sell_R_to_R_low": {
+        "required_shift": 0.563102793316775,
+        "available": 0.2,
+        "reachable": false,
+        "full_shift_quote": 122.34579744970341
+      }
+    },
     "delay_1": {
       "irr_at_a_price": 0.046399226248233005,
       "irr_at_buy": 0.13271953798503466
@@ -673,7 +699,12 @@
     "yield_zero": 84.20042974235697,
     "yield_2.4pct": 84.98010156104655,
     "selling_ratio_shift_-0.02": 90.76776633089638,
+    "holding_irr_selling_ratio_shift_-0.02": 0.08983752919146382,
     "selling_ratio_shift_0.02": 78.4070899010822,
+    "holding_irr_selling_ratio_shift_0.02": 0.03398451589646101,
+    "selling_ratio_shift_0.03": 75.31692079362864,
+    "holding_irr_selling_ratio_shift_0.03": 0.019118665472670382,
+    "holding_irr_compressed_recovery": 0.03177581318967648,
     "all_paths_pe25": 109.09553718038566
   },
   "reverse_conditions": {
