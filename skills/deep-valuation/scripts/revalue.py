@@ -65,6 +65,7 @@ def extract(d, adjust=False):
         # 同一天的分红另列，避免把末期分红计入卖出费用。
         paths.append(dict(w=w, pay={str(t):a for t,a in pay.items()}, end=str(end),
                           equity=equity, price=price, profit=earn, pe=pe, fc=conversion))
+    components = []
     if c == '000333':
         n = x['a_ex_treasury'] + x['h_ex_treasury']
         for f in j['expected']['cases']:
@@ -186,20 +187,34 @@ def extract(d, adjust=False):
     elif c == '300750':
         n=45.72771347
         f=j['probability_weighted_forecast']
+        for case in f['cases']:
+            bounds = j['scenarios'][case['scenario']]['bounds']
+            chosen = next(p for p in bounds if isclose(p['terminal_equity'], case['terminal_equity']))
+            components.append(({a['date']: a['dividend_per_share'] for a in chosen['rows']},
+                               chosen['terminal_per_share']))
         add(1,{y['date']:y['dividend_per_share'] for y in f['rows']},f['terminal_date'],
             f['terminal_equity'],f['terminal_per_share'])
     elif c == '000596':
         n=x['shares']
+        components = [(dict(p['dividends']), p['terminal_value']/n) for p in j['joint_scenarios']]
         f=j['expected']
         add(1,dict(f['weighted_net_cashflows'][:-1]),x['terminal_date'],f['terminal_value'],f['terminal_value']/n)
     else:
-        f=json.loads(out)['base']
+        ledger = json.loads(out)
+        f = ledger['base']
+        for p in ledger['paths']:
+            cash = dict(p['cash'])
+            terminal = cash.pop(max(cash))
+            components.append((cash, terminal))
         n=ns['N'] if 'N' in ns else ns['model']['shares']
         end=max(f['cash'])
         price=f['cash'].pop(end)
         add(1,f['cash'],end,f['total'],price)
     assert isclose(sum(a['w'] for a in paths),1) and len({a['end'] for a in paths})==1
-    return dict(paths=paths,n=n,days=days,buy=buy,sell=sell,tax=tax,end=paths[0]['end'])
+    data = dict(paths=paths,n=n,days=days,buy=buy,sell=sell,tax=tax,end=paths[0]['end'])
+    if components:
+        data['components'] = components
+    return data
 
 
 def multiple(spec, fc, dk=0, slower=0):
@@ -280,6 +295,36 @@ def price(data, cfg, result, start=TODAY):
                 hold_needed=[max(0,(q*(1-s)-div(r)*(1-tax))*(1+r)**t(end)/(1-s)) for r in (.04,.02)])
 
 
+def protection(data, cfg, result):
+    """沿用原经营路径，比较不同入场成本的累计净回报。分配不再投资。"""
+    def proceeds(pay, terminal):
+        return sum(pay.values())*(1-data['tax']) + terminal*(1-data['sell'])
+
+    # 部分底稿在传入重估模型前已加权，仍要回到原路径联测分红与终值。
+    cases = data.get('components') or [(p['pay'], detail[1]) for p, detail in
+                                       zip(data['paths'], result['details'], strict=True)]
+    totals = [proceeds(pay, end) for pay, end in cases]
+    index = min(range(len(totals)), key=totals.__getitem__)
+    mean = proceeds(result['pay'], result['terminal'])
+    assert mean >= min(totals) or isclose(mean, min(totals))
+    assert mean <= max(totals) or isclose(mean, max(totals))
+    weak = totals[index]
+    def room(required):
+        terminal = result['terminal']
+        if terminal <= 0:
+            return None
+        return 0.0 if isclose(required, terminal, rel_tol=1e-12) else 1-required/terminal
+
+    def at(p, required):
+        paid = p*(1+data['buy'])
+        return dict(paid=paid, expected_return=mean/paid-1, weak_return=weak/paid-1,
+                    target_room=room(required[0]), breakeven_room=room(required[1]))
+
+    return dict(weak_path=index+1, weak_cash=weak, expected_cash=mean,
+                quote=at(cfg['quote'], result['need'][0]),
+                buy_limit=at(result['prices'][0], result['need'][1]))
+
+
 def run(d):
     cfg=json.loads((d/'valuation/reassessment.json').read_text())
     before=extract(d)
@@ -288,6 +333,7 @@ def run(d):
         row=evaluate(data,cfg,**kw)
         return {**row,**price(data,cfg,row)}
     out=calc()
+    out['protection'] = protection(data, cfg, out)
     out['operating']=calc(base=True)
     baseline=evaluate(before,cfg,base=True)
     out['prior']={**baseline,**price(before,cfg,baseline)}
