@@ -21,13 +21,18 @@
 
 研究围绕七个问题展开。客户为何付钱？竞争者为何拿不走利润？增长需要多少资本？管理层怎样使用留存利润？什么会造成永久损失？市场为什么这样定价？判断出错后，价格还留有多少保护？
 
-1. [独立估算](skills/deep-valuation/SKILL.md#先独立估算再看市场)从生意推导股东现金，检验[资本配置](skills/value-investing/references/company-quality.md#留下来的利润去了哪里)、[永久损失](skills/value-investing/references/quantitative-principles.md#先单独判断永久损失)和[期末倍数](skills/value-investing/references/quantitative-principles.md#用再投入检验期末倍数)，再对照旧估值、市场价格和第三方判断。
-2. 独立审查者先交自己的估算，再看原报告。重估时[分别检验假设和权重变化](skills/deep-valuation/SKILL.md#重估时检验判断是否稳定)，批量研究还要[核对可比企业](skills/valuation-review/SKILL.md#跨企业核对)。若两套可信估算给出相反判断，先查证据，必要时请第三位独立审查者[裁决具体分歧](skills/valuation-review/SKILL.md#分歧裁决)。新增和持有分别说明[判断条件](skills/value-investing/references/quantitative-principles.md#判断的可靠程度)。
-3. [事前固定预测](skills/update-reports/SKILL.md#事前记录与核验)，披露后与外部预测和简单基准比较。保留了双方独立初值时，还能在同一批结果上检验复核后预测是否更准。[古井贡酒](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)和[宁德时代](reports/300750-宁德时代/evidence/README.md#2026年报怎样检验单位盈利)的2026年归母利润预测尚待核验。既有研究按各自附录披露的覆盖范围和实际复核方式理解。
+AI 负责查证、估算和跟踪。投资者决定资金期限、风险边界和授权范围。我们用四个问题检验每次判断。
+
+1. **值得长期维护吗？** [研究池](skills/value-investing/references/company-quality.md#研究池的取舍)以10–20家为目标。优先考虑能持续创造每股价值、关键假设能由公开证据核实的企业。核心和观察共用名额，满额后比较替换成本。
+2. **企业值多少？** [独立估算](skills/deep-valuation/SKILL.md#先独立估算再看市场)先从客户、竞争和[留存资本去向](skills/value-investing/references/company-quality.md#留下来的利润去了哪里)推导现金与[期末价值](skills/value-investing/references/quantitative-principles.md#用再投入检验期末倍数)。再对照市场和第三方解释。[独立复核](skills/valuation-review/SKILL.md#独立复核的顺序)先提交自己的估算，遇到能改变决策的分歧就[核对证据](skills/valuation-review/SKILL.md#分歧裁决)。
+3. **估错后还剩多少保护？** [当前合理价值与买入价](skills/value-investing/references/quantitative-principles.md#分开计算价值与买入价)分开算。18%约束主预测。[价格容错](skills/value-investing/references/quantitative-principles.md#再检验价格容错)分别看达标与保本，另查[永久损失](skills/value-investing/references/quantitative-principles.md#先单独判断永久损失)和集中风险。证据不足、重复扣减或依赖未经验证的假设时，回到模型复查。
+4. **AI 的判断有无改善？** [事前固定预测](skills/update-reports/SKILL.md#事前记录与核验)，披露后与外部及简单基准比较。有双方独立初值时，再核对复核后的误差。[古井贡酒](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)和[宁德时代](reports/300750-宁德时代/evidence/README.md#2026年报怎样检验单位盈利)的2026年归母预测尚未到期。
 
 > **方法与基建**：[`value-investing`](skills/value-investing/SKILL.md) 维护投资理念与[量化原则](skills/value-investing/references/quantitative-principles.md)；[`deep-valuation`](skills/deep-valuation/SKILL.md) 指导取证、挑战与报告产出；[`valuation-review`](skills/valuation-review/SKILL.md) 审查已有研究的证据、分歧与估值推导；[`portfolio-decision`](skills/portfolio-decision/SKILL.md) 根据已有研究、个人持仓与可投资现金形成组合建议。
 
 ## 公司研究
+
+以下列示已发布的公司报告。研究池层级以各主报告实际标注为准，未标注的公司尚未分层。
 
 本轮研究日期为 2026-12-12，行情取 12 月 11 日 A 股未复权收盘。盘后披露已纳入研究，收盘价可能尚未反映。各公司保留原预测到期日，按剩余期限和分配计算。迈瑞医疗按 10% 股息税示例，其他公司 A 股按 0% 测算。交易费率见各自估值附录。
 
@@ -63,7 +68,7 @@
 /goal 按照 deep-valuation skill 的准则完成对「公司名」的评估，需要保证 value-investing skill 中的准则都已经深刻理解且对照参考执行，且市场公开信息已充分利用。并调用独立 subagent 使用 valuation-review skill 对评估结果进行复核，直到复核通过。
 ```
 
-定期跟踪已有研究时，调用 [报告更新技能](skills/update-reports/SKILL.md)。例如 `使用 $update-reports 更新全部已有报告`，或 `使用 $update-reports 更新古井贡酒，重点核查渠道利润和回款`。
+筛选时可指定「使用 update-reports 按研究池规则比较现有企业，列出核心和观察名单、主要理由与下次验证条件」。定期跟踪已有研究时，调用 [报告更新技能](skills/update-reports/SKILL.md)。例如 `使用 $update-reports 更新全部已有报告`，或 `使用 $update-reports 更新古井贡酒，重点核查渠道利润和回款`。
 
 已有研究后，可在私人会话中分析组合：
 
