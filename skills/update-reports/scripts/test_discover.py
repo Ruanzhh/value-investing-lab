@@ -1,6 +1,8 @@
 import json
 import unittest
 from datetime import date
+from tempfile import TemporaryDirectory
+from pathlib import Path
 from unittest.mock import patch
 
 import discover as d
@@ -125,6 +127,19 @@ class Discovery(unittest.TestCase):
         self.assertIsNone(d.priority("公用事业与红利",x))
         self.assertEqual(d.priority("能源与周期资源",x),10)
 
+    def test_pool_exit_keeps_report_without_using_a_slot(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for code, status in (("000001","核心"), ("000002","观察"), ("000003","池外"),
+                                 ("000004","待评")):
+                report = root / "reports" / (code+"-样本") / "README.md"
+                report.parent.mkdir(parents=True)
+                report.write_text(f"**研究池｜{status} · 2026-12-12**" if status != "待评" else "")
+            (root/"README.md").write_text("# 首页\n## 观察池\n| 新样本 · 000005 | 资料 |\n")
+            (root/"CHANGELOG.md").write_text("- **观察转池外｜企业 · 000006**　触发条件")
+            self.assertEqual(d.previous_observations(root), {"000006"})
+            self.assertEqual(d.tracked_companies(root), {"000001","000002","000004","000005"})
+
     def test_tracking_and_duplicates(self):
         samples = {}
         for i in range(10):
@@ -139,6 +154,14 @@ class Discovery(unittest.TestCase):
         self.assertEqual(len(selected),len(set(selected)))
         self.assertEqual(selected[:2],["1","9"])
         self.assertTrue(s["focus"]["0"]["tracked"])
+        z = d.summarize(samples, ["0"], ["1"], {}, reported={"0","1"})
+        self.assertFalse(z["focus"]["1"]["tracked"])
+        self.assertTrue(z["focus"]["1"]["reported"])
+        self.assertNotIn("1", [x["code"] for x in z["shortlist"]])
+        y = d.summarize(samples, [], ["1"], {}, retired={"1"})
+        self.assertTrue(y["focus"]["1"]["revisit"])
+        self.assertFalse(y["focus"]["1"]["reported"])
+        self.assertNotIn("1", [x["code"] for x in y["shortlist"]])
 
     def test_index_and_misses(self):
         from types import SimpleNamespace

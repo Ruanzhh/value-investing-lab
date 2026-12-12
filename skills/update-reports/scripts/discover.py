@@ -322,9 +322,9 @@ def sample_order(route, ranked, pool):
     return sorted(ranked, key=round_number.get)
 
 
-def summarize(pool, tracked, include, reasons):
+def summarize(pool, tracked, include, reasons, reported=(), retired=()):
     by_route, coverage, shortlist = {}, {}, []
-    used = set(tracked)
+    used = set(tracked).union(reported, retired)
     for route in ROUTES:
         members = [x for x in pool.values() if route in x["routes"]]
         ranked = sorted((key, x["code"]) for x in members if (key := priority(route, x)) is not None)
@@ -346,7 +346,9 @@ def summarize(pool, tracked, include, reasons):
         x = pool.get(code)
         ranked_in = [k for k in ROUTES if code in by_route[k]]
         status = reasons.get(code, "已覆盖" if ranked_in else "缺可比指标，待补查")
-        focus[code] = dict(tracked=code in tracked, routes=x["routes"] if x else [],
+        focus[code] = dict(tracked=code in tracked, reported=code in reported,
+                           revisit=code not in tracked and (code in reported or code in retired),
+                           routes=x["routes"] if x else [],
                            ranked_in=ranked_in, status=status)
     return dict(coverage=coverage, by_route=by_route, shortlist=shortlist, focus=focus)
 
@@ -382,7 +384,7 @@ def crosscheck(indices, pool, leads, reasons, summary, tracked):
     return checks
 
 
-def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=()):
+def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), reported=(), retired=()):
     if not (period <= close <= as_of and math.isfinite(roe) and
             (period == date(year, 12, 31) or (period.year == year + 1 and
              (period.month, period.day) in ((3, 31), (6, 30), (9, 30))))):
@@ -440,8 +442,8 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=()):
                              else "未命中七类入口")
     for code in set(include)-set(codes):
         reasons[code] = "不在本次样本"
-    summary = summarize(pool, tracked, include, reasons)
-    checks = crosscheck(samples, pool, leads, reasons, summary, tracked)
+    summary = summarize(pool, tracked, include, reasons, reported, retired)
+    checks = crosscheck(samples, pool, leads, reasons, summary, set(tracked).union(reported, retired))
     return dict(indices=checks, year=year, period=str(period), as_of=str(as_of), close=str(close),
                 roe_min=roe, tracked_count=len(set(tracked)), classic_count=len(leads),
                 rankable=len(set().union(*summary["by_route"].values())),
@@ -452,11 +454,21 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=()):
 
 
 def tracked_companies(root):
-    codes = {p.parent.name[:6] for p in (root/"reports").glob("??????-*/README.md")}
+    # 已有报告未分层时仍占位。报告移出后保留研究历史，停止占用维护名额。
+    codes = {p.parent.name[:6] for p in (root/"reports").glob("??????-*/README.md")
+             if not re.search(r"^\*\*研究池｜池外 · [0-9]{4}-[0-9]{2}-[0-9]{2}\*\*", p.read_text(), re.M)}
     section = (root/"README.md").read_text().split("\n## 观察池\n", 1)
     if len(section) == 2:
         codes.update(re.findall(r"^\| [^|]+ · ([0-9]{6}) *\|", section[1].split("\n## ", 1)[0], re.M))
     return codes
+
+
+def previous_observations(root):
+    # 复用已登记的退出理由。即使数值仍满足旧筛选，也须先查重看条件。
+    path = root/"CHANGELOG.md"
+    if not path.exists():
+        return set()
+    return set(re.findall(r"^- \*\*观察转池外｜[^\n]+ · ([0-9]{6})\*\*", path.read_text(), re.M))
 
 
 if __name__ == "__main__":
@@ -470,7 +482,10 @@ if __name__ == "__main__":
     parser.add_argument("--indices", nargs="+", choices=INDEX_SIZE, help="中证指数样本交叉检查，需 xlrd")
     args = parser.parse_args()
     args.indices = args.indices or ()
-    args.tracked = tracked_companies(Path(__file__).resolve().parents[3])
+    root = Path(__file__).resolve().parents[3]
+    args.tracked = tracked_companies(root)
+    args.retired = previous_observations(root)
+    args.reported = {p.parent.name[:6] for p in (root/"reports").glob("??????-*/README.md")}
     brief = vars(args).pop("brief")
     result = scan(**vars(args))
     if brief:
