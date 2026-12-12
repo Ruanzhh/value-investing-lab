@@ -38,6 +38,18 @@ class MarginTests(TestCase):
         self.assertLess(r["buy_limit"]["discount_to_value"], 0)
         self.assertGreater(r["buy_limit"]["price"], other["buy_limit"]["price"])
 
+    def test_crossing_target_only_changes_quote_judgment(self):
+        args = dict(equity_cost=.12, dividends=[["2025-01-01", 2]], buy_fee=.001, sell_fee=.001)
+        limit = self.check(**args)["buy_limit"]["price"]
+        below = self.check(quote=limit-.01, **args)
+        above = self.check(quote=limit+.01, **args)
+        self.assertEqual(below["current_value"], above["current_value"])
+        self.assertEqual(below["buy_limit"], above["buy_limit"])
+        self.assertGreater(below["quote"]["target"]["tolerable_decline"], 0)
+        self.assertLess(above["quote"]["target"]["tolerable_decline"], 0)
+        for result in (below, above):
+            self.assertGreater(result["quote"]["breakeven"]["tolerable_decline"], 0)
+
     def test_distribution_covers_cost(self):
         r = self.check(dividends=[["2024-12-31", 100]])
         self.assertEqual(r["quote"]["target"]["tolerable_decline"], 1)
