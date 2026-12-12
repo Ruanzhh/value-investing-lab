@@ -22,8 +22,8 @@
 研究围绕七个问题展开。客户为何付钱？竞争者为何拿不走利润？增长需要多少资本？管理层怎样使用留存利润？什么会造成永久损失？市场为什么这样定价？判断出错后，价格还留有多少保护？
 
 1. [独立估算](skills/deep-valuation/SKILL.md#先独立估算再看市场)从生意推导股东现金，检验[资本配置](skills/value-investing/references/company-quality.md#留下来的利润去了哪里)、[永久损失](skills/value-investing/references/quantitative-principles.md#先单独判断永久损失)和[期末倍数](skills/value-investing/references/quantitative-principles.md#用再投入检验期末倍数)，再对照旧估值、市场价格和第三方判断。
-2. 独立审查者先交自己的估算，再看原报告。批量重估还要[核对可比企业](skills/valuation-review/SKILL.md#跨企业核对)，解释相似风险为何得到不同处理。
-3. [事前固定预测](skills/update-reports/SKILL.md#事前记录与核验)，披露后与外部预测和简单基准比较。[古井贡酒](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)和[宁德时代](reports/300750-宁德时代/evidence/README.md#2026年报怎样检验单位盈利)的2026年归母利润预测尚待核验。既有研究按各自附录披露的覆盖范围和实际复核方式理解。
+2. 独立审查者先交自己的估算，再看原报告。重估时[分别检验假设和权重变化](skills/deep-valuation/SKILL.md#重估时检验判断是否稳定)，批量研究还要[核对可比企业](skills/valuation-review/SKILL.md#跨企业核对)。若两套可信估算给出相反判断，先查证据，必要时请第三位独立审查者[裁决具体分歧](skills/valuation-review/SKILL.md#分歧裁决)。新增和持有分别说明[判断条件](skills/value-investing/references/quantitative-principles.md#判断的可靠程度)。
+3. [事前固定预测](skills/update-reports/SKILL.md#事前记录与核验)，披露后与外部预测和简单基准比较。保留了双方独立初值时，还能在同一批结果上检验复核后预测是否更准。[古井贡酒](reports/000596-古井贡酒/evidence/README.md#2026年报怎样检验修复判断)和[宁德时代](reports/300750-宁德时代/evidence/README.md#2026年报怎样检验单位盈利)的2026年归母利润预测尚待核验。既有研究按各自附录披露的覆盖范围和实际复核方式理解。
 
 > **方法与基建**：[`value-investing`](skills/value-investing/SKILL.md) 维护投资理念与[量化原则](skills/value-investing/references/quantitative-principles.md)；[`deep-valuation`](skills/deep-valuation/SKILL.md) 指导取证、挑战与报告产出；[`valuation-review`](skills/valuation-review/SKILL.md) 审查已有研究的证据、分歧与估值推导；[`portfolio-decision`](skills/portfolio-decision/SKILL.md) 根据已有研究、个人持仓与可投资现金形成组合建议。
 
