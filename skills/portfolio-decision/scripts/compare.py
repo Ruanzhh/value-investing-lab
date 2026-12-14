@@ -18,14 +18,16 @@ def number(n):
 EXIT = "严格线复核成立，卖出判断独立于替代机会"
 
 
-def trigger(price, reference, strict, holding_irr, reviewed):
+def trigger(price, reference, strict, holding_irr, reviewed, continuation_irr=None):
     if not 0 < number(reference) < number(strict) or number(price) <= 0:
         raise ValueError("核实两档价格和报价")
     if price < reference:
         return "未触发价格复核"
     if price < strict:
         return "参考线复核，比较继续持有、替代与现金"
-    if reviewed is True and number(holding_irr) <= .02:
+    # 复核记录与回报结论分开。未排除的续持解释仍可跨线时不确认退出。
+    if (reviewed is True and holding_irr is not None and number(holding_irr) <= .02
+            and continuation_irr is not None and number(continuation_irr) <= .02):
         return EXIT
     return "严格线待核实，勿按旧价自动卖出"
 

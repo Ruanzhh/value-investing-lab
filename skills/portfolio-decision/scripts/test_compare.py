@@ -69,12 +69,22 @@ class Comparison(unittest.TestCase):
         self.assertIsNone(z["eligible"][0]["correlation"])
         self.assertIsNone(z["eligible"][1]["risk"]["volatility"])
 
+    def test_unresolved_continuation(self):
+        for alt in (None, .020001, .08):
+            self.assertIn("待核实", trigger(131, 120, 130, -.03, True, alt))
+        self.assertIn("待核实", trigger(131, 120, 130, .021, True, .01))
+        self.assertIn("待核实", trigger(131, 120, 130, .01, False, .02))
+        self.assertIn("待核实", trigger(131, 120, 130, None, True, .02))
+        self.assertIn("参考线", trigger(129.999, 120, 130, .02, True, .02))
+        with self.assertRaises(ValueError):
+            trigger(131, 120, 130, -.03, True, False)
+
     def test_sale(self):
         self.assertIn("参考线", trigger(120,120,130,.04,True))
         self.assertIn("待核实", trigger(130,120,130,.02,False))
         d = inputs()
         d["sell"] = dict(code="X", hold_factor=1.02, signal=dict(price=130, reference=120, strict=130,
-                                                       holding_irr=.02, reviewed=True))
+                                                       holding_irr=.02, reviewed=True, continuation_irr=.02))
         for a in d["assets"].values():
             a["valid"] = False
         z = compare(**d)
@@ -91,6 +101,8 @@ class Comparison(unittest.TestCase):
         d["assets"]["Z"]["factor"] = 1.04
         self.assertEqual(compare(**d)["review_first"], ["同向"])
         d["sell"]["signal"].update(price=130, holding_irr=.02)
+        self.assertEqual(compare(**d)["review_first"], ["同向"])
+        d["sell"]["signal"].update(continuation_irr=.02)
         self.assertEqual(compare(**d)["review_first"], ["反向", "同向"])
         d["assets"]["Z"]["factor"] = 1.03
         self.assertEqual(compare(**d)["review_first"], ["同向"])

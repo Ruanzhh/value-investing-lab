@@ -1,5 +1,5 @@
 """沿用各报告的逐期经营账，重算原股东现金与预测期后价值。货币为人民币。
-python3 -B revalue.py [六位代码 ...]。仅执行本仓已审查的公司脚本，在临时目录中复算。
+python3 -B revalue.py [--holding-review] [六位代码 ...]。仅执行本仓已审查的公司脚本，在临时目录中复算。
 """
 import contextlib
 import io
@@ -217,7 +217,7 @@ def extract(d, adjust=False):
     return data
 
 
-def multiple(spec, fc, dk=0, slower=0):
+def multiple(spec, fc, dk=0, slower=0, mature_at_cost=False):
     """把末年经营盈利归一为1。净投入约束逐步过渡，成熟段不延续超常增长。"""
     k,growth,r,g,years=spec
     k=k/100+dk
@@ -231,10 +231,12 @@ def multiple(spec, fc, dk=0, slower=0):
         income*=1+step
         ratio=min(1-step/r,fc+(1-g/r-fc)*i/(years+slower))
         pv+=income*ratio/(1+k)**i
-    return pv+income*(1+g)*(1-g/r)/(k-g)/(1+k)**years
+    # 只换成熟段的新增回报。过渡期仍沿用原投入与现金恢复过程。
+    mature_r = k if mature_at_cost else r
+    return pv+income*(1+g)*(1-g/mature_r)/(k-g)/(1+k)**years
 
 
-def evaluate(data, cfg, dk=0, slower=0, base=False, weights=None):
+def evaluate(data, cfg, dk=0, slower=0, base=False, weights=None, mature_at_cost=False):
     paths=data['paths']
     specs=cfg['tail']
     if specs:
@@ -247,7 +249,7 @@ def evaluate(data, cfg, dk=0, slower=0, base=False, weights=None):
     for i,(w,a) in enumerate(zip(weights,paths,strict=True)):
         pe=a['pe']
         if specs and not base:
-            pe=multiple(specs[i],min(a['fc'],1),dk,slower)
+            pe=multiple(specs[i],min(a['fc'],1),dk,slower,mature_at_cost)
         eq=a['equity']+(pe-a['pe'])*a['profit']
         price=a['price']*eq/a['equity']
         equity+=w*eq
@@ -359,13 +361,56 @@ def run(d):
     return out
 
 
+def holding_review(d):
+    """同日、同报价的归因和反证，不能据此确认退出。"""
+    cfg = json.loads((d/'valuation/reassessment.json').read_text())
+    out = run(d)
+    q, terminal = cfg['quote'], out['terminal']
+    trials = {key: out[key] for key in ('prior', 'operating', 'tail_only')}
+    trials['current'] = out
+    if cfg['tail']:
+        trials['lower_cost'] = out['lower_cost']
+        data = out['inputs']
+        trials['mature_at_cost'] = price(data, cfg, evaluate(data, cfg, mature_at_cost=True))
+    if 'independent' in out:
+        trials['independent'] = out['independent']
+
+    # 用未舍入报价比较，避免求根误差把恰好触线判到另一侧。
+    def status(result):
+        ref, strict = result['prices'][1:]
+        assert 0 < ref < strict
+        return dict(hold=result['hold'], at_4=q >= ref, at_2=q >= strict)
+
+    return dict(company=d.name, quote=q, end=out['inputs']['end'],
+                terminal_change=[v/terminal-1 if terminal > 0 else None for v in out['hold_needed']],
+                trials={key: status(result) for key, result in trials.items()})
+
+
+def summarize_holds(rows):
+    """不支持某一试算时不计入该试算分母。与现行模型的比较只用配对样本。"""
+    summary = {}
+    for key in sorted({k for row in rows.values() for k in row['trials']}):
+        paired = {code: r['trials'] for code, r in rows.items() if key in r['trials']}
+        item = dict(n=len(paired))
+        for line in ('at_4', 'at_2'):
+            now = {c for c, t in paired.items() if t['current'][line]}
+            trial = {c for c, t in paired.items() if t[key][line]}
+            item[line] = dict(current=len(now), trial=len(trial),
+                              current_only=sorted(now-trial), trial_only=sorted(trial-now))
+        summary[key] = item
+    return dict(as_of=TODAY, summary=summary, companies=rows)
+
+
 if __name__=='__main__':
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     selected=set(sys.argv[1:])
+    review = '--holding-review' in selected
+    selected.discard('--holding-review')
     covered = {p.parents[1].name[:6]: p.parents[1]
                for p in sorted((ROOT/'reports').glob('??????-*/valuation/reassessment.json'))}
     missing = selected.difference(covered)
     if missing:
         raise SystemExit('未找到重估输入 ' + ', '.join(sorted(missing)))
-    print(json.dumps({code: run(d) for code, d in covered.items()
-                      if not selected or code in selected}, ensure_ascii=False, indent=2))
+    compute = holding_review if review else run
+    rows = {code: compute(d) for code, d in covered.items() if not selected or code in selected}
+    print(json.dumps(summarize_holds(rows) if review else rows, ensure_ascii=False, indent=2))
