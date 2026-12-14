@@ -260,7 +260,7 @@ def evaluate(data, cfg, dk=0, slower=0, base=False, weights=None, mature_at_cost
     return dict(equity=equity,terminal=terminal,pay=pay,details=details)
 
 
-def price(data, cfg, result, start=None):
+def price(data, cfg, result, start=None, *, levels_only=False):
     start = start or cfg.get('as_of', TODAY)
     end,days=data['end'],data['days']
     b,s,tax=data['buy'],data['sell'],data['tax']
@@ -283,6 +283,11 @@ def price(data, cfg, result, start=None):
         assert isclose(net(r),cost,rel_tol=1e-9)
         return r
     prices=[net(r)/(1+b if i==0 else 1-s) for i,r in enumerate(RATES)]
+    # 反推参数的搜索区间可能包含全部损失或只领一次微小股利的边界。
+    # 这些点可以计算报价，未必有有限精度可表示的年化收益率。
+    if levels_only:
+        k = cfg['cost']
+        return [div(k)+terminal/(1+k)**t(end), *prices]
     for i,(p,r) in enumerate(zip(prices,RATES)):
         assert abs(irr(p*(1+b if i==0 else 1-s))-r)<1e-9
     q=cfg['quote']
@@ -419,6 +424,12 @@ def renew(d, data, cfg):
 
 def run(d):
     cfg=json.loads((d/'valuation/reassessment.json').read_text())
+    if 'initial' in cfg:
+        from initial import first_valuation
+        result = first_valuation(cfg)
+        if cfg.get('pricing_paused'):
+            return dict(pricing_paused=True, diagnostic=result)
+        return result
     before=extract(d)
     data=extract(d,True) if d.name[:6] in ('600690','600660','600031','002415','605098','688578','920599','300760') else before
     if 'revision' in cfg:
@@ -471,11 +482,18 @@ def run(d):
 def holding_review(d):
     """同日、同报价的归因和反证，不能据此确认退出。"""
     cfg = json.loads((d/'valuation/reassessment.json').read_text())
+    if cfg.get('pricing_paused'):
+        return dict(company=d.name, as_of=cfg['as_of'], quote_time=cfg.get('quote_time'),
+                    quote=cfg['quote'], end=cfg['initial']['end'], pricing_paused=True,
+                    terminal_change=None, trials={})
     out = run(d)
     q, terminal = cfg['quote'], out['terminal']
-    trials = {key: out[key] for key in ('prior', 'operating', 'tail_only')}
+    trials = {key: out[key] for key in ('prior', 'operating', 'tail_only') if key in out}
     trials['current'] = out
-    if 'revision' in cfg:
+    if 'initial' in cfg:
+        trials.update({k:out[k] for k in ('lower_cost','higher_cost','matched','market')
+                       if k in out and out[k]['hold'] is not None})
+    elif 'revision' in cfg:
         trials.update({k:out[k] for k in ('lower_cost','mature_at_cost','matched','higher_cost')})
     elif cfg['tail']:
         trials['lower_cost'] = out['lower_cost']

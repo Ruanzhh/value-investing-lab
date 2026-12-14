@@ -1,7 +1,10 @@
 """复核情景只改变指定环节，未覆盖的公司不得混入配对统计。"""
+from datetime import date
+import json
 import unittest
 
-from revalue import multiple, price, summarize_holds
+from initial import business, distribution
+from revalue import ROOT, RATES, holding_review, multiple, price, run, summarize_holds
 
 
 class HoldingReviewTest(unittest.TestCase):
@@ -55,6 +58,78 @@ class HoldingReviewTest(unittest.TestCase):
                                               current_only=['A'], trial_only=['B']))
         self.assertEqual(paired['at_4']['current_only'], [])
         self.assertEqual(paired['at_4']['trial_only'], ['B'])
+
+
+class InitialValuationTest(unittest.TestCase):
+    def test_drivers_and_no_recovery(self):
+        # 同为 100 万吨，矿端按税前毛利，钢构按税后单吨贡献，不能再扣一次税。
+        mine = dict(driver="mine", claim=.75, loss=1.)
+        self.assertEqual(business(mine, [100, 600, 400, 1]), (6., .75))
+        self.assertEqual(business(mine, [100, 600, 400, 1], tonne_cost=150), (6., -.5))
+        self.assertEqual(business(dict(driver="tonne"), [100, 4000, 150, .1]), (40., 1.6))
+        gross = dict(driver="gross", claim=.75, loss=1.)
+        self.assertEqual(business(gross, [[8, .5], [4, .25], 3]), (12., 1.5))
+        data = dict(end='2029-12-14', days=365.25, buy=.0003, sell=.0008, tax=0)
+        cfg = dict(as_of='2026-12-14', cost=.08)
+        empty = dict(pay={}, terminal=0.)
+        self.assertEqual(price(data, cfg, empty, levels_only=True), [0.] * 4)
+
+    def test_initial_cash_and_prices(self):
+        for src in (ROOT/'reports').glob('??????-*/valuation/reassessment.json'):
+            cfg = json.loads(src.read_text())
+            if 'initial' not in cfg:
+                continue
+            d = src.parents[1]
+            with self.subTest(company=d.name):
+                m = cfg['initial']
+                v = run(d)
+                if cfg.get('pricing_paused'):
+                    self.assertNotIn('prices', v)
+                    self.assertTrue(v['pricing_paused'])
+                    self.assertEqual(holding_review(d)['trials'], {})
+                    v = v['diagnostic']
+                # 先给每条路径单独计价，转股及库存股会让期末分母不同。
+                self.assertAlmostEqual(v['terminal'],
+                    sum(p['w'] * p['equity']/p['shares'] for p in v['paths']))
+                for case, path in zip(m['cases'], v['paths'], strict=True):
+                    n = m['shares'] + m.get('grant', 0.)
+                    for year in path['ledger']:
+                        n += year['issued']
+                        self.assertAlmostEqual(year['shares'], n)
+                        self.assertAlmostEqual(year['available'], year['profit']
+                            - m.get('perpetual', 0.) - year['fixed'] - year['working'])
+                        self.assertAlmostEqual(year['balance'], year['opening']
+                            + year['available'] + year['financing'] - year['paid'])
+                    self.assertAlmostEqual(path['shares'], n)
+                    if 'convertible' in m:
+                        last = path['ledger'][-1]
+                        self.assertEqual(last['issued'] > 0, case['convert'])
+                        self.assertEqual(last['financing'] > 0, case['convert'])
+                # 从原始时点及费率手算三条线，验证不随当前报价移动。
+                fees = m['fees']
+                start = date.fromisoformat(m['date'])
+                def pv(dt, rate):
+                    years = (date.fromisoformat(dt) - start).days/m['days']
+                    return (1+rate)**(-years)
+                for i, rate in enumerate(RATES):
+                    receipts = sum(x*pv(dt, rate) for dt,x in v['pay'].items())*(1-fees['tax'])
+                    receipts += v['terminal']*pv(m['end'], rate)*(1-fees['sell'])
+                    factor = (1+fees['buy']) if not i else (1-fees['sell'])
+                    self.assertAlmostEqual(receipts, v['prices'][i]*factor)
+                for ratio in (.99, 1.01):
+                    scenario = dict(cfg, quote=v['prices'][0]*ratio)
+                    out = price(v['inputs'], scenario, distribution(m))
+                    self.assertEqual(out['prices'], v['prices'])
+                    self.assertEqual(out['irr'] > .18, ratio < 1)
+
+    def test_paused_outside_trigger_counts(self):
+        item = dict(as_of='2026-12-14', quote_time='收盘')
+        paused = dict(item, pricing_paused=True, trials={})
+        active = dict(item, trials=dict(current=dict(at_4=True, at_2=True)))
+        self.assertEqual(summarize_holds({'a':paused})['summary'], {})
+        grouped = summarize_holds({'a':paused, 'b':active})
+        self.assertEqual(grouped['summary']['current']['n'], 1)
+        self.assertEqual(grouped['summary']['current']['at_2']['current'], 1)
 
 
 if __name__ == '__main__':

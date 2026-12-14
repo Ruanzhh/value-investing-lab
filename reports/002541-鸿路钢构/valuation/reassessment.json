@@ -1,0 +1,487 @@
+{
+  "as_of": "2026-12-14",
+  "quote_time": "收盘",
+  "quote": 18.56,
+  "cost": 0.07614801776575639,
+  "initial": {
+    "date": "2026-12-14",
+    "end": "2029-12-14",
+    "driver": "tonne",
+    "shares": 7.55314734,
+    "nine": 6.961941753,
+    "days": 365.25,
+    "fees": {
+      "buy": 0.0003,
+      "sell": 0.0008,
+      "tax": 0.0
+    },
+    "risk": {
+      "near": 0.011219,
+      "long": 0.019538,
+      "erp": 0.0507,
+      "weight": 0.6666666666666666,
+      "recent": {
+        "begin": "2023-12-15",
+        "end": "2026-12-11",
+        "n": 154,
+        "xx": 0.08658521192839588,
+        "yy": 0.6435637315502752,
+        "xy": 0.1034976292348873
+      },
+      "cycle": {
+        "begin": "2021-12-10",
+        "end": "2026-12-11",
+        "n": 255,
+        "xx": 0.13401132278675956,
+        "yy": 0.960729885704829,
+        "xy": 0.1438854765098554
+      },
+      "sector": {
+        "recent": 1.4513000000000003,
+        "cycle": 1.3892
+      }
+    },
+    "claim": 1.0,
+    "loss": 1.0,
+    "borrow": 0.038,
+    "yield": 0.009,
+    "dividend": [
+      6,
+      30
+    ],
+    "cases": [
+      {
+        "name": "扩量让利",
+        "weight": 0.25,
+        "q4": 1.15,
+        "q4_delta": -2.0,
+        "sales26": 235,
+        "drivers": [
+          [
+            516,
+            4140,
+            112,
+            0.3
+          ],
+          [
+            527,
+            4100,
+            124,
+            0.3
+          ],
+          [
+            535,
+            4080,
+            134,
+            0.25
+          ]
+        ],
+        "net": [
+          4,
+          3,
+          2
+        ],
+        "intensity": 0.48,
+        "reversal": [
+          6,
+          1,
+          0
+        ],
+        "payout": 0.2,
+        "upkeep": 0.95,
+        "tail": [
+          0.018,
+          0.07,
+          0.01,
+          4,
+          null
+        ],
+        "one_time": 0.25
+      },
+      {
+        "name": "效率逐步兑现",
+        "weight": 0.5,
+        "q4": 2.35,
+        "q4_delta": 1.0,
+        "sales26": 244,
+        "drivers": [
+          [
+            585,
+            4320,
+            160,
+            0.5
+          ],
+          [
+            625,
+            4290,
+            168,
+            0.45
+          ],
+          [
+            650,
+            4280,
+            176,
+            0.4
+          ]
+        ],
+        "net": [
+          4.5,
+          4,
+          3
+        ],
+        "intensity": 0.45,
+        "reversal": [
+          3.0,
+          1.0,
+          0.0
+        ],
+        "payout": 0.3,
+        "upkeep": 0.7,
+        "tail": [
+          0.03,
+          0.085,
+          0.015,
+          5,
+          null
+        ],
+        "one_time": 0.4
+      },
+      {
+        "name": "自动化形成成本优势",
+        "weight": 0.25,
+        "q4": 3.45,
+        "q4_delta": 4.0,
+        "sales26": 251,
+        "drivers": [
+          [
+            610,
+            4380,
+            197,
+            0.6
+          ],
+          [
+            660,
+            4360,
+            210,
+            0.55
+          ],
+          [
+            697,
+            4340,
+            228,
+            0.5
+          ]
+        ],
+        "net": [
+          6,
+          5,
+          4
+        ],
+        "intensity": 0.415,
+        "reversal": [
+          0,
+          0,
+          0
+        ],
+        "payout": 0.35,
+        "upkeep": 0.7,
+        "tail": [
+          0.045,
+          0.112,
+          0.018,
+          6,
+          null
+        ],
+        "one_time": 0.5
+      }
+    ],
+    "tests": {
+      "no_plan": {
+        "fixed": false
+      },
+      "joint": {
+        "margin": -0.009,
+        "extra": 2,
+        "working": 0.1,
+        "outage": 5.0,
+        "dk": 0.01
+      },
+      "costlier": {
+        "cap": 2.0
+      },
+      "cheaper": {
+        "cap": -0.7
+      },
+      "stock": {
+        "outage": 13
+      },
+      "down_erp": {
+        "erp": 0.042
+      },
+      "up_erp": {
+        "erp": 0.0657
+      },
+      "carry": {
+        "dk": 0.015,
+        "delay": 1.0
+      },
+      "offset": {
+        "dk": -0.01,
+        "margin": 0.01
+      },
+      "tighter": {
+        "margin": -0.01
+      },
+      "half_year": {
+        "delay": 0.5
+      },
+      "proven": {
+        "external": "plausible",
+        "outage": -4.5593
+      },
+      "sector_renew": {
+        "external": "plausible",
+        "outage": -4.5593,
+        "history": 0.0
+      },
+      "cheap_renew": {
+        "external": "plausible",
+        "outage": -4.5593,
+        "sector": false
+      },
+      "no_relief": {
+        "external": "plausible"
+      },
+      "reconsider": {
+        "replace": "plausible"
+      },
+      "reconsider_joint": {
+        "replace": "plausible",
+        "outage": -4.5593,
+        "sector": false
+      },
+      "invest": {
+        "project": [
+          3.75,
+          3.75,
+          0.0
+        ]
+      },
+      "invest_match": {
+        "replace": "market",
+        "project": [
+          3.75,
+          3.75,
+          0.0
+        ]
+      },
+      "peak": {
+        "external": "optimistic"
+      },
+      "possible_return": {
+        "outage": -4.5593
+      },
+      "extra_reserve": {
+        "working": 0.08
+      },
+      "mid_cost": {
+        "dk": 0.012
+      },
+      "more_cash": {
+        "working": 0.12
+      },
+      "low_cash": {
+        "working": -0.12
+      },
+      "margin_hit": {
+        "margin": -0.005
+      },
+      "speed": {
+        "margin": 0.005
+      },
+      "market": {
+        "external": "market"
+      },
+      "matched": {
+        "replace": "market"
+      },
+      "fast": {
+        "only": 2,
+        "dk": -0.01
+      },
+      "compete": {
+        "margin": -0.01,
+        "working": 0.06
+      },
+      "matched_low": {
+        "replace": "market",
+        "dk": -0.01
+      },
+      "marginal_up": {
+        "margin": 0.004
+      },
+      "upper_replace": {
+        "replace": "optimistic"
+      }
+    },
+    "ranges": {
+      "margin": [
+        -0.12,
+        0.55
+      ],
+      "up": [
+        0.0,
+        0.5
+      ],
+      "move": [
+        0.0,
+        0.5
+      ],
+      "dk": [
+        -0.025,
+        0.06
+      ]
+    },
+    "fixed": {
+      "2027-01-15": 0.1
+    },
+    "plausible": {
+      "name": "达产且单位资金改善",
+      "weight": 0.5,
+      "q4": 2.35,
+      "q4_delta": 1.0,
+      "sales26": 244,
+      "drivers": [
+        [
+          588,
+          4320,
+          165,
+          0.5
+        ],
+        [
+          618,
+          4290,
+          175,
+          0.45
+        ],
+        [
+          646,
+          4280,
+          183,
+          0.4
+        ]
+      ],
+      "net": [
+        4.5,
+        4.0,
+        3.5
+      ],
+      "intensity": 0.415,
+      "reversal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "payout": 0.3,
+      "upkeep": 0.7,
+      "tail": [
+        0.025,
+        0.09,
+        0.015,
+        5,
+        null
+      ],
+      "one_time": 0.4
+    },
+    "market": {
+      "name": "中邮盈利，按订单配足生产资金",
+      "q4_delta": 2.0,
+      "sales26": 252,
+      "net": [
+        4.0,
+        3.8,
+        3.4
+      ],
+      "intensity": 0.45,
+      "reversal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payout": 0.3,
+      "upkeep": 0.7,
+      "tail": [
+        0.03,
+        0.085,
+        0.015,
+        5,
+        null
+      ],
+      "one_time": 0.4,
+      "external": [
+        9.61,
+        11.92,
+        12.92,
+        13.85
+      ],
+      "revenues": [
+        279,
+        299,
+        310
+      ]
+    },
+    "optimistic": {
+      "name": "财通高增长的资金检验",
+      "q4_delta": -3.0,
+      "sales26": 263.81,
+      "net": [
+        6.0,
+        6.0,
+        4.5
+      ],
+      "intensity": 0.415,
+      "reversal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "payout": 0.35,
+      "upkeep": 0.7,
+      "tail": [
+        0.045,
+        0.112,
+        0.018,
+        6,
+        null
+      ],
+      "one_time": 0.5,
+      "external": [
+        9.94,
+        13.43,
+        16.05,
+        17.2
+      ],
+      "revenues": [
+        315.51,
+        377.5,
+        393.0
+      ]
+    }
+  },
+  "comparisons": {
+    "first": {
+      "2027-01-15": 0.1,
+      "2027-06-30": 0.26886057276191033,
+      "2028-06-30": 0.41927567068504645,
+      "2029-06-30": 0.4801626530877702,
+      "2029-12-14": 24.609929572821034
+    },
+    "independent": {
+      "2027-01-15": 0.1,
+      "2027-07-07": 0.25535775,
+      "2028-07-07": 0.36668964,
+      "2029-07-06": 0.40213762,
+      "2029-12-14": 14.9889
+    }
+  }
+}

@@ -1,0 +1,446 @@
+{
+  "as_of": "2026-12-14",
+  "quote_time": "收盘",
+  "quote": 7.31,
+  "cost": 0.05985716952322541,
+  "initial": {
+    "date": "2026-12-14",
+    "end": "2029-12-14",
+    "driver": "mine",
+    "shares": 23.37159726,
+    "nine": 6.6966455088,
+    "days": 365.25,
+    "fees": {
+      "buy": 0.0003,
+      "sell": 0.0008,
+      "tax": 0.0
+    },
+    "risk": {
+      "near": 0.011219,
+      "long": 0.019538,
+      "erp": 0.0507,
+      "weight": 0.6666666666666666,
+      "recent": {
+        "begin": "2023-12-15",
+        "end": "2026-12-11",
+        "n": 154,
+        "xx": 0.08658521192839588,
+        "yy": 0.4322603089173014,
+        "xy": 0.08130343592863394
+      },
+      "cycle": {
+        "begin": "2021-12-10",
+        "end": "2026-12-11",
+        "n": 255,
+        "xx": 0.13401132278675956,
+        "yy": 0.887362271501443,
+        "xy": 0.11670202548665667
+      }
+    },
+    "claim": 0.6,
+    "loss": 0.88,
+    "borrow": 0.038,
+    "yield": 0.009,
+    "dividend": [
+      6,
+      30
+    ],
+    "cases": [
+      {
+        "name": "长协回落、安全投入不降",
+        "weight": 0.25,
+        "q4": 2.6,
+        "q4_delta": -4,
+        "sales26": 236,
+        "drivers": [
+          [
+            2310,
+            813,
+            667,
+            33.5
+          ],
+          [
+            2370,
+            817,
+            673,
+            34
+          ],
+          [
+            2410,
+            844,
+            680,
+            34.5
+          ]
+        ],
+        "net": [
+          10.0,
+          9.0,
+          8.0
+        ],
+        "intensity": 0.09,
+        "reversal": [
+          4,
+          1,
+          0
+        ],
+        "payout": 0.0,
+        "upkeep": 5.0,
+        "reset": [
+          2400,
+          850,
+          682,
+          34.5
+        ],
+        "convert": false
+      },
+      {
+        "name": "精煤占比稳住",
+        "weight": 0.5,
+        "q4": 6.6,
+        "q4_delta": -3,
+        "sales26": 242,
+        "drivers": [
+          [
+            2500,
+            978,
+            732,
+            35
+          ],
+          [
+            2520,
+            941,
+            716,
+            35.5
+          ],
+          [
+            2530,
+            948,
+            723,
+            36
+          ]
+        ],
+        "net": [
+          8.0,
+          7.0,
+          6.0
+        ],
+        "intensity": 0.08,
+        "reversal": [
+          0,
+          0,
+          0
+        ],
+        "payout": 0.35,
+        "upkeep": 4.0,
+        "reset": [
+          2500,
+          935,
+          714,
+          35.0
+        ],
+        "convert": false
+      },
+      {
+        "name": "紧平衡与成本摊薄",
+        "weight": 0.25,
+        "q4": 9.9,
+        "q4_delta": 0.5,
+        "sales26": 249,
+        "drivers": [
+          [
+            2590,
+            1060,
+            754,
+            37
+          ],
+          [
+            2640,
+            1043,
+            750,
+            38
+          ],
+          [
+            2670,
+            1028,
+            745,
+            38
+          ]
+        ],
+        "net": [
+          8.5,
+          7.5,
+          6.5
+        ],
+        "intensity": 0.1,
+        "reversal": [
+          0,
+          0,
+          0
+        ],
+        "payout": 0.45,
+        "upkeep": 4.0,
+        "reset": [
+          2550,
+          983,
+          731,
+          36
+        ],
+        "convert": true
+      }
+    ],
+    "tests": {
+      "convert_all": {
+        "convert": true
+      },
+      "redeem_all": {
+        "convert": false
+      },
+      "shorter": {
+        "duration": -15
+      },
+      "longer": {
+        "duration": 8
+      },
+      "costlier": {
+        "cap": 5
+      },
+      "cheaper": {
+        "cap": -2
+      },
+      "joint": {
+        "margin": -0.02,
+        "extra": 5.0,
+        "cap": 3,
+        "dk": 0.01
+      },
+      "down_erp": {
+        "erp": 0.042
+      },
+      "up_erp": {
+        "erp": 0.0657
+      },
+      "carry": {
+        "dk": 0.015,
+        "delay": 1.0
+      },
+      "offset": {
+        "dk": -0.01,
+        "margin": 0.01
+      },
+      "tighter": {
+        "margin": -0.01
+      },
+      "half_year": {
+        "delay": 0.5
+      },
+      "life_cash": {
+        "external": "funded"
+      },
+      "life_match": {
+        "replace": "funded"
+      },
+      "life_convert": {
+        "external": "funded",
+        "convert": true
+      },
+      "peak": {
+        "external": "optimistic"
+      },
+      "thin": {
+        "external": "market",
+        "extra": -3.0
+      },
+      "double_count": {
+        "extra": -3.52,
+        "cap": -3.52
+      },
+      "unmatched": {
+        "extra": 2.64,
+        "cap": 2.64
+      },
+      "no_rolling": {
+        "outage": 23.52
+      },
+      "cycle": {
+        "only": 2,
+        "dk": -0.01,
+        "cap": -1.0,
+        "margin": 0.01
+      },
+      "market": {
+        "external": "market"
+      },
+      "matched": {
+        "replace": "market"
+      },
+      "fast": {
+        "only": 2,
+        "dk": -0.01
+      },
+      "compete": {
+        "margin": -0.01,
+        "working": 0.06
+      },
+      "matched_low": {
+        "replace": "market",
+        "dk": -0.01
+      },
+      "upper_replace": {
+        "replace": "optimistic"
+      },
+      "unit_cost_plus20": {
+        "tonne_cost": 20.0
+      }
+    },
+    "ranges": {
+      "margin": [
+        -0.12,
+        0.55
+      ],
+      "up": [
+        0.0,
+        0.5
+      ],
+      "move": [
+        0.0,
+        0.5
+      ],
+      "dk": [
+        -0.025,
+        0.06
+      ]
+    },
+    "perpetual": 1.026,
+    "life": 43,
+    "net_close": 248.0,
+    "convertible": {
+      "year": 2029,
+      "face": 14.27453,
+      "strike": 7.46,
+      "adjust": 0.94646,
+      "premium": 0.05
+    },
+    "market": {
+      "name": "开源利润与现金约束",
+      "q4_delta": -3,
+      "sales26": 267.33,
+      "net": [
+        7.0,
+        6.0,
+        6.0
+      ],
+      "intensity": 0.08,
+      "reversal": [
+        5.0,
+        -4.0,
+        0.0
+      ],
+      "payout": 0.35,
+      "upkeep": 4.0,
+      "reset": [
+        2500,
+        956,
+        716,
+        35.0
+      ],
+      "convert": false,
+      "external": [
+        11.25,
+        13.25,
+        16.72,
+        16.72
+      ],
+      "revenues": [
+        282.2,
+        290.99,
+        290.99
+      ]
+    },
+    "optimistic": {
+      "name": "高长协、低开支，精煤兑现",
+      "q4_delta": 0.5,
+      "sales26": 267.5,
+      "net": [
+        4.0,
+        3.0,
+        3.0
+      ],
+      "intensity": 0.1,
+      "reversal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "payout": 0.45,
+      "upkeep": 2.0,
+      "reset": [
+        2550,
+        988,
+        727,
+        36.0
+      ],
+      "convert": true,
+      "external": [
+        12.97,
+        17.58,
+        19.49,
+        20.0
+      ],
+      "revenues": [
+        284.69,
+        289.49,
+        294.0
+      ]
+    },
+    "funded": {
+      "name": "开源购建与营运现金也兑现",
+      "q4_delta": -3,
+      "sales26": 267.33,
+      "net": [
+        -15.868,
+        -20.2592,
+        6.0
+      ],
+      "intensity": 0.08,
+      "reversal": [
+        7.0304,
+        -7.3432,
+        0.0
+      ],
+      "payout": 0.35,
+      "upkeep": 4.0,
+      "reset": [
+        2500,
+        956,
+        716,
+        35.0
+      ],
+      "convert": false,
+      "external": [
+        11.25,
+        13.25,
+        16.72,
+        16.72
+      ],
+      "revenues": [
+        282.2,
+        290.99,
+        290.99
+      ]
+    }
+  },
+  "comparisons": {
+    "first": {
+      "2027-06-30": 0.15446496099770632,
+      "2028-06-30": 0.21428654407037306,
+      "2029-06-30": 0.1881111464541001,
+      "2029-12-14": 4.427704484051888
+    },
+    "independent": {
+      "2027-06-30": 0.222,
+      "2028-06-30": 0.2964,
+      "2029-06-29": 0.2647,
+      "2029-12-14": 1.6279
+    }
+  }
+}

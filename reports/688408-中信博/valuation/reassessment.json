@@ -1,0 +1,454 @@
+{
+  "as_of": "2026-12-14",
+  "quote_time": "收盘",
+  "quote": 18.26,
+  "cost": 0.07286704439406261,
+  "initial": {
+    "date": "2026-12-14",
+    "end": "2029-12-14",
+    "driver": "gross",
+    "shares": 2.15725886,
+    "nine": -1.8988463787,
+    "days": 365.25,
+    "fees": {
+      "buy": 0.0003,
+      "sell": 0.0008,
+      "tax": 0.0
+    },
+    "risk": {
+      "near": 0.011219,
+      "long": 0.019538,
+      "erp": 0.0507,
+      "weight": 0.6666666666666666,
+      "recent": {
+        "begin": "2023-12-15",
+        "end": "2026-12-11",
+        "n": 154,
+        "xx": 0.08658521192839588,
+        "yy": 0.7413076209570317,
+        "xy": 0.09125272967995968
+      },
+      "cycle": {
+        "begin": "2021-12-10",
+        "end": "2026-12-11",
+        "n": 255,
+        "xx": 0.13401132278675956,
+        "yy": 1.8290426505573891,
+        "xy": 0.15836043279803508
+      },
+      "sector": {
+        "recent": 1.54,
+        "cycle": 1.35
+      }
+    },
+    "claim": 0.8,
+    "loss": 0.96,
+    "borrow": 0.038,
+    "yield": 0.009,
+    "dividend": [
+      6,
+      30
+    ],
+    "cases": [
+      {
+        "name": "压价与再延期",
+        "weight": 0.3,
+        "q4": -1.45,
+        "q4_delta": -2.0,
+        "sales26": 68,
+        "drivers": [
+          [
+            [
+              60,
+              0.102
+            ],
+            9.6
+          ],
+          [
+            [
+              62,
+              0.115
+            ],
+            9.5
+          ],
+          [
+            [
+              64,
+              0.123
+            ],
+            9.5
+          ]
+        ],
+        "net": [
+          0.6,
+          0.4,
+          0.4
+        ],
+        "intensity": 0.42,
+        "reversal": [
+          3,
+          1,
+          0
+        ],
+        "payout": 0,
+        "upkeep": 0.3,
+        "tail": [
+          0.01,
+          0.07,
+          0,
+          3,
+          null
+        ]
+      },
+      {
+        "name": "验收转稳、竞争留痕",
+        "weight": 0.5,
+        "q4": 0.05,
+        "q4_delta": 0.5,
+        "sales26": 75,
+        "drivers": [
+          [
+            [
+              80,
+              0.142
+            ],
+            10.0
+          ],
+          [
+            [
+              87,
+              0.152
+            ],
+            10.5
+          ],
+          [
+            [
+              93,
+              0.158
+            ],
+            11.0
+          ]
+        ],
+        "net": [
+          0.9,
+          0.7,
+          0.5
+        ],
+        "intensity": 0.38,
+        "reversal": [
+          0,
+          0,
+          0
+        ],
+        "payout": 0.2,
+        "upkeep": 0.25,
+        "tail": [
+          0.03,
+          0.078,
+          0.015,
+          5,
+          null
+        ]
+      },
+      {
+        "name": "海外产品兑现",
+        "weight": 0.2,
+        "q4": 1.25,
+        "q4_delta": 2.5,
+        "sales26": 80,
+        "drivers": [
+          [
+            [
+              98,
+              0.169
+            ],
+            11.4
+          ],
+          [
+            [
+              110,
+              0.178
+            ],
+            12.4
+          ],
+          [
+            [
+              121,
+              0.182
+            ],
+            13.25
+          ]
+        ],
+        "net": [
+          1.5,
+          1.3,
+          1
+        ],
+        "intensity": 0.36,
+        "reversal": [
+          0,
+          0,
+          0
+        ],
+        "payout": 0.28,
+        "upkeep": 0.25,
+        "tail": [
+          0.05,
+          0.135,
+          0.02,
+          5,
+          null
+        ]
+      }
+    ],
+    "tests": {
+      "no_grant": {
+        "share_grant": 0.0
+      },
+      "full_grant": {
+        "share_grant": 0.0334
+      },
+      "joint": {
+        "margin": -0.018,
+        "working": 0.12,
+        "outage": 3.5,
+        "dk": 0.01
+      },
+      "costlier": {
+        "cap": 0.5
+      },
+      "cheaper": {
+        "cap": -0.25
+      },
+      "shipment": {
+        "delay": 1,
+        "outage": 3.5
+      },
+      "down_erp": {
+        "erp": 0.042
+      },
+      "up_erp": {
+        "erp": 0.0657
+      },
+      "carry": {
+        "dk": 0.015,
+        "delay": 1.0
+      },
+      "offset": {
+        "dk": -0.01,
+        "margin": 0.01
+      },
+      "tighter": {
+        "margin": -0.01
+      },
+      "half_year": {
+        "delay": 0.5
+      },
+      "proven": {
+        "external": "plausible"
+      },
+      "float_cash": {
+        "external": "plausible",
+        "haircut": -8.48,
+        "cap": 0.07632
+      },
+      "sector_renew": {
+        "external": "plausible",
+        "history": 0.0
+      },
+      "notes": {
+        "outage": 5.16
+      },
+      "funded": {
+        "external": "plausible",
+        "working": -0.12
+      },
+      "idle": {
+        "haircut": -8.48,
+        "cap": 0.07632
+      },
+      "sustained": {
+        "external": "plausible",
+        "margin": 0.004
+      },
+      "reconsider": {
+        "replace": "plausible"
+      },
+      "reconsider_cash": {
+        "replace": "plausible",
+        "haircut": -8.48,
+        "cap": 0.07632
+      },
+      "reconsider_profit": {
+        "replace": "plausible",
+        "margin": 0.004
+      },
+      "reconsider_joint": {
+        "replace": "plausible",
+        "haircut": -8.48,
+        "cap": 0.07632,
+        "margin": 0.004
+      },
+      "peak": {
+        "external": "market",
+        "dk": -0.01
+      },
+      "one_year": {
+        "delay": 1,
+        "extra": 0.5
+      },
+      "more_cash": {
+        "working": 0.08
+      },
+      "low_cash": {
+        "working": -0.1
+      },
+      "margin_hit": {
+        "margin": -0.008
+      },
+      "speed": {
+        "margin": 0.008
+      },
+      "market": {
+        "external": "market"
+      },
+      "matched": {
+        "replace": "market"
+      },
+      "fast": {
+        "only": 2,
+        "dk": -0.01
+      },
+      "compete": {
+        "margin": -0.01,
+        "working": 0.06
+      },
+      "matched_low": {
+        "replace": "market",
+        "dk": -0.01
+      },
+      "marginal_up": {
+        "margin": 0.004
+      }
+    },
+    "ranges": {
+      "margin": [
+        -0.12,
+        0.55
+      ],
+      "up": [
+        0.0,
+        0.5
+      ],
+      "move": [
+        0.0,
+        0.5
+      ],
+      "dk": [
+        -0.025,
+        0.06
+      ]
+    },
+    "grant": 0.0208,
+    "plausible": {
+      "name": "回款及毛利同步修复",
+      "weight": 0.5,
+      "q4": 0.05,
+      "q4_delta": 0.5,
+      "sales26": 75,
+      "drivers": [
+        [
+          [
+            82,
+            0.142
+          ],
+          10.05
+        ],
+        [
+          [
+            89,
+            0.155
+          ],
+          10.65
+        ],
+        [
+          [
+            95,
+            0.166
+          ],
+          11.3
+        ]
+      ],
+      "net": [
+        0.9,
+        0.7,
+        0.5
+      ],
+      "intensity": 0.42,
+      "reversal": [
+        0,
+        0,
+        0
+      ],
+      "payout": 0.2,
+      "upkeep": 0.25,
+      "tail": [
+        0.025,
+        0.085,
+        0.015,
+        4,
+        null
+      ]
+    },
+    "market": {
+      "name": "东吴交付加速并恢复毛利",
+      "q4_delta": 4.5,
+      "sales26": 69.36,
+      "net": [
+        1.1,
+        1.0,
+        0.8
+      ],
+      "intensity": 0.38,
+      "reversal": [
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "payout": 0.2,
+      "upkeep": 0.25,
+      "tail": [
+        0.03,
+        0.078,
+        0.015,
+        5,
+        null
+      ],
+      "external": [
+        -0.5418,
+        4.7703,
+        6.9948,
+        7.55
+      ],
+      "revenues": [
+        102.88,
+        117.85,
+        126.0
+      ]
+    }
+  },
+  "comparisons": {
+    "first": {
+      "2027-06-30": 0.0,
+      "2028-06-30": 0.21956403877900704,
+      "2029-06-30": 0.30352651286935384,
+      "2029-12-14": 21.110544857262184
+    },
+    "independent": {
+      "2027-06-25": 0,
+      "2028-06-26": 0.16324955,
+      "2029-06-25": 0.27966686,
+      "2029-12-14": 17.4471
+    }
+  }
+}
