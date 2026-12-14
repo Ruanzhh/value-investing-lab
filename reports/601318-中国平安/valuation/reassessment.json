@@ -1,14 +1,387 @@
 {
-  "cost": 0.105,
-  "quote": 54.98,
-  "tail": [],
+  "as_of": "2026-12-14",
+  "quote_time": "收盘",
+  "cost": 0.067670019857317,
+  "quote": 54.8,
   "independent": {
-    "2027-06-30": 1.78,
-    "2027-09-10": 0.9173034385695562,
-    "2028-06-30": 1.6307616685681001,
-    "2028-09-10": 0.9544026013681233,
-    "2029-06-30": 1.6967157357655525,
-    "2029-09-10": 1.0029877236425269,
-    "2029-12-12": 83.5470140441363
+    "2027-06-21": 1.7468278346993,
+    "2027-09-10": 0.88283644945872,
+    "2028-06-20": 1.519866815912,
+    "2028-09-11": 0.88882518683942,
+    "2029-06-20": 1.6553999747302,
+    "2029-09-10": 0.92598605676226,
+    "2029-12-12": 45.280599634691
+  },
+  "previous": {
+    "quote": 54.98,
+    "cost": 0.105,
+    "tail": []
+  },
+  "revision": {
+    "kind": "parent",
+    "balance": {
+      "cash": 110.08,
+      "secured": 54.7,
+      "deposit": 160.03,
+      "fair": 140.872,
+      "bonds": 254.232,
+      "short_borrowings": -269.85,
+      "other": -96.49
+    },
+    "csm": 7250,
+    "release": 0.086,
+    "accretion": 0.03,
+    "life_claim": 0.8523,
+    "assets": 68300,
+    "pass_through": 0.4,
+    "premium": 3630,
+    "pc_cost": 38,
+    "pc_claim": 0.7761,
+    "bank": 255.03291992038,
+    "interim": 0.36,
+    "expenses": 28,
+    "pc_div": 0.25,
+    "bank_div": 0.23,
+    "refinance": 0.035,
+    "bonds": [[234.6995, 7.09072392, 0.00875, 0.44],
+      [100.75546, 2.29560975, 0, 0.56]
+    ],
+    "dates": [
+      [
+        "2027-06-18",
+        "2027-09-10"
+      ],
+      [
+        "2028-06-19",
+        "2028-09-11"
+      ],
+      [
+        "2029-06-18",
+        "2029-09-10"
+      ]
+    ],
+    "old_weights": [0.23, 0.45, 0.15, 0.17],
+    "states": [
+      {
+        "name": "受压",
+        "weight": 0.25,
+        "new": 295,
+        "new_growth": 0,
+        "other_life": 125,
+        "investment": 295,
+        "investment_growth": 0.025,
+        "gap": -0.005,
+        "pc_growth": 0.02,
+        "combined": 0.991,
+        "pc_income": 102,
+        "bank_growth": -0.035,
+        "other": -35,
+        "remit": 0.35,
+        "other_div": 35,
+        "payout": 0.325,
+        "first_final": 284.2899793215,
+        "convert": [
+          false,
+          false
+        ],
+        "reset": [0.035, 0.09],
+        "return_on_retained": 0.022,
+        "capital_growth": 0.033,
+        "generation": 0.5,
+        "experience": [-180, -40, 0],
+        "mature_growth": 0.015
+      },
+      {
+        "name": "常态",
+        "weight": 0.55,
+        "new": 370,
+        "new_growth": 0.035,
+        "other_life": 168,
+        "investment": 348,
+        "investment_growth": 0.055,
+        "gap": -0.002,
+        "pc_growth": 0.035,
+        "combined": 0.968,
+        "pc_income": 130,
+        "bank_growth": 0.025,
+        "other": 12,
+        "remit": 0.42,
+        "other_div": 55,
+        "payout": 0.39,
+        "first_final": 316.8837349125,
+        "convert": [
+          true,
+          false
+        ],
+        "reset": [0.035, 0.09],
+        "return_on_retained": 0.043,
+        "capital_growth": 0.027,
+        "generation": 0.53,
+        "experience": [0, 0, 0],
+        "mature_growth": 0.022
+      },
+      {
+        "name": "兑现",
+        "weight": 0.2,
+        "new": 440,
+        "new_growth": 0.075,
+        "other_life": 185,
+        "investment": 370,
+        "investment_growth": 0.075,
+        "gap": 0,
+        "pc_growth": 0.05,
+        "combined": 0.958,
+        "pc_income": 150,
+        "bank_growth": 0.045,
+        "other": 58,
+        "remit": 0.48,
+        "other_div": 66,
+        "payout": 0.425,
+        "first_final": 334.9913769075,
+        "convert": [
+          true,
+          true
+        ],
+        "reset": [0.035, 0.09],
+        "return_on_retained": 0.053,
+        "capital_growth": 0.02,
+        "generation": 0.56,
+        "experience": [55, 20, 0],
+        "mature_growth": 0.0275
+      }
+    ],
+    "tests": {
+      "adverse": {
+        "gap": -0.0025
+      },
+      "joint": {
+        "gap": -0.0025,
+        "dk": 0.01
+      },
+      "refinance": {
+        "convert": [
+          false,
+          false
+        ]
+      },
+      "dilution": {
+        "convert": [
+          true,
+          true
+        ]
+      },
+      "upstream": {
+        "remit": 0.05
+      },
+      "retained": {
+        "dr": 0.01
+      },
+      "bank_stress": {
+        "remit": -0.04,
+        "gap": -0.0025,
+        "dk": 0.01
+      },
+      "generated": {
+        "capital_gain": 0.12
+      },
+      "strong_capital": {
+        "capital_gain": 0.12,
+        "minimum_shift": -0.005,
+        "dk": -0.008
+      },
+      "capital_joint": {
+        "capital_gain": 0.12,
+        "minimum_shift": -0.005
+      },
+      "looser": {
+        "buffer_change": -0.05
+      },
+      "tighter": {
+        "minimum_shift": 0.003
+      },
+      "delayed": {
+        "extend": 3
+      },
+      "separate_h": {
+        "cash_delta": -72.99
+      },
+      "solvency": {
+        "remit": -0.06
+      },
+      "slower_growth": {
+        "trend": -0.005
+      },
+      "faster_growth": {
+        "trend": 0.005
+      },
+      "capital_cost": {
+        "minimum_shift": 0.003,
+        "dk": 0.01
+      },
+      "industry": {
+        "force_cost": 0.06096049360314
+      },
+      "matched_industry": {
+        "replace_middle": true,
+        "force_cost": 0.06096049360314
+      },
+      "ten": {
+        "dk": -0.0038852816771906
+      },
+      "shift_up": {
+        "up": 0.1
+      },
+      "worst_cost": {
+        "only": 0,
+        "dk": 0.01
+      },
+      "worst_extra": {
+        "only": 0,
+        "dk": 0.015
+      },
+      "single": {
+        "only": 0
+      },
+      "optimistic": {
+        "only": 2
+      },
+      "matched_10": {
+        "replace_middle": true,
+        "dk": -0.0038852816771906
+      },
+      "matched_rich": {
+        "replace_middle": true,
+        "capital_gain": 0.15,
+        "force_cost": 0.065
+      },
+      "matched_recover": {
+        "replace_middle": true,
+        "capital_gain": 0.15,
+        "dk": -0.01
+      },
+      "recover": {
+        "capital_gain": 0.05,
+        "dk": -0.01
+      },
+      "matched_zero": {
+        "extra_remit": 0,
+        "replace_middle": true
+      },
+      "matched_full": {
+        "extra_remit": 0.5,
+        "replace_middle": true
+      },
+      "short_window": {
+        "use_short": true
+      },
+      "short_matched": {
+        "use_short": true,
+        "replace_middle": true
+      },
+      "large_shock": {
+        "dk": 0.01,
+        "delay": 1,
+        "gap": -0.0025
+      }
+    },
+    "ranges": {
+      "dk": [-0.035, 0.03],
+      "gap": [-0.005, 0.005],
+      "capital_gain": [-0.04, 0.2]
+    },
+    "life_capital": 10485.0951,
+    "minimum": 5764.5033,
+    "buffer": 1.75,
+    "non_life_div": 21.27,
+    "life_ownership": 0.995379,
+    "market": {
+      "name": "国信",
+      "weight": 0.2,
+      "new": 440,
+      "new_growth": 0.075,
+      "other_life": 185,
+      "investment": 370,
+      "investment_growth": 0.075,
+      "gap": 0,
+      "pc_growth": 0.05,
+      "combined": 0.958,
+      "pc_income": 150,
+      "bank_growth": 0.045,
+      "other": 58,
+      "remit": 0.48,
+      "other_div": 66,
+      "payout": 0.425,
+      "first_final": 334.9913769075,
+      "convert": [
+        true,
+        true
+      ],
+      "reset": [0.035, 0.09],
+      "return_on_retained": 0.053,
+      "capital_growth": 0.02,
+      "generation": 0.56,
+      "experience": [55, 20, 0],
+      "mature_growth": 0.0275,
+      "external": [1685.3, 1782.43, 1854],
+      "extra_remit": 0.36
+    },
+    "previous_mix": [0.23, 0.6, 0.17],
+    "first": {
+      "pay": {
+        "2027-07-01": 2.7060398042733,
+        "2028-07-01": 2.7089542312326,
+        "2029-07-01": 2.8190974072767
+      },
+      "terminal": 50.258437661569
+    },
+    "impairment": {
+      "funds": {
+        "available": 353.574
+      },
+      "obligations": {
+        "recapitalise": 200,
+        "usd": 234.6995,
+        "hkd": 100.75546,
+        "expense": 84
+      },
+      "operating_cash": 0,
+      "contingent": 0,
+      "recoverable": 0,
+      "book": 10443.66,
+      "issue_to_book": 0.5,
+      "annual_free": 290,
+      "cost": 0.105,
+      "cash_share": 1.0
+    },
+    "date": "2026-12-14",
+    "blind_eps": 6.8507057453218,
+    "blind_residual": 1.6105015985064,
+    "risk": {
+      "recent": {
+        "begin": "2021-12-10",
+        "end": "2026-12-11",
+        "n": 255,
+        "xx": 0.14441578502795,
+        "yy": 0.31840907473612,
+        "xy": 0.13177888824333
+      },
+      "cycle": {
+        "begin": "2016-12-09",
+        "end": "2026-12-11",
+        "n": 511,
+        "xx": 0.32090426482641,
+        "yy": 0.71688375045188,
+        "xy": 0.3177891403191
+      },
+      "history_weight": 0.5,
+      "prior": 1.0,
+      "near": 0.011347,
+      "long": 0.019763,
+      "erp": 0.0589,
+      "shares": 181.07641995,
+      "average_quote": 53.337845963698,
+      "separated": 0,
+      "premiums": [0.049313, 0.0589, 0.0638]
+    }
   }
 }

@@ -5,6 +5,14 @@ from revalue import multiple, price, summarize_holds
 
 
 class HoldingReviewTest(unittest.TestCase):
+    def test_same_day_different_prices(self):
+        item = dict(as_of="2026-12-14", trials={"current":{"at_4":True, "at_2":False}})
+        result = summarize_holds({"a":dict(item,quote_time="11:30"),
+                                  "b":dict(item,quote_time="收盘"), "c":item})
+        self.assertEqual(set(result["by_time"]), {"11:30","收盘","未标注"})
+        for row in result["by_time"].values():
+            self.assertEqual(row["summary"]["current"]["n"],1)
+
     def test_mature_return_only(self):
         spec = [11, 12, 24, 2.5, 6]
         income = 1

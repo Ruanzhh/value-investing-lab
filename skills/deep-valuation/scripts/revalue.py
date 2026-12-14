@@ -328,10 +328,101 @@ def protection(data, cfg, result):
                 buy_limit=at(result['prices'][0], result['need'][1]))
 
 
+def renew(d, data, cfg):
+    from renewal import bridge, cost_curve, distribution, industrial
+    m = cfg['revision']
+    assert cfg['as_of'] == m['date'] and isclose(cost_curve(m['risk'])[0],cfg['cost'])
+    old = evaluate(data, cfg['previous'])
+    if m['kind'] == 'parent':
+        ns, _, _, raw = source(d)
+        build = ns['parent']
+        # 旧版终值拆出末期待付股息，按分支转股后的分母归一。
+        old['eps'] = old['residual'] = 0.
+        ledger = json.loads(raw)['paths']
+        for i,(p,prob) in enumerate(zip(ledger,m['old_weights'],strict=True)):
+            shares = p['ledger'][-1][-1]
+            old['eps'] += prob*p['earnings']/shares
+            old['residual'] += prob*(p['total']-p['pe']*p['earnings'])/shares
+        assert isclose(old['terminal'],sum(w*p['cash'][data['end']] for w,p in zip(m['old_weights'],ledger)))
+    else:
+        build = industrial
+        old['eps'] = sum(a['w']*a['profit']*a['price']/a['equity'] for a in data['paths'])
+        old['residual'] = sum(a['w']*(a['equity']-a['profit']*a['pe'])*a['price']/a['equity'] for a in data['paths'])
+
+    def evaluate_trial(x, rates=None):
+        return {**x, **price(data,rates or cfg,x)}
+
+    current, paths = distribution(m,data,build)
+    data = {**data, 'paths': paths}
+    data.pop('components',None)
+    out = evaluate_trial(current)
+    out['inputs'] = data
+    out['protection'] = protection(data,cfg,out)
+    if 'impairment' in m:
+        from renewal import impairment
+        out['failure'] = evaluate_trial(impairment(m,data))
+    out['prior'] = evaluate_trial(old,{**cfg, 'cost':cfg['previous']['cost']})
+    out['prior_at_cost'] = evaluate_trial(old)
+    out['income_only'],out['operating'],out['tail_only'] = map(evaluate_trial,bridge(old,current))
+    def trial(**kwargs):
+        row,branches = distribution(m,data,build,**kwargs)
+        if kwargs.get("broker"):
+            row["branch"] = branches[0]
+        row.pop('details')
+        return evaluate_trial(row)
+    for name, opts in {'higher_cost':dict(dk=.01), 'lower_cost':dict(dk=-.01),
+                       'slower':dict(delay=1), 'both':dict(dk=.01, delay=1),
+                       'mature_at_cost':dict(mature=True), 'flat':dict(flat=True),
+                       'shift':dict(move=.1), 'market':dict(broker=True),
+                       'cheap_capital':dict(regime=0), 'expensive_capital':dict(regime=2),
+                       'normal_compression':dict(only=1,regime=2),
+                       'matched':dict(replace_middle=True), 'history':dict(history=True),
+                       'matched_cost':dict(replace_middle=True,dk=.01),
+                       'matched_low':dict(replace_middle=True,dk=-.01),
+                       **m['tests']}.items():
+        out[name] = trial(**opts)
+    out['tax_sensitivity'] = price({**data,'tax':0 if data['tax'] else .10},cfg,current)
+    out['at_original_quote'] = price(data,{**cfg, 'quote':cfg['previous']['quote']},old)
+    out['first'] = evaluate_trial(m['first'])
+    out['pre_weight'] = evaluate_trial(bridge(old,out['history'])[1])
+    out['pre_cash'] = evaluate_trial(bridge(old,out['history'])[0])
+    # 只看单个参数的翻转边界，保持其余情景、股本和回款不变。
+    def turning_point(key, lo, hi):
+        def prices_at(point):
+            row,_ = distribution(m,data,build,**{key:point})
+            return price(data,cfg,row)['prices']
+        left, right = prices_at(lo),prices_at(hi)
+        roots = []
+        for j in range(3):
+            q = cfg['quote']
+            if not min(left[j],right[j]) <= q <= max(left[j],right[j]):
+                roots.append(None)
+                continue
+            a,b = lo,hi
+            for _ in range(32):
+                mid = (a+b)/2
+                if (prices_at(mid)[j]<q) == (left[j]<right[j]):
+                    a = mid
+                else:
+                    b = mid
+            roots.append((a+b)/2)
+        return roots
+    out['switch'] = {name:turning_point(name,*limits) for name,limits in m['ranges'].items()}
+    alt = cfg['independent']
+    assert max(alt) == data['end']
+    blind = dict(pay={t:v for t,v in alt.items() if t!=data['end']}, terminal=alt[data['end']],
+                 eps=m['blind_eps'], residual=m['blind_residual'])
+    out['independent'] = evaluate_trial(blind)
+    out['blind_income'],out['blind_cash'],out['blind_tail'] = map(evaluate_trial,bridge(current,blind))
+    return out
+
+
 def run(d):
     cfg=json.loads((d/'valuation/reassessment.json').read_text())
     before=extract(d)
     data=extract(d,True) if d.name[:6] in ('600690','600660','600031','002415','605098','688578','920599','300760') else before
+    if 'revision' in cfg:
+        return renew(d, data, cfg)
     def calc(**kw):
         row=evaluate(data,cfg,**kw)
         return {**row,**price(data,cfg,row)}
@@ -384,7 +475,9 @@ def holding_review(d):
     q, terminal = cfg['quote'], out['terminal']
     trials = {key: out[key] for key in ('prior', 'operating', 'tail_only')}
     trials['current'] = out
-    if cfg['tail']:
+    if 'revision' in cfg:
+        trials.update({k:out[k] for k in ('lower_cost','mature_at_cost','matched','higher_cost')})
+    elif cfg['tail']:
         trials['lower_cost'] = out['lower_cost']
         data = out['inputs']
         trials['mature_at_cost'] = price(data, cfg, evaluate(data, cfg, mature_at_cost=True))
@@ -399,7 +492,12 @@ def holding_review(d):
         assert 0 < ref < strict
         return dict(hold=result['hold'], at_4=q >= ref, at_2=q >= strict)
 
-    return dict(company=d.name, as_of=cfg.get('as_of', TODAY), quote=q, end=out['inputs']['end'],
+    stamp = cfg.get('quote_time')
+    if not stamp and cfg.get('as_of') and (d/'valuation/inputs.json').exists():
+        inputs = json.loads((d/'valuation/inputs.json').read_text())
+        stamp = inputs.get('market', {}).get('time')
+    return dict(company=d.name, as_of=cfg.get('as_of', TODAY), quote_time=stamp,
+                quote=q, end=out['inputs']['end'],
                 terminal_change=[v/terminal-1 if terminal > 0 else None for v in out['hold_needed']],
                 trials={key: status(result) for key, result in trials.items()})
 
@@ -411,6 +509,12 @@ def summarize_holds(rows):
         return dict(as_of=None, by_date={
             day: summarize_holds({c:r for c,r in rows.items() if r.get('as_of', TODAY)==day})
             for day in dates})
+    times = sorted({r.get('quote_time') or '未标注' for r in rows.values()})
+    if len(times) > 1:
+        return dict(as_of=dates[0], by_time={
+            stamp: summarize_holds({c:r for c,r in rows.items()
+                                    if (r.get('quote_time') or '未标注') == stamp})
+            for stamp in times})
     summary = {}
     for key in sorted({k for row in rows.values() for k in row['trials']}):
         paired = {code: r['trials'] for code, r in rows.items() if key in r['trials']}
