@@ -32,9 +32,25 @@ def irr(cost, flows, start):
     assert abs(pv(flows, start, root) - cost) < 1e-7
     return root
 
-def multiple(k, g, R):
-    assert k > g >= 0 and R > 0 and g <= R
-    return (1 + g) * (1 - g / R) / (k - g)
+def multiple(s, fc):
+    """下一段增长先满足再投入；当期资金占用不会立即消失。"""
+    k, g, h = s['k'], s['g'], s['first']
+    r, mature, n = s['R'], s['mature'], s['years']
+    assert k > g >= 0 and r > max(h, g) and mature > g and n > 1
+    income, value = 1., 0.
+    for i in range(1, n + 1):
+        growth = h + (g - h) * (i - 1) / (n - 1)
+        income *= 1 + growth
+        release = min(fc, 1) + (1 - g / s.get('transition_target_R', mature) - min(fc, 1)) * i / n
+        value += income * min(1 - growth / r, release) / (1 + k) ** i
+    return value + income * (1 + g) * (1 - g / mature) / (k - g) / (1 + k) ** n
+
+
+def core(d, c, i):
+    sales = c['yuanjiang_volume'][i] * c['yuanjiang_price'][i] + c['other_revenue'][i]
+    selling = c['nonpromo_sales'][i] + c['promo_ratio'][i] * sales
+    earnings = sales * c['margin_after_surtax'][i] - selling - c['overhead'][i]
+    return sales, selling, earnings * d['parent_after_tax']
 
 
 def operating_case(d, case):
@@ -44,18 +60,19 @@ def operating_case(d, case):
     mid = initial['per_share'] * d['shares']
     assert d['research_date'] < initial['date'] <= d['operating_start']
     cash = (l['cash_equivalents'] + l['trading_financial'] - l['nci_cash_estimate']
-            - l['operating_reserve'] + l['q4_2026_net_change_before_dividend'] - mid)
+            - l['operating_reserve'] - l['legacy_project_reserve']
+            + l['q4_2026_net_change_before_dividend'] - mid)
     initial_cash = cash
     rows, dividends = [], [(initial['date'], initial['per_share'])]
     reserve = l['operating_reserve']
+    previous_mid = mid
     start = date(d['operating_start'])
     for i, end_s in enumerate(d['cashflow_year_ends']):
         end = date(end_s)
         full_days = (dt.date(end.year, 12, 31) - start).days
         days = (end - start).days
         fraction = days / full_days
-        revenue = c['yuanjiang_volume'][i] * c['yuanjiang_price'][i] + c['other_revenue'][i]
-        core_np = c['core_np'][i]
+        revenue, selling, core_np = core(d, c, i)
         target = l['operating_reserve'] + l['variable_reserve'] * (revenue/d['fy2026_revenue'] - 1)
         change = target - reserve
         capex = c['maintenance'] + c['growth_capex']
@@ -63,16 +80,22 @@ def operating_case(d, case):
         if i == 0:
             annual_dividend = d['fy2026_profit_estimate'] * d['fy2026_total_payout_assumption'] - mid
         else:
-            annual_dividend = rows[-1]['total_np'] * c['payout']
+            annual_dividend = rows[-1]['total_np'] * c['payout'] - previous_mid
         day = d['annual_dividend_dates'][i]
         assert start < date(day) <= end and annual_dividend >= 0
         dividends.append((day, annual_dividend/d['shares']))
         # 年内自由现金均匀形成，按平均可投资现金估算税后利息。
         interest = (cash + operating_fcfe/2 - annual_dividend * (end-date(day)).days/days
                     ) * l['excess_cash_aftertax_yield'] * fraction
+        current_mid = 0.
+        if end.month == 12:
+            current_mid = min(d['shares'], (core_np + interest) * c['payout'] * d['interim_fraction'])
+            dividends.append((end_s, current_mid / d['shares']))
+        previous_mid = current_mid
+        annual_dividend += current_mid
         closing = cash + operating_fcfe + interest - annual_dividend
         assert min(cash, cash + operating_fcfe) > annual_dividend and closing > 0
-        rows.append(dict(end=end_s, fraction=fraction, revenue=revenue, core_np=core_np,
+        rows.append(dict(end=end_s, fraction=fraction, revenue=revenue, selling=selling, core_np=core_np,
                          core_margin=core_np/revenue, total_np=core_np + interest/fraction,
                          da=c['da']*fraction, capex=capex*fraction, nwc_increase=c['nwc_increase']*fraction,
                          operating_fcfe=operating_fcfe, reserve_change=change, closing_reserve=target,
@@ -110,10 +133,12 @@ def run(d):
     paths=[]
     for s in d['joint_scenarios']:
         assert s['weight']>=0
-        pe = multiple(s['k'], s['g'], s['R'])
         c=cases[s['business']]
+        last=c['rows'][-1]
+        fc=last['operating_fcfe']/last['fraction']/last['core_np']
+        pe=multiple(s,fc)
         op_value=c['rows'][-1]['core_np']*pe
-        paths.append(dict(**s, pe=pe, terminal_operating_value=op_value,
+        paths.append(dict(**s, conversion=fc, pe=pe, terminal_operating_value=op_value,
                           terminal_cash=c['terminal_excess_cash'],
                           terminal_value=op_value+c['terminal_excess_cash']+d['liquidity']['other_assets_added'],
                           dividends=c['dividends']))
@@ -121,11 +146,14 @@ def run(d):
     buy=pv(flows,d['research_date'],d['target_return'])/(1+d['tax_fees']['a_buy'])
     price=d['market']['a_price']
     expected={k:sum(p['weight']*p[k] for p in paths) for k in ['terminal_operating_value','terminal_cash','terminal_value']}
-    expected['years']=[{k:sum(s['weight']*cases[s['business']]['rows'][i][k] for s in paths) for k in ['revenue','core_np','total_np','operating_fcfe','reserve_change','capex','nwc_increase','dividend_total']} for i in range(3)]
+    expected['years']=[{k:sum(s['weight']*cases[s['business']]['rows'][i][k] for s in paths) for k in ['revenue','selling','core_np','total_np','operating_fcfe','reserve_change','capex','nwc_increase','dividend_total']} for i in range(3)]
     expected.update(a_buy_price=buy, a_equivalent_buy_market_cap=buy*d['shares'],
                     a_price_irr=irr(price*(1+d['tax_fees']['a_buy']),flows,d['research_date']),
                     a_holding_irr=irr(price*(1-d['tax_fees']['a_sell']),flows,d['research_date']),
                     a_price=price, weighted_net_cashflows=flows,
+                    value=pv(weighted_flows(d,paths,dividend_tax=0)[:-1]
+                             + [(d['terminal_date'],expected['terminal_value']/d['shares'])],
+                             d['research_date'],d['equity_cost']),
                     a_buy_price_irr=irr(buy*(1+d['tax_fees']['a_buy']),flows,d['research_date']))
     assert abs(expected['a_buy_price_irr']-d['target_return'])<1e-9
     # 将未来现金流折至研究日，再还原现在卖出前的报价。
@@ -161,7 +189,7 @@ def run(d):
             delta=cases[p['business']]['rows'][-1]['core_np']*change
             p['terminal_value']+=delta
         sensitivity['all_pe_shift_'+str(change)]=pv(weighted_flows(d,alt),d['research_date'],.18)/(1+d['tax_fees']['a_buy'])
-    for src,dst in [('R','D'),('R','R_low'),('D','U')]:
+    for src,dst in [('R','D'),('R','U'),('D','U')]:
         if next(p for p in paths if p['id']==src)['weight'] < .10:
             continue
         alt=copy.deepcopy(paths)
@@ -197,92 +225,168 @@ def run(d):
     expected_core=expected['years'][-1]['core_np']
     implied={}
     for label,p0 in [('market',price),('buy',buy)]:
-        for r in [0,.085,.18]:
+        for r in [0,d['equity_cost'],.18]:
             total_needed=(p0*(1+d['tax_fees']['a_buy'])-pv(divs,d['research_date'],r))*(1+r)**end_years/(1-d['tax_fees']['a_sell'])*d['shares']
             op_needed=total_needed-expected['terminal_cash']
             implied[label+'_'+str(r)]=dict(terminal_equity_needed=total_needed,pe_on_expected_core=op_needed/expected_core,core_np_at_20pe=op_needed/20,core_np_at_12pe=op_needed/12)
     return dict(expected=expected,b_share_conditional=b,business_cases=cases,joint_scenarios=paths,sensitivity=sensitivity,reverse_conditions=implied)
 
-def main():
-    d=json.loads((ROOT/'inputs.json').read_text())
-    result=run(d)
-    alt=copy.deepcopy(d)
-    alt['liquidity']['variable_reserve']=0
-    result['sensitivity']['fixed_reserve']=run(alt)['expected']['a_buy_price']
-    for name,delta in [('cash_minus10',-10),('cash_plus10',10)]:
-        alt=copy.deepcopy(d);alt['liquidity']['q4_2026_net_change_before_dividend']+=delta
-        result['sensitivity'][name]=run(alt)['expected']['a_buy_price']
-    for tax in [.1,.2]:
-        alt=copy.deepcopy(d);alt['tax_fees']['a_dividend_tax']=tax
-        result['sensitivity']['dividend_tax_'+str(tax)]=run(alt)['expected']['a_buy_price']
-    for name,y in [('yield_zero',0),('yield_2.4pct',.024)]:
-        alt=copy.deepcopy(d);alt['liquidity']['excess_cash_aftertax_yield']=y
-        result['sensitivity'][name]=run(alt)['expected']['a_buy_price']
-    for change in [-.02,.02,.03]:
-        alt=copy.deepcopy(d)
-        for case in alt['business_cases'].values():
-            for i, profit in enumerate(case['core_np']):
-                revenue = case['yuanjiang_volume'][i]*case['yuanjiang_price'][i] + case['other_revenue'][i]
-                case['core_np'][i] = profit - change * revenue * .72
-        e=run(alt)['expected']
-        result['sensitivity']['selling_ratio_shift_'+str(change)] = [e['a_buy_price'],e['a_holding_irr']]
-    for name,dk,r_scale in [('k_lower',-.02,1),('k_higher',.02,1),('return_half',0,.5)]:
-        alt=copy.deepcopy(d)
-        for path in alt['joint_scenarios']:
-            path['k'] += dk
-            path['R'] *= r_scale
-        e=run(alt)['expected']
-        result['sensitivity'][name]=[e['terminal_value'],e['a_buy_price'],e['a_holding_irr']]
-    def upgrade(weight):
-        paths = copy.deepcopy(result['joint_scenarios'])
-        for path in paths:
-            path['weight'] = dict(U=weight,R=(1-weight)*.4/.55,R_low=(1-weight)*.15/.55,D=0)[path['id']]
-        return weighted_flows(d, paths)
-    for rate in (.02,.04,.18):
-        net = d['market']['a_price'] * (1 + d['tax_fees']['a_buy'] if rate==.18 else 1 - d['tax_fees']['a_sell'])
-        low = pv(upgrade(0),d['research_date'],rate)
-        high = pv(upgrade(1),d['research_date'],rate)
-        needed = (net-low)/(high-low)
-        result['sensitivity']['upgrade_required_'+str(rate)] = needed
-        if .45 <= needed <= 1:
-            assert abs(irr(net,upgrade(needed),d['research_date'])-rate)<1e-9
-    for name,weight in [('U_only',1),('D_to_U',.45),('U_majority',.85)]:
-        alt=copy.deepcopy(d)
-        for path in alt['joint_scenarios']:
-            path['weight'] = dict(U=weight,R=(1-weight)*.4/.55,R_low=(1-weight)*.15/.55,D=0)[path['id']]
-        e=run(alt)['expected']
-        result['sensitivity'][name]=[e['a_buy_price'],e['a_holding_irr']]
-    # 外部盈利假设的兑现路径。末年和定价由本研究承担。
-    alt = copy.deepcopy(d)
-    alt['fy2026_profit_estimate'] = 23.1
-    alt['liquidity']['q4_2026_net_change_before_dividend'] += 2.6
-    c = alt['business_cases']['strong']
-    c['nwc_increase'] = 6
-    for i,target in enumerate([30.3,34.9]):
+def mix(d, result, old_operations, old_pricing):
+    """将经营与定价分开，旧版有限修复的两种成本合并为条件期望倍数。"""
+    pay, terminal = {}, 0.
+    for path in result['joint_scenarios']:
+        case, w = path['business'], path['weight']
+        old = d['previous'][case]
+        last = result['business_cases'][case]['rows'][-1]
+        if old_operations:
+            dividends, income, cash, fc = old['dividends'],old['core_np'],old['cash'],old['fc']
+        else:
+            dividends, income, cash, fc = path['dividends'],last['core_np'],path['terminal_cash'],path['conversion']
+        pe = old['pe'] if old_pricing else multiple(path, fc)
+        for day, value in dividends:
+            pay[day] = pay.get(day, 0.) + w * value
+        terminal += w * (income * pe + cash) / d['shares']
+    return dict(pay=pay,terminal=terminal)
+
+
+def challenge(d, cost, last_profit=37):
+    """外部利润目标反解所需营销额，不能同一笔利息既乘倍数又加现金。"""
+    x=copy.deepcopy(d)
+    x['fy2026_profit_estimate']=23.1
+    x['fy2026_total_payout_assumption']=.65
+    x['liquidity']['q4_2026_net_change_before_dividend']+=23.1-d['fy2026_profit_estimate']
+    c=x['business_cases']['strong']
+    c.update(yuanjiang_volume=[6.0,6.5,6.6], yuanjiang_price=[21.5,22.,22.5],
+             other_revenue=[41,42,41.5], margin_after_surtax=[.635]*3,
+             overhead=[14.7]*3, nonpromo_sales=[35.05]*3, promo_ratio=[.11]*3, payout=.65, nwc_increase=6)
+    for i, target in enumerate((30.3,34.9,last_profit)):
+        field='total_np' if i < 2 else 'core_np'
         for _ in range(8):
-            c['core_np'][i] += target - operating_case(alt,'strong')['rows'][i]['total_np']
-        assert abs(operating_case(alt,'strong')['rows'][i]['total_np']-target)<1e-8
-    for path in alt['joint_scenarios']:
-        path['weight'] = float(path['id'] == 'U')
-    result['sensitivity']['broker_recovery'] = run(alt)['expected']
-    # 渠道退出压力，不与日常营运资金回收重复。
-    recovery = 112.3525974456 - 4.89 - 5.286 - 2.01 - 2.91 - 2*6 - 25 - 30 + 8/.12
-    tail = [('2026-12-31',1.),(d['terminal_date'],recovery/d['shares']*(1-d['tax_fees']['a_sell']))]
-    result['sensitivity']['channel_damage'] = dict(residual=recovery,flows=tail,
-        irr=[irr(p*(1+d['tax_fees']['a_buy']),tail,d['research_date'])
-             for p in (d['market']['a_price'],result['expected']['a_buy_price'])])
-    paths = result['joint_scenarios']
-    for pe in [18.23,20,23,25]:
-        alt=copy.deepcopy(paths)
-        for path in alt:
-            profit = result['business_cases'][path['business']]['rows'][-1]['core_np']
-            path['terminal_value'] = profit * pe + path['terminal_cash']
-        flows = weighted_flows(d,alt)
-        result['sensitivity']['fixed_pe_'+str(pe)]=[
-            pv(flows,d['research_date'],.18)/(1+d['tax_fees']['a_buy']),
-            irr(d['market']['a_price']*(1-d['tax_fees']['a_sell']),flows,d['research_date'])]
-    (ROOT/'results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    print(json.dumps({k:result[k] for k in ['expected','b_share_conditional','sensitivity','reverse_conditions']},ensure_ascii=False,indent=2))
+            actual=operating_case(x,'strong')['rows'][i][field]
+            c['promo_ratio'][i]+=(actual-target)/x['parent_after_tax']/core(x,c,i)[0]
+        assert abs(operating_case(x,'strong')['rows'][i][field]-target)<1e-8
+    for path in x['joint_scenarios']:
+        path['weight']=float(path['id']=='U')
+        path.update(k=cost,first=.015,g=.015,R=.14,mature=.14)
+    return x
+
+
+def analyze(d):
+    result=run(d)
+    ref=d['cost_reference']
+    stats={}
+    for name, t in ref['moments'].items():
+        xx=t['x2']-t['x1']**2/t['n']
+        yy=t['y2']-t['y1']**2/t['n']
+        xy=t['xy']-t['x1']*t['y1']/t['n']
+        stats[name]=dict(beta=xy/xx, r2=xy**2/xx/yy, se=((yy/xx-(xy/xx)**2)/(t['n']-2))**.5)
+    result['cost_check']=dict(regressions=stats, **{
+        key:ref['china_gov_10y']+ref[key]*ref['china_erp'] for key in ['representative_beta','operating_beta']})
+    e=result['expected']
+    start, end=d['research_date'], d['terminal_date']
+    fees=d['tax_fees']
+    net_now=e['a_price']*(1-fees['a_sell'])
+    f=e['weighted_net_cashflows']
+    horizon=years(start,end)
+    terminal=e['terminal_value']/d['shares']
+    assert abs(f[-1][1]-terminal*(1-fees['a_sell']))<1e-8
+
+    def required(cost,r):
+        needed=max(0,(cost-pv(f[:-1],start,r))*(1+r)**horizon/(1-fees['a_sell']))
+        return dict(minimum=needed,change=needed/terminal-1)
+    result['breakpoints']={key: {str(r):required(cost,r) for r in rates}
+        for key,cost,rates in [('new',e['a_price']*(1+fees['a_buy']),[0,.18]),
+                              ('limit',e['a_buy_price']*(1+fees['a_buy']),[0,.18]),
+                              ('hold',net_now,[.04,.02])]}
+    variants=dict(prior=mix(d,result,True,True),operating=mix(d,result,False,True),
+                  tail_only=mix(d,result,True,False),current=mix(d,result,False,False))
+    assert abs(variants['current']['terminal']-terminal)<1e-9
+    for v in variants.values():
+        flows=sorted((day,z*(1-fees['a_dividend_tax'])) for day,z in v['pay'].items())
+        flows.append((end,v['terminal']*(1-fees['a_sell'])))
+        v['hold']=irr(net_now,flows,start)
+        v['buy']=pv(flows,start,.18)/(1+fees['a_buy'])
+    result['comparisons']=variants
+    stress=result['sensitivity']
+
+    def trial(name, x):
+        alt=run(x)['expected']
+        stress[name]=dict(hold=alt['a_holding_irr'],buy=alt['a_buy_price'],
+                          terminal=alt['terminal_value']/d['shares'])
+        if name in ('lower_cost','mature_at_cost'):
+            stress[name]['pay']=dict(alt['weighted_net_cashflows'][:-1])
+        return alt
+
+    for name in ('lower_cost','higher_cost','mature_at_cost','low_cost_mature','extends',
+                 'cash_minus10','cash_discount','extra_cost','selling_up','selling_down',
+                 'paid','unpaid','more_working_capital','lower_cost_upper','no_advantage',
+                 'dividend_tax_20','no_interest','unchanged_reserve','upper_only','all_to_upper'):
+        x=copy.deepcopy(d)
+        for s in x['joint_scenarios']:
+            if name=='higher_cost':s['k']+=.01
+            if name in ('lower_cost','lower_cost_upper'):s['k']-=.01
+            if name=='no_advantage':s.update(first=0,g=0)
+            if name=='lower_cost_upper':s['weight']=dict(D=0,R=.55,U=.45)[s['id']]
+            if name=='low_cost_mature':s['k']=.066573
+            if name=='mature_at_cost':s['transition_target_R']=s['mature']
+            if name in ('mature_at_cost','low_cost_mature'):s['mature']=s['k']
+            if name=='extends' and s['id']!='D':s['years']+=3
+            if name=='upper_only':s['weight']=float(s['id']=='U')
+            if name=='all_to_upper':s['weight']=dict(D=0,R=.55,U=.45)[s['id']]
+        for c in x['business_cases'].values():
+            if name=='more_working_capital':c['nwc_increase']+=3
+            if name=='extra_cost':c['maintenance']+=2
+            if name in ('selling_up','selling_down'):
+                c['promo_ratio']=[r+(.02 if name=='selling_up' else -.02) for r in c['promo_ratio']]
+        if name=='paid':x['liquidity']['legacy_project_reserve']=0
+        if name=='unpaid':x['liquidity']['legacy_project_reserve']=10.445
+        if name=='cash_minus10':x['liquidity']['q4_2026_net_change_before_dividend']-=10
+        if name=='no_interest':x['liquidity']['excess_cash_aftertax_yield']=0
+        if name=='unchanged_reserve':x['liquidity']['variable_reserve']=0
+        if name=='dividend_tax_20':x['tax_fees']['a_dividend_tax']=.20
+        if name=='cash_discount':x['liquidity']['other_assets_added']=-.30*e['terminal_cash']
+        trial(name,x)
+
+    for cost,profit in [(.085,37),(.08,37),(.085,33.5),(.075,37)]:
+        x=challenge(d,cost,profit)
+        label=f'broker_{cost}_{profit}'
+        a=trial(label,x)
+        cashflows=a['weighted_net_cashflows']
+        gaps={}
+        for rate in (.02,.04):
+            uplift=pv(cashflows,start,rate)-net_now
+            slope=pv(cashflows,start,rate)-pv(f,start,rate)
+            gaps[str(rate)]=dict(needed_weight=1-uplift/slope if slope else None,
+                                cash_room=uplift*(1+rate)**horizon*d['shares']/(1-fees['a_sell']))
+        stress[label].update(boundaries=gaps,promo=x['business_cases']['strong']['promo_ratio'],
+                             sales_expense=[r['selling'] for r in a['years']],
+                             dividends=a['weighted_net_cashflows'][:-1],cash=a['terminal_cash'])
+        if profit==37:
+            x['joint_scenarios'][-1]['mature']=cost
+            trial(label+'_fade',x)
+            x=challenge(d,cost,profit)
+            x['business_cases']['strong']['nwc_increase']+=6
+            trial(label+'_tied_cash',x)
+    # 受损权重先全部转至强修复，之后从正常路径继续移入。
+    paths={p['id']:p for p in result['joint_scenarios']}
+    for rate in (.02,.04,.18):
+        cost=e['a_price']*(1+fees['a_buy']) if rate==.18 else net_now
+        vals={k:pv(flows_for(d,p),start,rate) for k,p in paths.items()}
+        weight=(cost-vals['R'])/(vals['U']-vals['R'])
+        stress['upgrade_required_'+str(rate)]=weight
+        if .45<=weight<=1:
+            assert abs(vals['R']*(1-weight)+vals['U']*weight-cost)<1e-8
+    # 经营资产退出的尾部损失与主预测分列，避免同一损失重复扣减。
+    l=d['liquidity']
+    recovery=(l['cash_equivalents']-l['nci_cash_estimate']-d['shares']*d['initial_dividend']['per_share']
+              -l['legacy_project_reserve']-2.01-2.91-2*6-25-30+8/.12)
+    bad=[(d['initial_dividend']['date'],1.),(end,recovery/d['shares']*(1-fees['a_sell']))]
+    stress['channel_damage']=dict(residual=recovery,flows=bad,irr=[
+        irr(p*(1+fees['a_buy']),bad,start) for p in (e['a_price'],e['a_buy_price'])])
+    return result
+
 
 if __name__=='__main__':
-    main()
+    output=analyze(json.loads((ROOT/'inputs.json').read_text()))
+    (ROOT/'results.json').write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n')
+    print(json.dumps(output['expected'],ensure_ascii=False,indent=2))

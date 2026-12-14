@@ -1,7 +1,7 @@
 """复核情景只改变指定环节，未覆盖的公司不得混入配对统计。"""
 import unittest
 
-from revalue import multiple, summarize_holds
+from revalue import multiple, price, summarize_holds
 
 
 class HoldingReviewTest(unittest.TestCase):
@@ -18,6 +18,19 @@ class HoldingReviewTest(unittest.TestCase):
         # 成熟期没有增长投资时，变更其回报不应改变价格。
         spec[3] = 0
         self.assertEqual(multiple(spec, .5), multiple(spec, .5, mature_at_cost=True))
+
+    def test_dates(self):
+        data = dict(n=1, end='2027-12-14', days=365, buy=0, sell=0, tax=0)
+        cash = dict(pay={}, terminal=118)
+        cfg = dict(as_of='2026-12-14', quote=100, cost=.1)
+        self.assertAlmostEqual(price(data,cfg,cash)['hold'], .18)
+        self.assertLess(price(data,cfg,cash,'2026-12-13')['hold'], .18)
+        trigger = dict(current=dict(at_4=True, at_2=False))
+        rows = {'A':dict(trials=trigger), 'B':dict(trials=trigger,as_of=cfg['as_of'])}
+        results = summarize_holds(rows)
+        self.assertIsNone(results['as_of'])
+        self.assertEqual(list(results['by_date']['2026-12-14']['companies']), ['B'])
+        self.assertEqual(results['by_date']['2026-12-13']['summary']['current']['n'],1)
 
     def test_paired_crossings(self):
         both = dict(at_4=True, at_2=True)

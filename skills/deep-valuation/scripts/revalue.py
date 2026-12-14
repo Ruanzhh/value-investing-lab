@@ -260,7 +260,8 @@ def evaluate(data, cfg, dk=0, slower=0, base=False, weights=None, mature_at_cost
     return dict(equity=equity,terminal=terminal,pay=pay,details=details)
 
 
-def price(data, cfg, result, start=TODAY):
+def price(data, cfg, result, start=None):
+    start = start or cfg.get('as_of', TODAY)
     end,days=data['end'],data['days']
     b,s,tax=data['buy'],data['sell'],data['tax']
     def t(d):
@@ -353,6 +354,21 @@ def run(d):
         w[i]-=.1
         w[worst]+=.1
         out['shift']=calc(weights=w)
+    elif d.name.startswith('000596') and cfg.get('as_of'):
+        # 公司模型已经逐情景计算衰减和旧版替换。source 已核验存盘结果。
+        v = d / 'valuation'
+        x = json.loads((v / 'inputs.json').read_text())
+        j = json.loads((v / 'results.json').read_text())
+        assert cfg['as_of'] == x['research_date'] == x['market']['date']
+        assert cfg['quote'] == x['market']['a_price'] and cfg['cost'] == x['equity_cost']
+        assert isclose(out['value'], j['expected']['value'])
+        for key in ('prior','operating','tail_only','lower_cost','mature_at_cost'):
+            values = j['comparisons'] if key in j['comparisons'] else j['sensitivity']
+            raw = values[key]
+            trial = {k: raw[k] for k in ('pay','terminal')}
+            out[key] = {**trial, **price(data,cfg,trial)}
+            assert isclose(out[key]['hold'], raw['hold'])
+            assert isclose(out[key]['prices'][0], raw['buy'])
     alt=cfg.get('independent')
     if alt:
         assert max(alt)==data['end']
@@ -372,6 +388,8 @@ def holding_review(d):
         trials['lower_cost'] = out['lower_cost']
         data = out['inputs']
         trials['mature_at_cost'] = price(data, cfg, evaluate(data, cfg, mature_at_cost=True))
+    elif 'mature_at_cost' in out:
+        trials.update({k: out[k] for k in ('lower_cost', 'mature_at_cost')})
     if 'independent' in out:
         trials['independent'] = out['independent']
 
@@ -381,13 +399,18 @@ def holding_review(d):
         assert 0 < ref < strict
         return dict(hold=result['hold'], at_4=q >= ref, at_2=q >= strict)
 
-    return dict(company=d.name, quote=q, end=out['inputs']['end'],
+    return dict(company=d.name, as_of=cfg.get('as_of', TODAY), quote=q, end=out['inputs']['end'],
                 terminal_change=[v/terminal-1 if terminal > 0 else None for v in out['hold_needed']],
                 trials={key: status(result) for key, result in trials.items()})
 
 
 def summarize_holds(rows):
     """不支持某一试算时不计入该试算分母。与现行模型的比较只用配对样本。"""
+    dates = sorted({r.get('as_of', TODAY) for r in rows.values()})
+    if len(dates) > 1:
+        return dict(as_of=None, by_date={
+            day: summarize_holds({c:r for c,r in rows.items() if r.get('as_of', TODAY)==day})
+            for day in dates})
     summary = {}
     for key in sorted({k for row in rows.values() for k in row['trials']}):
         paired = {code: r['trials'] for code, r in rows.items() if key in r['trials']}
@@ -398,7 +421,7 @@ def summarize_holds(rows):
             item[line] = dict(current=len(now), trial=len(trial),
                               current_only=sorted(now-trial), trial_only=sorted(trial-now))
         summary[key] = item
-    return dict(as_of=TODAY, summary=summary, companies=rows)
+    return dict(as_of=dates[0] if dates else None, summary=summary, companies=rows)
 
 
 if __name__=='__main__':
