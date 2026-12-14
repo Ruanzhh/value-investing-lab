@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest.mock import patch
@@ -35,7 +35,8 @@ class Discovery(unittest.TestCase):
                 d, "statements", statements), patch.object(
                 d, "quotes", return_value={"000001":(10,800)}):
             for period, pe in [(date(2026,9,30),10), (date(2025,12,31),8)]:
-                result = d.scan(2025, period, date(2026,12,12), date(2026,12,11), 12)
+                result = d.scan(2025, period, date(2026,12,12), date(2026,12,11), 12, turnaround=False)
+                self.assertEqual(result["turnaround"]["status"], "已跳过")
                 self.assertEqual(result["leads"][0]["screen_pe"], pe)
 
     def test_all_profiles_preserves_shortlist_and_missing_data(self):
@@ -47,8 +48,8 @@ class Discovery(unittest.TestCase):
                 d, "statements", statements), patch.object(
                 d, "quotes", return_value={"000001": (10, 800), "000002": (5, 300)}):
             args = (2025, date(2026, 9, 30), date(2026, 12, 12), date(2026, 12, 11), 12)
-            normal = d.scan(*args)
-            full = d.scan(*args, all_profiles=True)
+            normal = d.scan(*args, turnaround=False)
+            full = d.scan(*args, all_profiles=True, turnaround=False)
         self.assertNotIn("000002", normal["profiles"])
         self.assertEqual(full["profiles"]["000002"]["deduct_eps"], [])
         self.assertEqual(full["profiles"]["000001"]["deduct_eps"], [1, 1, 1])
@@ -110,7 +111,7 @@ class Discovery(unittest.TestCase):
                 d,"financials",return_value={"000001":a}), patch.object(
                 d,"dividends",return_value=({}, set())):
             z = d.scan(2025,date(2026,9,30),date(2026,12,12),date(2026,12,11),12,
-                       include=["000001","000002"])
+                       include=["000001","000002"],turnaround=False)
             self.assertEqual(z["coverage"]["银行"]["found"],1)
             self.assertFalse(z["by_route"]["银行"])
             self.assertIn("待补查",z["focus"]["000001"]["status"])
@@ -198,6 +199,146 @@ class Discovery(unittest.TestCase):
         self.assertFalse(x["routes"])
         self.assertEqual(result["930713"]["matched"],0)
 
+
+def cumulative(sales, core, cash, profit=100, sales_pct=0, profit_pct=0):
+    return dict(sales=sales, core=core, cash=cash, profit=profit,
+                sales_pct=sales_pct, profit_pct=profit_pct)
+
+
+class Turnaround(unittest.TestCase):
+    def test_quarter_not_ytd(self):
+        # 两年累计都在增长，但本季扣非从30降到20。不能认定经营改善。
+        current = [cumulative(200, 80, 70), cumulative(220, 90, 100, sales_pct=10)]
+        preceding = [cumulative(100, 50, 60), cumulative(100, 70, 60)]
+        r = d.recovery_signal(100, 80, current, preceding)
+        self.assertEqual(r["quarter_yuan"], dict(sales=[100,120], core=[30,20], cash=[10,40]))
+        self.assertEqual(r["stage"], "信号分化")
+        # 季前业绩恶化，当季扣非仍亏损但在减亏，滚动市盈率不是前置条件。
+        preceding[1]["core"] = -10
+        current[0]["core"], current[1]["core"] = 20, -15
+        r = d.recovery_signal(100, 110, current, preceding)
+        self.assertEqual(r["quarter_yuan"]["core"], [-30,-5])
+        self.assertEqual(r["stage"], "三项改善")
+        current[1]["cash"] = 51
+        self.assertEqual(d.recovery_signal(100,110,current,preceding)["stage"], "扣非与一项改善")
+        current[1].update(sales=200, sales_pct=0)
+        self.assertEqual(d.recovery_signal(100,110,current,preceding)["stage"], "信号分化")
+
+    def test_distress_must_precede_recovery(self):
+        pair = [cumulative(100,10,-10), cumulative(110,12,1,sales_pct=10)]
+        self.assertEqual(d.recovery_signal(100,81,pair,[])["stage"], "未见受挫")
+        self.assertEqual(d.recovery_signal(100,80,pair,[])["stage"], "三项改善")
+        pair[1]["core"] = 8
+        self.assertEqual(d.recovery_signal(100,81,pair,[])["stage"], "本期受挫待跟踪")
+        pair[1]["cash"] = -2
+        self.assertEqual(d.recovery_signal(100,50,pair,[])["stage"], "信号分化")
+        pair[1].update(sales=98,sales_pct=-2)
+        self.assertEqual(d.recovery_signal(100,50,pair,[])["stage"], "未见改善")
+
+    def test_comparative_and_missing(self):
+        pair = [cumulative(100,-10,-30,-10), cumulative(110,5,4,5,10,150)]
+        self.assertTrue(d.comparable_pair(pair))
+        for change in (dict(cash=None),dict(core=None),dict(sales_pct=None),dict(profit_pct=140)):
+            wrong = [pair[0],dict(pair[1],**change)]
+            for current, pre in ((wrong,[]), (pair,wrong), (pair,[None,pair[1]])):
+                self.assertIn("待核",d.recovery_signal(100,50,current,pre)["stage"])
+
+    def test_disclosure_versions(self):
+        end, cutoff = date(2026,9,30), date(2026,12,14)
+        base = {"000001":row(TOTAL_OPERATE_INCOME=250, YSTZ=10)}
+        income = dict(SECURITY_CODE="000001",REPORT_DATE=str(end), NOTICE_DATE="2026-10-28",
+                      DEDUCT_PARENT_NETPROFIT=70,PARENT_NETPROFIT=100,TOTAL_OPERATE_INCOME=250)
+        cash = dict(income, NETCASH_OPERATE=35)
+        with patch.object(d,"pages",side_effect=[[income],[cash]]):
+            self.assertEqual(d.recovery_data(end,cutoff,base)["000001"]["cash"],35)
+        for change in (dict(NOTICE_DATE="2026-12-15"),dict(PARENT_NETPROFIT=90)):
+            with patch.object(d,"pages",side_effect=[[dict(income,**change)],[cash]]):
+                self.assertFalse(d.recovery_data(end,cutoff,base))
+        with patch.object(d,"pages",side_effect=[[income],[dict(cash,NOTICE_DATE=None)]]):
+            self.assertNotIn("cash",d.recovery_data(end,cutoff,base)["000001"])
+        with patch.object(d,"pages",side_effect=[[income,income]]):
+            with self.assertRaises(ValueError):
+                d.recovery_data(end,cutoff,base)
+
+    def test_trend_needs_matched_adjusted_prices(self):
+        close = date(2026,12,14)
+        def prices(symbol, last, adjusted=True, skip=0):
+            bars = [[str(close-timedelta(days=i)), "0", str(100 if i else last), "0", "0", "1"]
+                    for i in reversed(range(61)) if i != skip or not skip]
+            return json.dumps({"data":{symbol:{"qfqday" if adjusted else "day": bars}}})
+        for last, adjusted, skip, status in ((112,True,0,"走强"),(106,True,0,"未满足"),
+                                            (120,False,0,"个股行情待核"),(120,True,7,"个股行情待核")):
+            with patch.object(d,"get",side_effect=[prices("sh510300",108),
+                                                  prices("sz000001",last,adjusted,skip)]):
+                result = d.price_signals({"000001":"sz000001"},close)["000001"]
+                self.assertEqual(result["status"],status)
+        with patch.object(d,"get",return_value="{}"):
+            self.assertEqual(d.price_signals({"000001":"sz000001"},close)["000001"]["status"],"基准行情待核")
+
+    def test_strong_long_window_does_not_override_recent_fall_or_stale_quote(self):
+        days = list(range(61))
+        prices = [100]*40 + [130]*20 + [115]
+        for calendar, status in [(days,"未满足"), (list(range(1,62)),"个股行情待核")]:
+            with patch.object(d,"adjusted_closes",side_effect=[(days,[100]*61),(calendar,prices)]):
+                result = d.price_signals({"000001":"sz000001"},date(2026,12,14))
+                self.assertEqual(result["000001"]["status"],status)
+
+    def test_sampling_keeps_room_for_missed_and_partial_recoveries(self):
+        labels = [(3,True),(3,True),(3,False),(2,False),(2,False),(2,True)]
+        self.assertEqual(d.interleave(list(range(6)),labels.__getitem__),[0,2,3,5,1,4])
+
+    def test_all_quarters_exits_and_loss_making_company(self):
+        codes = [f"{i:06}" for i in range(1,8)]
+        cutoff = date(2026,12,14)
+        def quotes(symbols, close):
+            return {s[2:]:(10,800+i) for i,s in enumerate(symbols)}
+        def signals(symbols, close):
+            return {c:dict(status="未满足") for c in symbols}
+        for month, day, prev_end in [(3,31,None),(6,30,"2026-03-31"),
+                                      (9,30,"2026-06-30"),(12,31,"2025-09-30")]:
+            end = date(2025 if month==12 else 2026,month,day)
+            def reports(t, _):
+                p = -30 if t == end else 50 if t.year==end.year-1 else 100
+                return {c:row(p, SECURITY_CODE=c, SECUCODE=c+".SZ") for c in codes}
+            def data(t, _, base):
+                return {c:(cumulative(110,-2,3,sales_pct=10) if t == end else
+                           cumulative(100,-10,-5) if t.month == end.month else cumulative(50,0,0))
+                        for c in codes}
+            with patch.object(d,"statements",reports),patch.object(d,"quotes",quotes), \
+                    patch.object(d,"dividends",return_value=({},set())), \
+                    patch.object(d,"recovery_data",data),patch.object(d,"price_signals",signals):
+                r = d.scan(2025,end,cutoff,cutoff,12,tracked=codes[:1],reported=codes[:2],
+                           retired=codes[2:3],include=codes[:3])
+            recovery = r["turnaround"]
+            self.assertEqual(recovery["history_years"],list(range(end.year-4,end.year-1)))
+            self.assertEqual(recovery["preceding"],prev_end)
+            self.assertEqual(recovery["selected"], codes[3:5])  # 同行业最多两家
+            self.assertEqual(recovery["tracked"], codes[:1])
+            self.assertEqual(recovery["revisit"],codes[1:3])
+            self.assertEqual(recovery["trend"][codes[3]]["status"],"未满足")
+            self.assertNotIn("trend",recovery["cases"][codes[3]])
+            self.assertEqual(recovery["outside_routes"],len(codes))
+            self.assertFalse(r["matched"])
+            self.assertEqual(r["focus"][codes[0]]["turnaround"],"三项改善")
+            self.assertEqual([x["code"] for x in r["shortlist"]],codes[3:5])
+            self.assertIn(codes[3],r["profiles"])
+
+    def test_separate_financials_and_no_duplicate(self):
+        codes = ("600001","600002","600003")
+        table = {c:row(70,SECURITY_CODE=c,SECUCODE=c+".SH",PUBLISHNAME=s)
+                 for c,s in zip(codes,("银行","食品","保险"))}
+        profiles = {c:dict(cap_yi=10,routes=[]) for c in codes}
+        summary = dict(shortlist=[dict(code=codes[1],route="指数补查")],focus={c:{} for c in codes})
+        prior = {c:cumulative(100,10,2) for c in codes}
+        current = {c:cumulative(110,11,3,sales_pct=10) for c in codes}
+        with patch.object(d,"recovery_data",side_effect=[prior,current]), \
+                patch.object(d,"price_signals",return_value={c:dict(status="走强") for c in codes}):
+            z = d.turnaround_screen(date(2026,3,31),None,None,12,[{c:row() for c in codes}]*4+[table],
+                                    table,table,profiles,summary,set(),set())
+        self.assertEqual(z["counts"]["行业另核"],2)
+        self.assertEqual(z["overlap"],["600002"])
+        self.assertFalse(z["selected"])
+        self.assertEqual(len(summary["shortlist"]),1)
 
 if __name__ == "__main__":
     unittest.main()
