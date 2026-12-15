@@ -1,4 +1,5 @@
 import json
+import subprocess
 import unittest
 from datetime import date, timedelta
 from tempfile import TemporaryDirectory
@@ -292,7 +293,7 @@ class Turnaround(unittest.TestCase):
         cutoff = date(2026,12,14)
         def quotes(symbols, close):
             return {s[2:]:(10,800+i) for i,s in enumerate(symbols)}
-        def signals(symbols, close):
+        def signals(symbols, close, events, spot):
             return {c:dict(status="未满足") for c in symbols}
         for month, day, prev_end in [(3,31,None),(6,30,"2026-03-31"),
                                       (9,30,"2026-06-30"),(12,31,"2025-09-30")]:
@@ -312,7 +313,10 @@ class Turnaround(unittest.TestCase):
             recovery = r["turnaround"]
             self.assertEqual(recovery["history_years"],list(range(end.year-4,end.year-1)))
             self.assertEqual(recovery["preceding"],prev_end)
-            self.assertEqual(recovery["selected"], codes[3:5])  # 同行业最多两家
+            self.assertEqual(recovery["ranked"], codes)  # 减亏仍可跟踪，不能冒充持续盈利。
+            self.assertEqual(set(recovery["trend"]), set(codes))
+            self.assertFalse(recovery["selected"])
+            self.assertFalse(recovery["two_quarters"])
             self.assertEqual(recovery["tracked"], codes[:1])
             self.assertEqual(recovery["revisit"],codes[1:3])
             self.assertEqual(recovery["trend"][codes[3]]["status"],"未满足")
@@ -320,8 +324,8 @@ class Turnaround(unittest.TestCase):
             self.assertEqual(recovery["outside_routes"],len(codes))
             self.assertFalse(r["matched"])
             self.assertEqual(r["focus"][codes[0]]["turnaround"],"三项改善")
-            self.assertEqual([x["code"] for x in r["shortlist"]],codes[3:5])
-            self.assertIn(codes[3],r["profiles"])
+            self.assertFalse(r["shortlist"])
+            self.assertIn(codes[3],recovery["cases"])
 
     def test_separate_financials_and_no_duplicate(self):
         codes = ("600001","600002","600003")
@@ -331,14 +335,132 @@ class Turnaround(unittest.TestCase):
         summary = dict(shortlist=[dict(code=codes[1],route="指数补查")],focus={c:{} for c in codes})
         prior = {c:cumulative(100,10,2) for c in codes}
         current = {c:cumulative(110,11,3,sales_pct=10) for c in codes}
-        with patch.object(d,"recovery_data",side_effect=[prior,current]), \
+        # Q1 本季，上一季各用对应全年减前三季。
+        ytd = {c:cumulative(60,7,1) for c in codes}
+        with patch.object(d,"statements",return_value={}), \
+                patch.object(d,"recovery_data",side_effect=[prior,current,prior,current,ytd,ytd]), \
                 patch.object(d,"price_signals",return_value={c:dict(status="走强") for c in codes}):
             z = d.turnaround_screen(date(2026,3,31),None,None,12,[{c:row() for c in codes}]*4+[table],
                                     table,table,profiles,summary,set(),set())
         self.assertEqual(z["counts"]["行业另核"],2)
+        self.assertEqual(z["aligned"],["600002"])
+        self.assertEqual(z["cases"]["600002"]["previous_quarter_yuan"],
+                         {"sales":[40,50], "core":[3,4], "cash":[1,2]})
         self.assertEqual(z["overlap"],["600002"])
         self.assertFalse(z["selected"])
         self.assertEqual(len(summary["shortlist"]),1)
+
+    def test_post_event_prices_no_pre_announcement_move(self):
+        end = date(2026, 12, 14)
+        days = [end - timedelta(days=i) for i in reversed(range(61))]
+        p = [100]*42 + [130]*18 + [110]
+        ref = [100]*61
+        def check(known, spot=110):
+            with patch.object(d,"adjusted_closes",side_effect=[(days,ref),(days,p)]):
+                return d.price_signals({"a":"sza"},end,{"a":str(known)},{"a":spot})["a"]
+        result = check(days[41])
+        self.assertEqual(result["status"], "走强")
+        self.assertEqual(result["post"]["start"],str(days[42]))
+        self.assertEqual(result["post"]["status"], "未满足")
+        self.assertAlmostEqual(result["post"]["stock_pct"],100*(110/130-1))
+        self.assertIn("待核",check(days[0]-timedelta(days=1))["post"]["status"])
+        self.assertIn("不足",check(end)["post"]["status"])
+        self.assertIn("待核",check(days[41],109)["status"])
+        self.assertEqual(check(days[30])["post"]["status"],"走强")
+
+    def test_all_names_before_limit_and_missing_comparatives(self):
+        codes = ["60000"+str(i) for i in range(1,10)]
+        now = {c: row(70,SECURITY_CODE=c,SECUCODE=c+".SH") for c in codes}
+        pool = {c:dict(routes=[],ttm_pe=10+i) for i,c in enumerate(codes)}
+        prev = {c:cumulative(200,50,30) for c in codes}
+        curr = {c:cumulative(240,70,50,sales_pct=20) for c in codes}
+        q1 = {c:cumulative(100,20,10) for c in codes}
+        q1now = {c:cumulative(115,25,15,sales_pct=15) for c in codes}
+        base = {c:cumulative(40,5,4) for c in codes}
+        new_base = {c:dict(base[c]) for c in codes}
+        new_base[codes[0]]["core"] = 27
+        new_base[codes[1]]["cash"] = None
+        sig = {c:dict(status="走强",post={"status":"未满足"}) for c in codes}
+        sig[codes[-1]]["post"]["status"] = "走强"
+        sig[codes[2]] = dict(status="个股行情待核")
+        case = dict(shortlist=[],focus={})
+        with patch.object(d,"statements",return_value={}), \
+                patch.object(d,"recovery_data",side_effect=[prev,curr,q1,q1now,base,new_base]), \
+                patch.object(d,"price_signals",return_value=sig) as p:
+            z=d.turnaround_screen(date(2026,9,30),None,None,12,[{c:row()for c in codes}]*4+[now],
+                                  now,now,pool,case,{codes[3]},set())
+        self.assertEqual(set(p.call_args.args[0]),set(codes))
+        self.assertEqual(z["post_confirmed"],[codes[-1]])
+        self.assertIn(codes[3],z["aligned"])
+        self.assertIn(codes[2],z["two_quarters"])
+        self.assertNotIn(codes[2],z["aligned"])
+        self.assertEqual(z["selected"],[codes[-1],codes[4]])
+        self.assertFalse(z["cases"][codes[0]]["two_quarters"])
+        self.assertIsNone(z["cases"][codes[1]]["two_quarters"])
+        self.assertEqual(z["coverage"]["previous_unknown"],1)
+
+    def test_pressure_retained_without_price_or_comparable_period(self):
+        codes=["000001","000002","000003"]
+        raw={c:row(70,SECURITY_CODE=c) for c in codes}
+        pool={c:dict(routes=[]) for c in codes[1:]}
+        old={c:cumulative(100,10,1) for c in codes}
+        new={c:cumulative(110,15,2,sales_pct=10) for c in (codes[0],codes[2])}
+        first={c:cumulative(50,4,.5) for c in codes}
+        summary=dict(shortlist=[],focus={})
+        with patch.object(d,"statements",return_value={}), \
+                patch.object(d,"recovery_data",side_effect=[old,new,first,first]), \
+                patch.object(d,"price_signals",return_value={codes[2]:{"status":"走强"}}):
+            t=d.turnaround_screen(date(2026,6,30),None,None,12,
+                                  [{c:row() for c in codes}]*4+[raw],raw,raw,pool,summary,set(),set())
+        self.assertEqual(sum(t["counts"].values()),2)
+        self.assertEqual(set(t["pending"]),set(codes[:2]))
+        self.assertIn("无成交",t["pending"][codes[0]]["reason"])
+        self.assertIn("待核",t["pending"][codes[1]]["reason"])
+        self.assertNotIn(codes[0],t["ranked"])
+        self.assertNotIn(codes[1],t["selected"])
+        self.assertEqual(t["recent"],[codes[2]])
+
+    def test_supplement_outage_keeps_late_announcement(self):
+        c="000001"
+        raw={c:row(60)}
+        pool={c:dict(routes=[])}
+        old={c:cumulative(200,35,20)}
+        new={c:dict(cumulative(220,50,40,sales_pct=10),known_from="2026-10-29")}
+        base={c:dict(cumulative(100,10,5),known_from="2026-11-13")}
+        summary=dict(shortlist=[],focus={})
+        with patch.object(d,"statements",return_value={}), \
+                patch.object(d,"recovery_data",side_effect=[old,new,base,base,subprocess.CalledProcessError(1,"curl")]), \
+                patch.object(d,"price_signals",return_value={c:{"status":"走强"}}) as signals:
+            t=d.turnaround_screen(date(2026,9,30),None,None,12,
+                                  [{c:row()}]*4+[raw],raw,raw,pool,summary,set(),set())
+        self.assertEqual(t["ranked"],[c])
+        self.assertEqual(t["coverage"]["previous_unknown"],1)
+        self.assertFalse(t["aligned"])
+        self.assertFalse(t["recent"])
+        self.assertEqual(signals.call_args.args[2][c],"2026-11-13")
+
+    def test_standalone_without_other_routes(self):
+        end = date(2026,6,30)
+        def reports(t, _):
+            return {"000001":row(70 if t.year==2025 else 100)}
+        def data(t, _, base):
+            scale = 2 if t.month==6 else 1
+            return {"000001": (cumulative(110*scale,20*scale,3*scale,sales_pct=10)
+                              if t.year==2026 else cumulative(100*scale,10*scale,scale))}
+        with patch.object(d,"statements",reports),patch.object(d,"recovery_data",data), \
+                patch.object(d,"financials",side_effect=AssertionError), \
+                patch.object(d,"dividends",side_effect=AssertionError), \
+                patch.object(d,"quotes",return_value={"000001":(10,800)}), \
+                patch.object(d,"price_signals",return_value={"000001":dict(status="走强")}):
+            out=d.scan(2025,end,end,end,12,turnaround_only=True)
+        self.assertEqual(out["strategy"],"turnaround")
+        self.assertNotIn("coverage",out)
+        self.assertNotIn("outside_routes",out["turnaround"])
+        self.assertEqual(out["turnaround"]["aligned"],["000001"])
+        self.assertEqual(out["turnaround"]["trend"]["000001"]["close"],10)
+        self.assertNotIn("close",out["turnaround"]["cases"]["000001"])
+        with self.assertRaises(ValueError):
+            d.scan(2025,end,end,end,12,turnaround_only=True,indices=["000922"])
 
 if __name__ == "__main__":
     unittest.main()

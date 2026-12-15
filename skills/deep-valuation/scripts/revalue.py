@@ -274,13 +274,23 @@ def price(data, cfg, result, start=None, *, levels_only=False):
         return (1-tax)*div(k)+terminal*(1-s)/(1+k)**t(end)
     def irr(cost):
         lo,hi=-.95,5
+        # 短期兑现可能超出原三年模型的求根区间。极端损益不把浮点端点当作收益率。
+        if net(lo) < cost:
+            lo = -1. + 2**-53
+            if net(lo) < cost:
+                return None
+        while net(hi) > cost:
+            if hi > 1e306:
+                return None
+            hi = hi*2 + 1
         for _ in range(80):
             r=(lo+hi)/2
             if net(r)>cost:
                 lo=r
             else:
                 hi=r
-        assert isclose(net(r),cost,rel_tol=1e-9)
+        if not isclose(net(r), cost, rel_tol=1e-9):
+            return None
         return r
     prices=[net(r)/(1+b if i==0 else 1-s) for i,r in enumerate(RATES)]
     # 反推参数的搜索区间可能包含全部损失或只领一次微小股利的边界。
@@ -289,17 +299,22 @@ def price(data, cfg, result, start=None, *, levels_only=False):
         k = cfg['cost']
         return [div(k)+terminal/(1+k)**t(end), *prices]
     for i,(p,r) in enumerate(zip(prices,RATES)):
-        assert abs(irr(p*(1+b if i==0 else 1-s))-r)<1e-9
+        check = irr(p*(1+b if i==0 else 1-s))
+        if check is None or abs(check-r) >= 1e-9:
+            raise ValueError("报价未通过现金流回代")
     q=cfg['quote']
-    k=cfg['cost']
+    k=cfg.get('cost')
+    # 一年期市场可能给的报价与届时普通股的内在价值是两个量，不能相互填空。
+    anchor = result.get('owner_terminal', terminal)
+    value = div(k)+anchor/(1+k)**t(end) if anchor is not None and k is not None else None
     def need(p,r):
         return max(0,(p*(1+b)-div(r)*(1-tax))*(1+r)**t(end)/(1-s))
     def implied(r):
         return (q-div(r))*(1+r)**t(end)
-    return dict(value=div(k)+terminal/(1+k)**t(end),prices=prices,
+    return dict(value=value,prices=prices,
                 caps=[v*data['n'] for v in prices],irr=irr(q*(1+b)),hold=irr(q*(1-s)),
                 need=[[need(p,r) for r in (.18,0)] for p in (q,prices[0])],
-                implied=[implied(r) for r in (k,k-.015)],
+                implied=[implied(r) for r in (k,k-.015)] if k is not None else None,
                 hold_needed=[max(0,(q*(1-s)-div(r)*(1-tax))*(1+r)**t(end)/(1-s)) for r in (.04,.02)])
 
 
@@ -424,6 +439,9 @@ def renew(d, data, cfg):
 
 def run(d):
     cfg=json.loads((d/'valuation/reassessment.json').read_text())
+    if cfg.get("strategy") == "turnaround":
+        from turnaround import evaluate_turnaround
+        return evaluate_turnaround(cfg)
     if 'initial' in cfg:
         from initial import first_valuation
         result = first_valuation(cfg)
@@ -482,11 +500,20 @@ def run(d):
 def holding_review(d):
     """同日、同报价的归因和反证，不能据此确认退出。"""
     cfg = json.loads((d/'valuation/reassessment.json').read_text())
-    if cfg.get('pricing_paused'):
+    strategy = cfg.get("strategy")
+    if strategy == "turnaround":
+        out = run(d)
+        if out.get("pricing_paused"):
+            return dict(company=d.name, strategy=strategy, as_of=cfg["as_of"],
+                        quote_time=cfg.get("quote_time"), quote=cfg.get("quote"),
+                        end=cfg["end"], pricing_paused=True, reason=out["reason"],
+                        terminal_change=None, trials={})
+    elif cfg.get('pricing_paused'):
         return dict(company=d.name, as_of=cfg['as_of'], quote_time=cfg.get('quote_time'),
                     quote=cfg['quote'], end=cfg['initial']['end'], pricing_paused=True,
                     terminal_change=None, trials={})
-    out = run(d)
+    else:
+        out = run(d)
     q, terminal = cfg['quote'], out['terminal']
     trials = {key: out[key] for key in ('prior', 'operating', 'tail_only') if key in out}
     trials['current'] = out
@@ -495,7 +522,7 @@ def holding_review(d):
                        if k in out and out[k]['hold'] is not None})
     elif 'revision' in cfg:
         trials.update({k:out[k] for k in ('lower_cost','mature_at_cost','matched','higher_cost')})
-    elif cfg['tail']:
+    elif strategy != "turnaround" and cfg['tail']:
         trials['lower_cost'] = out['lower_cost']
         data = out['inputs']
         trials['mature_at_cost'] = price(data, cfg, evaluate(data, cfg, mature_at_cost=True))
@@ -511,10 +538,11 @@ def holding_review(d):
         return dict(hold=result['hold'], at_4=q >= ref, at_2=q >= strict)
 
     stamp = cfg.get('quote_time')
-    if not stamp and cfg.get('as_of') and (d/'valuation/inputs.json').exists():
+    if strategy != "turnaround" and not stamp and cfg.get('as_of') and (d/'valuation/inputs.json').exists():
         inputs = json.loads((d/'valuation/inputs.json').read_text())
         stamp = inputs.get('market', {}).get('time')
     return dict(company=d.name, as_of=cfg.get('as_of', TODAY), quote_time=stamp,
+                **({"strategy": strategy} if strategy == "turnaround" else {}),
                 quote=q, end=out['inputs']['end'],
                 terminal_change=[v/terminal-1 if terminal > 0 else None for v in out['hold_needed']],
                 trials={key: status(result) for key, result in trials.items()})
@@ -522,6 +550,10 @@ def holding_review(d):
 
 def summarize_holds(rows):
     """不支持某一试算时不计入该试算分母。与现行模型的比较只用配对样本。"""
+    strategies = {row.get("strategy", "long_term") for row in rows.values()}
+    if len(strategies) > 1:
+        return dict(by_strategy={s:summarize_holds({c:r for c,r in rows.items()
+                    if r.get("strategy", "long_term") == s}) for s in sorted(strategies)})
     dates = sorted({r.get('as_of', TODAY) for r in rows.values()})
     if len(dates) > 1:
         return dict(as_of=None, by_date={

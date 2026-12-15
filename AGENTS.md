@@ -51,6 +51,7 @@
 | `reports/<代码>-<中文公司名>/` | 一家公司的主报告 `README.md`，及 `evidence/`、`valuation/` 附录 |
 | `skills/value-investing/` | 价值投资技能；入口为 `SKILL.md`，量化原则放在 `references/` |
 | `skills/deep-valuation/` | 深估过程技能；入口为 `SKILL.md`，产出结构放在 `references/` |
+| `skills/turnaround/` | 独立的困境反转策略，按经营事件挖掘、估值、验证和退出 |
 | `skills/valuation-review/` | 估值审查技能；入口为 `SKILL.md`，复用现有理念与量化规则 |
 | `skills/update-reports/` | 跟踪新增披露，检验并更新已有公司报告 |
 | `skills/update-readme/` | 将公司主报告中的现行结论同步到首页研究表 |
@@ -89,6 +90,8 @@ reports/<代码>-<中文公司名>/
 ## 按任务选择技能
 
 开展深估使用 [深估过程技能](skills/deep-valuation/SKILL.md)，理念依据 [价值投资技能](skills/value-investing/SKILL.md)，涉及定价与回报时读取其 [量化原则](skills/value-investing/references/quantitative-principles.md)。规则在技能内维护，此处不复制公式或参数。
+
+挖掘、深估或跟踪困境反转时读[困境反转策略](skills/turnaround/SKILL.md)。完整挖掘并行检查长期与反转入口，按企业去重并保留全部信号。接续反转候选深估时传递策略和原期限，沿用通用取证和独立复核。已有报告不因筛选命中或技能变更自动切换。
 
 审查已有研究与估值时使用 [估值审查技能](skills/valuation-review/SKILL.md)，核实证据、市场分歧与模型影响；不因新增技能自动修改既有报告。
 
