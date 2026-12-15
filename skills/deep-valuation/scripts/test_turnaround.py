@@ -79,6 +79,45 @@ class TestTurnaround(unittest.TestCase):
         self.assertAlmostEqual(need["target"]["required_equity_yi"],out["need"][0][0]*10)
         self.assertAlmostEqual(need["market"]["required_earnings_yi"],(out["implied"][0]*10-2)/14)
 
+    def test_screen_can_solve_the_multiple_without_assuming_one(self):
+        cfg = sample()
+        p = cfg["paths"][0]
+        del p["pe"]
+        result = screen_gap(cfg)["gaps"]
+        gap = result[0]["target"]
+        self.assertAlmostEqual(gap["required_pe"], (gap["required_equity_yi"]-2)/12)
+        self.assertNotIn("headroom_yi", gap)
+        self.assertNotIn("required_earnings_yi", gap)
+        self.assertLess(result[0]["market"]["required_pe"], gap["required_pe"])
+        self.assertNotIn("required_pe",result[2]["target"])
+        with self.assertRaises(ValueError):
+            evaluate_turnaround(cfg)
+        p["pe"] = gap["required_pe"]
+        fixed = screen_gap(cfg)["gaps"][0]["target"]
+        self.assertAlmostEqual(fixed["headroom_yi"],0.)
+        self.assertAlmostEqual(fixed["required_earnings_yi"],12.)
+        self.assertLess(screen_gap(dict(cfg,quote=11))["gaps"][0]["target"]["headroom_yi"],0.)
+        p["shares_yi"] *= 1.1
+        self.assertGreater(screen_gap(cfg)["gaps"][0]["target"]["required_pe"],p["pe"])
+
+    def test_price_linked_multiple_cancels_the_entry_price(self):
+        cfg=sample()
+        p=cfg["paths"][0]
+        p.update(extra_yi=0,dividends=[])
+        growth, required = [], []
+        for quote in (8.,16.):
+            p["pe"] = quote*cfg["shares_yi"]/10
+            gap=screen_gap(dict(cfg,quote=quote))["gaps"][0]["target"]
+            growth.append(gap["required_earnings_yi"])
+            required.append(gap["required_pe"])
+        self.assertAlmostEqual(growth[0],growth[1])
+        self.assertAlmostEqual(required[0]*2,required[1])
+        for changes in (dict(extra_yi=None), dict(pe=None), dict(earnings_yi=0)):
+            with self.assertRaises(ValueError):
+                screen_gap(dict(cfg,paths=[dict(p,**changes)]))
+        p.update(extra_yi=2000.)
+        self.assertEqual(screen_gap(cfg)["gaps"][0]["target"]["required_pe"],0.)
+
     def test_date_lock_and_failure(self):
         for changes in (dict(as_of="2027-04-30"),dict(as_of="2027-12-14"),
                         dict(grade="D"),dict(pricing_paused=True),

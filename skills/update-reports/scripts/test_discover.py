@@ -244,6 +244,21 @@ class Turnaround(unittest.TestCase):
             for current, pre in ((wrong,[]), (pair,wrong), (pair,[None,pair[1]])):
                 self.assertIn("待核",d.recovery_signal(100,50,current,pre)["stage"])
 
+    def test_incomplete_cash_preserves_only_verified_profit_pressure(self):
+        prior = [cumulative(100, 10, 4), cumulative(110, 7, None, sales_pct=10)]
+        current = [cumulative(150, 12, 5), cumulative(180, 13, 9, sales_pct=20)]
+        pending = d.recovery_signal(100, 95, current, prior)
+        self.assertEqual(pending["stage"], "同期缺项或口径待核")
+        self.assertTrue(pending["pressure"])
+        self.assertEqual(pending["preceding_core_yuan"], [10, 7])
+        self.assertNotIn("quarter_yuan", pending)
+        first = d.recovery_signal(100, 95, prior, [])
+        self.assertEqual(first["ytd_core_yuan"], [10, 7])
+        self.assertFalse(first["pressure"])
+        prior[1].update(sales_pct=1)
+        self.assertFalse(d.recovery_signal(100, 95, current, prior)["pressure"])
+        self.assertNotIn("ytd_core_yuan", d.recovery_signal(100, 95, prior, []))
+
     def test_disclosure_versions(self):
         end, cutoff = date(2026,9,30), date(2026,12,14)
         base = {"000001":row(TOTAL_OPERATE_INCOME=250, YSTZ=10)}
@@ -366,7 +381,51 @@ class Turnaround(unittest.TestCase):
         self.assertIn("待核",check(days[0]-timedelta(days=1))["post"]["status"])
         self.assertIn("不足",check(end)["post"]["status"])
         self.assertIn("待核",check(days[41],109)["status"])
+        self.assertIn("待核",check(days[41],109.99)["status"])
+        self.assertEqual(check(days[41],110+1e-12)["status"],"走强")
         self.assertEqual(check(days[30])["post"]["status"],"走强")
+
+    def test_disclosure_can_precede_rolling_window(self):
+        end = date(2026,12,14)
+        days = [end-timedelta(days=i) for i in reversed(range(100))]
+        etf = [90]*39+[100]*61
+        prices = [60]*39+[100]*60+[96]
+        events = {"a":str(days[0]),"b":str(days[-5])}
+        with patch.object(d,"adjusted_closes",side_effect=[
+                (days,etf),(days,prices),(days[-61:],prices[-61:])]) as fetch:
+            a,b = d.price_signals({"a":"sza","b":"szb"},end,events).values()
+        self.assertEqual(fetch.call_args_list[0].args[-1],100)
+        self.assertEqual(fetch.call_args_list[1].args[-1],100)
+        self.assertEqual(len(fetch.call_args_list[2].args),2)
+        self.assertEqual(a["start"], str(days[-61]))
+        self.assertAlmostEqual(a["stock_60_pct"],-4.)
+        self.assertEqual(a["etf_60_pct"],0.)
+        self.assertEqual(a["status"],"未满足")
+        self.assertEqual(a["post"]["status"],"走强")
+        self.assertEqual(a["post"]["sessions"],98)
+        self.assertAlmostEqual(a["post"]["stock_pct"],60.)
+        self.assertEqual(b["post"]["status"],"未满足")
+
+        # 披露至滚动起点之间有停牌，或长序列不可得，均不能冒充未走强。
+        for series in ([(days[:3]+days[4:],prices[:3]+prices[4:])],
+                       [ValueError("无长序列"),(days[-61:],prices[-61:])]):
+            with patch.object(d,"adjusted_closes",side_effect=[(days,etf)]+series):
+                result=d.price_signals({"a":"sza"},end,events)["a"]
+            self.assertEqual(result["status"],"未满足")
+            self.assertIn("待核", result["post"]["status"])
+
+    def test_missing_first_benchmark_day_cannot_shift_entry(self):
+        end = date(2026,12,14)
+        days = [end-timedelta(days=i) for i in reversed(range(90))]
+        prices = [10,8,12]+[10]*87
+        short = days[:1]+days[2:]
+        with patch.object(d,"adjusted_closes",side_effect=[(short,[10]*89),(days,prices)]):
+            a=d.price_signals({"a":"sza"},end,{"a":str(days[0])})["a"]
+        self.assertEqual(a["status"],"未满足")
+        self.assertIn("待核", a["post"]["status"])
+        normal = d.after_disclosure(days,[10]*90,days,prices,str(days[0]))
+        self.assertAlmostEqual(normal["stock_pct"],25.)
+        self.assertEqual(normal["status"],"走强")
 
     def test_all_names_before_limit_and_missing_comparatives(self):
         codes = ["60000"+str(i) for i in range(1,10)]
@@ -394,10 +453,75 @@ class Turnaround(unittest.TestCase):
         self.assertIn(codes[3],z["aligned"])
         self.assertIn(codes[2],z["two_quarters"])
         self.assertNotIn(codes[2],z["aligned"])
-        self.assertEqual(z["selected"],[codes[-1],codes[4]])
+        self.assertFalse(z["selected"])  # 已走强和缺行情都不能占用新一轮名额。
+        self.assertIn(codes[2],z["price_groups"]["unknown"]["two_quarters"])
+        self.assertIn(codes[-1],z["price_groups"]["both"]["two_quarters"])
         self.assertFalse(z["cases"][codes[0]]["two_quarters"])
+        self.assertEqual(z["cases"][codes[0]]["newly_improved"],["core"])
+        self.assertEqual(z["cases"][codes[0]]["ytd_yuan"]["cash"],[30,50])
+        self.assertEqual(z["cases"][codes[-1]]["newly_improved"],[])
+        self.assertIsNone(z["cases"][codes[1]]["newly_improved"])
         self.assertIsNone(z["cases"][codes[1]]["two_quarters"])
         self.assertEqual(z["coverage"]["previous_unknown"],1)
+
+    def test_early_and_sustained_before_strength(self):
+        # 早期与持续交替取样，已跟踪项不挤占名额。即使跌幅更大也不能越过更好的经营信号。
+        codes = [str(i) for i in range(12)]
+        cases = {c: dict(stage="三项改善", two_quarters=bool(i%2), industry=str(i//2),
+                         newly_improved=[] if i%2 else ["sales"],
+                         core_margin_change_pp=.5, quarter_yuan=dict(sales=[10,15], core=[1,2], cash=[1,2]))
+                 for i,c in enumerate(codes)}
+        signals = {c: dict(comparable_pe=10+i, status="未满足", post=dict(status="未满足"))
+                   for i,c in enumerate(codes)}
+        cases["0"]["core_margin_change_pp"] = -1.
+        signals["0"]["stock_60_pct"] = -90.
+        signals["11"]["comparable_pe"] = None
+        ranked, groups, new = d.recovery_queues(codes[::-1],cases,signals,{"1","2"})
+        self.assertEqual(len(ranked),len(set(ranked)))
+        self.assertEqual(set(ranked),set(codes))
+        self.assertEqual(set(groups["quiet"]["recent"]),set(codes[::2]))
+        self.assertEqual(set(groups["quiet"]["two_quarters"]),set(codes[1::2]))
+        self.assertEqual(new,["4","3","6","5","8","7"])
+        self.assertIn("11",groups["quiet"]["two_quarters"])
+        cases["4"]["newly_improved"] = ["cash"]
+        later = d.recovery_queues(codes,cases,signals,{"1","2"})[1]["quiet"]["recent"]
+        self.assertEqual(later[-1],"4")
+        cases["4"]["newly_improved"] = ["cash","core"]
+        for row in cases.values():
+            row["industry"] = "同一行业"
+        self.assertEqual(d.recovery_queues(codes,cases,signals,{"1","2"})[2],["4","3"])
+
+    def test_no_trend_shortcut_or_filling_slots(self):
+        codes = list("abcdefghij")
+        cases = {c: dict(stage="三项改善", two_quarters=False, industry=c, core_margin_change_pp=0,
+                         newly_improved=["core"],
+                         quarter_yuan=dict(sales=[1,2], core=[1,2], cash=[1,2])) for c in codes}
+        signals = {c: dict(comparable_pe=9, status="未满足", post=dict(status="未满足")) for c in codes}
+        signals["b"]["post"]["status"] = "走强"
+        signals["c"]["status"] = "走强"
+        signals["d"].update(status="走强", post=dict(status="走强"))
+        signals["e"]["status"] = "个股行情待核"
+        signals["f"]["post"]["status"] = "披露后不足两个收盘"
+        del signals["g"]["post"]
+        cases["h"]["two_quarters"] = None
+        cases["i"]["quarter_yuan"]["core"] = [-3,-1]
+        cases["j"]["quarter_yuan"]["cash"] = [3,2]
+        ranked, groups, new = d.recovery_queues(codes,cases,signals,set())
+        self.assertEqual([g["recent"] for g in groups.values()],
+                         [["a"],["b"],["c"],["d"],list("efg")])
+        self.assertEqual(set(ranked),set(codes))
+        self.assertEqual(new,["a"])
+        self.assertFalse(d.recovery_queues(codes,cases,signals,{"a"})[2])
+
+    def test_industry_rotation_does_not_hide_operating_change(self):
+        codes = list("abcd")
+        cases = {c:dict(stage="三项改善", industry="甲" if c in "ab" else c,
+                        two_quarters=False, core_margin_change_pp=0,
+                        newly_improved=["sales"] if c in "ab" else ["cash"],
+                        quarter_yuan=dict(sales=[1,2], core=[1,2], cash=[1,2])) for c in codes}
+        signals = {c:dict(comparable_pe=10, status="未满足",post=dict(status="未满足")) for c in codes}
+        _, _, selected = d.recovery_queues(codes,cases,signals,set())
+        self.assertEqual(selected, codes)
 
     def test_pressure_retained_without_price_or_comparable_period(self):
         codes=["000001","000002","000003"]

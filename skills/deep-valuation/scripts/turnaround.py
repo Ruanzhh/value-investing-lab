@@ -22,7 +22,7 @@ def dated(record, key):
     return date.fromisoformat(raw)
 
 
-def path_cash(path, start, end):
+def path_cash(path, start, end, *, screen=False):
     """先在路径内除以该路径的期末股本，再按原股东每股加权。"""
     shares = number(path, "shares_yi", positive=True)
     if "exit_yi" in path:
@@ -31,8 +31,10 @@ def path_cash(path, start, end):
         equity = number(path, "exit_yi")
     else:
         earnings = number(path, "earnings_yi", positive=True)
-        equity = earnings * number(path, "pe", positive=True) + number(path, "extra_yi")
-    if not isfinite(equity):
+        extra = number(path, "extra_yi")
+        # 初筛可只问现价要求几倍，不能用今天的股价反过来给退出金额定锚。
+        equity = None if screen and "pe" not in path else earnings * number(path, "pe", positive=True) + extra
+    if equity is not None and not isfinite(equity):
         raise ValueError("期末股权金额越界")
     pay = {}
     if not isinstance(path.get("dividends"), list):
@@ -42,7 +44,7 @@ def path_cash(path, start, end):
             raise ValueError("分配须在计价日之后且不晚于原终点")
         pay[day] = pay.get(day, 0.) + number({"amount":amount}, "amount")
     owner = number(path, "owner_yi") if path.get("owner_yi") is not None else None
-    return dict(pay=pay, terminal=equity/shares, owner_yi=owner,
+    return dict(pay=pay, terminal=equity/shares if equity is not None else None, owner_yi=owner,
                 owner_terminal=owner/shares if owner is not None else None)
 
 
@@ -91,17 +93,21 @@ def screen_gap(cfg):
     for p in rows:
         if not isinstance(p, dict) or not isinstance(p.get("state"),str) or not p["state"].strip():
             raise ValueError("标明待核假设")
-        case = path_cash(p, start, end)
+        case = path_cash(p, start, end, screen=True)
 
         def required(rate, buy, sell, tax):
             gross = quote*(1+buy)*(1+rate)**years
             payout = fsum(a*(1-tax)*(1+rate)**((end-date.fromisoformat(day)).days/data["days"])
                           for day,a in case["pay"].items())
             equity = max(0.,gross-payout)/(1-sell)*p["shares_yi"]
-            result = dict(required_equity_yi=equity,
-                          headroom_yi=case["terminal"]*p["shares_yi"]-equity)
-            if "pe" in p:
-                result["required_earnings_yi"] = max(0.,equity-p["extra_yi"])/p["pe"]
+            result = dict(required_equity_yi=equity)
+            if case["terminal"] is not None:
+                result["headroom_yi"] = case["terminal"]*p["shares_yi"]-equity
+            if "earnings_yi" in p:
+                operating = max(0., equity-p["extra_yi"])
+                result["required_pe"] = operating/p["earnings_yi"]
+                if "pe" in p:
+                    result["required_earnings_yi"] = operating/p["pe"]
             return result
 
         # 市场解释按独立股权回报假设，不带个人税费或个人目标。
