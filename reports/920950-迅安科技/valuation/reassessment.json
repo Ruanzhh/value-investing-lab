@@ -1,0 +1,123 @@
+{
+  "strategy": "turnaround",
+  "grade": "C",
+  "event": "pending",
+  "reviewed": true,
+  "origin": "2026-12-15",
+  "as_of": "2026-12-15",
+  "quote_time": "15:32:35",
+  "next_review": "2027-02-28",
+  "end": "2027-12-15",
+  "quote": 11.3,
+  "shares_yi": 0.7397,
+  "cost": 0.0683,
+  "buy_fee": 0.0003,
+  "sell_fee": 0.0008,
+  "dividend_tax": 0.1,
+  "paths": [
+    {
+      "state": "upside",
+      "weight": 0.0665,
+      "shares_yi": 0.7397,
+      "exit_yi": 8.0098580987,
+      "owner_yi": 9.4618280429,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.38
+        ]
+      ]
+    },
+    {
+      "state": "upside",
+      "weight": 0.1235,
+      "shares_yi": 0.7397,
+      "exit_yi": 14.0195761755,
+      "owner_yi": 9.4618280429,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.38
+        ]
+      ]
+    },
+    {
+      "state": "normal",
+      "weight": 0.198,
+      "shares_yi": 0.7397,
+      "exit_yi": 6.1686840773,
+      "owner_yi": 6.8949700871,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.35
+        ]
+      ]
+    },
+    {
+      "state": "normal",
+      "weight": 0.242,
+      "shares_yi": 0.7397,
+      "exit_yi": 9.7186610825,
+      "owner_yi": 6.8949700871,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.35
+        ]
+      ]
+    },
+    {
+      "state": "delay",
+      "weight": 0.169,
+      "shares_yi": 0.7397,
+      "exit_yi": 4.455313542,
+      "owner_yi": 4.7629091819,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.3
+        ]
+      ]
+    },
+    {
+      "state": "delay",
+      "weight": 0.091,
+      "shares_yi": 0.7397,
+      "exit_yi": 5.9430568233,
+      "owner_yi": 4.7629091819,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.3
+        ]
+      ]
+    },
+    {
+      "state": "failure",
+      "weight": 0.088,
+      "shares_yi": 0.7397,
+      "exit_yi": 1.881861369,
+      "owner_yi": 1.643747171,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.2
+        ]
+      ]
+    },
+    {
+      "state": "failure",
+      "weight": 0.022,
+      "shares_yi": 0.7397,
+      "exit_yi": 2.0181916249,
+      "owner_yi": 1.643747171,
+      "dividends": [
+        [
+          "2027-05-31",
+          0.2
+        ]
+      ]
+    }
+  ]
+}
