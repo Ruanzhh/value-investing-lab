@@ -291,6 +291,54 @@ class Turnaround(unittest.TestCase):
         with patch.object(d,"get",return_value="{}"):
             self.assertEqual(d.price_signals({"000001":"sz000001"},close)["000001"]["status"],"基准行情待核")
 
+    def test_beijing_dividend_and_asof(self):
+        # 除息前 28.03 元，每股分红 0.10 元。同一日开始用新因子。
+        close = date(2026,11,6)
+        days = [str(close - timedelta(days=i)) for i in range(61,-2,-1)]
+        bars = [dict(day=day,close=28.03 if day < str(close) else 26.50,volume=10) for day in days]
+        factors = [dict(d=days[-1],f=1),dict(d=str(close),f=1.2),
+                   dict(d=days[0],f=1.2*28.03/27.93)]
+        data = b'var bj920779qfq=' + json.dumps(dict(total=3,data=factors)).encode() + b'\n/* ... */'
+        for primary in ({"day":[]},{"qfqday":[]},None):
+            first = (json.dumps({"data":{"bj920779":primary}}) if primary is not None
+                     else subprocess.CalledProcessError(22,"curl"))
+            with patch.object(d,"get",side_effect=[first,json.dumps(bars),data]):
+                dates, prices = d.adjusted_closes("bj920779", close)
+                self.assertEqual(len(dates),61)
+                self.assertEqual(dates[-1],close)
+                self.assertAlmostEqual(prices[-2],27.93)
+                self.assertAlmostEqual(prices[-1],26.50)
+
+    def test_beijing_gaps_remain_unknown(self):
+        close = date(2026,12,15)
+        days = [str(close-timedelta(days=i)) for i in range(60,-1,-1)]
+        etf = json.dumps({"data":{"sh510300":{"qfqday":[[s,0,10,0,0,1] for s in days]}}})
+        bars = [dict(day=day,close=10,volume=1) for day in days]
+        def lookup(raw=bars, factors=None, spot=10, total=None, name="bj920950"):
+            if factors is None:
+                factors = [dict(d=days[0],f=1)]
+            doc = dict(total=len(factors) if total is None else total,data=factors)
+            js = ("var "+name+"qfq="+json.dumps(doc)).encode()
+            with patch.object(d,"get",side_effect=[etf,"{}",json.dumps(raw),js]):
+                return d.price_signals({"x":"bj920950"},close,{"x":days[8]},{"x":spot})["x"]
+        self.assertEqual(lookup()["post"]["status"],"未满足")
+        failures = [lookup(raw=bars[1:]),lookup(spot=10.01),lookup(total=2),
+                    lookup(raw=[dict(bars[0],volume=0)]+bars[1:]),lookup(name="bj920779"),
+                    lookup(raw=[dict(bars[0],day="2025-12-15")]+bars[1:])]
+        for factors in ([],[dict(d=days[1],f=1)],[dict(d=days[0],f=0)],
+                        [dict(d=days[0],f=1),dict(d=days[0],f=1.2)],
+                        [dict(d=days[2],f=1),dict(d=days[0],f="NaN")]):
+            failures.append(lookup(factors=factors))
+        for result in failures:
+            self.assertEqual(result,{"status":"个股行情待核"})
+
+    def test_bad_existing_series_is_not_replaced(self):
+        primary = json.dumps({"data":{"bj920950":{"qfqday":[["2026-12-14",0,10,0,0,1]]}}})
+        with patch.object(d,"get",return_value=primary) as get:
+            with self.assertRaises(ValueError):
+                d.adjusted_closes("bj920950",date(2026,12,15))
+            get.assert_called_once()
+
     def test_strong_long_window_does_not_override_recent_fall_or_stale_quote(self):
         days = list(range(61))
         prices = [100]*40 + [130]*20 + [115]

@@ -503,12 +503,49 @@ def recovery_signal(baseline, last, current, preceding):
                 quarter_yuan=quarter)
 
 
+def beijing_closes(symbol, close, count):
+    """北交所缺前复权日线时，用新浪原始收盘和除权日因子还原至报价日。"""
+    url = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+           f"CN_MarketData.getKLineData?symbol={symbol}&scale=240&ma=no&datalen={max(80, count)}")
+    bars = json.loads(get(url))
+    rows = [(date.fromisoformat(b["day"]), b) for b in bars]
+    rows = [(day, b) for day, b in rows if day <= close][-count:]
+    url = f"https://finance.sina.com.cn/realstock/company/{symbol}/qfq.js"
+    # 只解析首行指定代码的 JSON，不执行脚本。
+    name, _, data = get(url).splitlines()[0].decode("ascii").partition("=")
+    if name != f"var {symbol}qfq":
+        raise ValueError("复权因子代码不符")
+    doc = json.loads(data.rstrip(";"))
+    factors = [(date.fromisoformat(r["d"]), float(r["f"])) for r in doc["data"]]
+    if (not factors or doc["total"] != len(factors) or factors[0][1] != 1
+            or any(a[0] <= b[0] for a, b in zip(factors, factors[1:]))
+            or not all(math.isfinite(f) and f > 0 for _, f in factors)):
+        raise ValueError("复权因子缺失或顺序异常")
+
+    def factor(day):
+        for start, value in factors:
+            if start <= day:
+                return value
+        raise ValueError("复权因子未覆盖交易日")
+
+    end = factor(close)
+    return [(day, float(b["close"]) * end / factor(day), float(b["volume"])) for day, b in rows]
+
+
 def adjusted_closes(symbol, close, count=61):
     url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={symbol},day,,{close},{count},qfq"
-    bars = json.loads(get(url))["data"][symbol]["qfqday"]
-    days = [date.fromisoformat(r[0]) for r in bars]
-    prices = [float(r[2]) for r in bars]
-    volumes = [float(r[5]) for r in bars]
+    beijing = re.fullmatch(r"bj[0-9]{6}", symbol)
+    try:
+        bars = json.loads(get(url))["data"][symbol]["qfqday"]
+    except (KeyError, subprocess.CalledProcessError):
+        if not beijing:
+            raise
+        bars = []
+    if beijing and bars in (None, []):
+        rows = beijing_closes(symbol, close, count)
+    else:
+        rows = [(date.fromisoformat(r[0]), float(r[2]), float(r[5])) for r in bars]
+    days, prices, volumes = map(list, zip(*rows))
     if (not 61 <= len(days) <= count or days[-1] != close or sorted(set(days)) != days
             or not all(math.isfinite(p) and p > 0 for p in prices + volumes)):
         raise ValueError("前复权行情日期或收盘不完整")
