@@ -2,6 +2,14 @@
 
 ## 未发布
 
+### 2026-12-15 停用困境反转策略，集中研究优秀企业
+
+只保留长期价值研究。日常挖掘从七类企业出发，用人工智能主题和红利指数补漏，先验证竞争优势、再投入的回报和每股现金，再检验价格保护。撤下经营好转但股价未走强的专项筛选，移除独立一年期估值、交易条件及组合对照。暂时受挫的优秀企业仍可按相同长期标准深估。
+
+[神火股份](reports/000933-神火股份/README.md)、[华阳股份](reports/600348-华阳股份/README.md)、[杭氧股份](reports/002430-杭氧股份/README.md)、[迅安科技](reports/920950-迅安科技/README.md)仅保留历史证据、冻结预测和原模型复算。停止验证日跟踪，不再进入现行表、持有复核和组合替代名单。首次纳入长期研究须重新深估并独立复核。12 月 14 日由旧筛选发现的六家使用三年模型，保留其经营核查与原有结论，撤下趋势标签。
+
+现行长期报告 29 家，研究池仍为核心 13 家、观察 5 家。此次未刷新行情、重估或改变长期公司评级。下文旧策略相关记录仅表述当时的做法，详见[停用前版本](https://github.com/Ruanzhh/value-investing-lab/tree/1fa94fd5a9972898d29ec60007b79a1ea93647ee)。
+
 <a id="gas-safety-dec15"></a>
 ### 2026-12-15 一年反转研究新增杭氧股份和迅安科技
 
@@ -12,7 +20,7 @@
 <a id="recovery-coverage-dec15"></a>
 ### 2026-12-15 补查反转筛选中缺失的北交所行情
 
-[上轮](#recovery-before-trend) 150 家有单季改善的企业中，19 家缺少前复权日线，均为北交所股票。原来 64 家符合三项改善且前季可比，其中 5 家因缺行情排在待核组。现在[按代码补查日线与复权因子](skills/update-reports/SKILL.md#经营与行情分开取证)。核对[武汉蓝电分派公告](https://static.cninfo.com.cn/finalpage/2026-10-30/1225650131.PDF#page=1)，11 月 5 日收盘 28.03 元，次日每股除息 0.10 元，[原始收盘](https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=bj920779&scale=240&ma=no&datalen=80)与[因子](https://finance.sina.com.cn/realstock/company/bj920779/qfq.js)还原的前一日复权价为 27.93 元。
+[上轮](#recovery-before-trend) 150 家有单季改善的企业中，19 家缺少前复权日线，均为北交所股票。原来 64 家符合三项改善且前季可比，其中 5 家因缺行情排在待核组。现在[按代码补查日线与复权因子](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/update-reports/SKILL.md#经营与行情分开取证)。核对[武汉蓝电分派公告](https://static.cninfo.com.cn/finalpage/2026-10-30/1225650131.PDF#page=1)，11 月 5 日收盘 28.03 元，次日每股除息 0.10 元，[原始收盘](https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=bj920779&scale=240&ma=no&datalen=80)与[因子](https://finance.sina.com.cn/realstock/company/bj920779/qfq.js)还原的前一日复权价为 27.93 元。
 
 | 固定三季报样本 | 仅本季满足且两段未强 | 连续两季满足且两段未强 | 其余至少一段走强 | 行情待核 |
 | --- | ---: | ---: | ---: | ---: |
@@ -41,7 +49,7 @@
 <a id="recovery-before-trend"></a>
 ### 2026-12-15 优先核查经营恢复、股价尚未走强的企业
 
-[反转策略](skills/turnaround/SKILL.md)原先只从已经走强的企业抽样，经营先改善的公司即使有价格空间也排不到前面。现在先查[两段行情都未走强](skills/update-reports/SKILL.md#脚本只决定查谁)的企业，单季与连续两季交替核实。已走强者继续对照。初筛不改变现有 29 篇研究、研究池或买点。
+[反转策略](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/turnaround/SKILL.md)原先只从已经走强的企业抽样，经营先改善的公司即使有价格空间也排不到前面。现在先查[两段行情都未走强](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/update-reports/SKILL.md#脚本只决定查谁)的企业，单季与连续两季交替核实。已走强者继续对照。初筛不改变现有 29 篇研究、研究池或买点。
 
 **固定上轮样本。** 沿用 [12 月 14 日收盘与三季报](#turnaround-dec15)。5,381 家有效报价中 150 家出现单季改善。下表只列前一季可比，且本季收入、扣非归母和经营净现金均同比增加、后两项为正的 64 家。其余 86 家保留减亏或部分改善线索。两个观察窗口有重叠，未过走强条件也可能有过上涨。
 
@@ -52,7 +60,7 @@
 
 - 47 家滚动未走强，其中 6 家披露后已走强。优先查另外 41 家。28 家仅三季度满足条件者中，18 家的收入或扣非利润刚过线，10 家只补上经营现金。把后者一概当作新修复，会优先选到前一季利润已经恢复的企业。两季持续改善的另有 13 家。
 - 41 家中 19 家前三季累计至少一项仍未满足同样条件，需解释单季与累计差异。已有研究或退出记录的 3 家回查原判断，与常规名单重合的 3 家保留信号。以下六家来自余下 35 家，单独挖掘和综合挖掘本次取样一致。
-- [价格反推](skills/turnaround/references/calculation.md#先做反推)先问盈利兑现时需要市场给几倍。平移现价倍数只验证增长要求，不能独立判断低估。下表按 2026-12-14 [收盘报价口径市值](https://qt.gtimg.cn/q=sh600348,sz000933,sz301262,sz001311,sz000063,sz300852)，用同花顺截至当日近半年机构对 2027 年归母净利润的预测。市值、利润均为亿元。假设一年内不分红，不另计净资产，买卖费率为 0.03%、0.08%。四会富仕计入新增股数，其他五家暂按股本不变测算。税费后年化 18% 所需倍数为 `收盘价 × 期末股数（亿股） × 1.0003 × 1.18^(365/365.25) ÷ 0.9992 ÷ 预计利润`。市值列保留报价时点数据。中兴通讯按 A 股报价折算全部股本，多地上市与其他潜在稀释另查。
+- [价格反推](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/turnaround/references/calculation.md#先做反推)先问盈利兑现时需要市场给几倍。平移现价倍数只验证增长要求，不能独立判断低估。下表按 2026-12-14 [收盘报价口径市值](https://qt.gtimg.cn/q=sh600348,sz000933,sz301262,sz001311,sz000063,sz300852)，用同花顺截至当日近半年机构对 2027 年归母净利润的预测。市值、利润均为亿元。假设一年内不分红，不另计净资产，买卖费率为 0.03%、0.08%。四会富仕计入新增股数，其他五家暂按股本不变测算。税费后年化 18% 所需倍数为 `收盘价 × 期末股数（亿股） × 1.0003 × 1.18^(365/365.25) ÷ 0.9992 ÷ 预计利润`。市值列保留报价时点数据。中兴通讯按 A 股报价折算全部股本，多地上市与其他潜在稀释另查。
 
 | 三季报原件 | 本次核查原因 | 市值 | 预测均值（家数） | 所需倍数 | 下一步要查的反证 |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -65,12 +73,12 @@
 
 **四会富仕股本更正（12 月 15 日）。** 12 月 14 日收盘 51.09 元，行情市值 82.01 亿元对应发行前 160,521,165 股。12 月 11 日披露的[发行情况报告书](https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12755178&stockid=300852)列明新增 20,866,053 股，登记后合计 181,387,218 股。假设到期前完成登记，按原股价乘届时股数得 92.67 亿元，代入上式需要 11.57 倍。原 10.24 倍仅适用于未增发情形。[募资净额](https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12755171&stockid=300852)约 9.21 亿元，此处保持利润假设不变，未另加募资现金。深估时需核实募集资金使用、增量利润和期末剩余现金，避免重复计算。
 
-这些倍数只表示达标需要什么。单家预测仅作假设，其他均值也不代表股价隐含预期。没有用目标倍数替代独立定价，没有据此确认买点。本次是同一批资料的事后核查，不能推断一年会有几次机会或提前参与的收益，仍须做[同批事前对照](skills/portfolio-decision/references/calculation-principles.md#困境反转的三组事前对照)。
+这些倍数只表示达标需要什么。单家预测仅作假设，其他均值也不代表股价隐含预期。没有用目标倍数替代独立定价，没有据此确认买点。本次是同一批资料的事后核查，不能推断一年会有几次机会或提前参与的收益，仍须做[同批事前对照](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/portfolio-decision/references/calculation-principles.md#困境反转的三组事前对照)。
 
 <a id="turnaround-dec15"></a>
 ### 2026-12-15 困境反转独立挖掘与估值
 
-[策略入口](skills/turnaround/SKILL.md)将未来几季的经营确认、市场预期差和兑现时间分别检验。先反推现价需要的经营结果，只有值得核实的少数企业进入深估。按超额修复、如期修复、延迟与失败估算联合现金流。按原终点计算回报，三年只作长期风险检查。更新流程、独立审查、首页和组合均保留原策略与期限。已有 29 篇报告未重估，原六家公司继续沿用 [12 月 14 日研究](#turnaround-valuation-dec14)，研究池和价格不变。
+[策略入口](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/turnaround/SKILL.md)将未来几季的经营确认、市场预期差和兑现时间分别检验。先反推现价需要的经营结果，只有值得核实的少数企业进入深估。按超额修复、如期修复、延迟与失败估算联合现金流。按原终点计算回报，三年只作长期风险检查。更新流程、独立审查、首页和组合均保留原策略与期限。已有 29 篇报告未重估，原六家公司继续沿用 [12 月 14 日研究](#turnaround-valuation-dec14)，研究池和价格不变。
 
 **同一批资料重跑。** 用[初筛时](#turnaround-dec14)的 5,381 家有效报价、[东方财富报表](https://data.eastmoney.com/bbsj/202609/yjbb.html)和[腾讯前复权行情](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510300,day,,2026-12-14,61,qfq)补查单季及走势，统一截至 2026-12-14 收盘。补取资料与筛选条件均含事后核查，不能视为当日已知、可成交的历史回测。
 
@@ -85,9 +93,9 @@
 | [华海药业](https://static.cninfo.com.cn/finalpage/2026-10-30/1225641055.PDF) | +2.00% | +9.63% | 11 月 2 日 | [+2.12%](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh600521,day,,2026-12-14,61,qfq) | +2.49 个百分点 |
 | [中远海控](https://static.cninfo.com.cn/finalpage/2026-10-30/1225642417.PDF) | +0.81% | +10.34% | 11 月 2 日 | [−3.23%](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh601919,day,,2026-12-14,61,qfq) | −2.86 个百分点 |
 
-[行情规则](skills/update-reports/SKILL.md#经营与行情分开取证)从报表可知日之后首个交易日收盘起算。前三家在这段时间也上涨并跑赢基准，尚未证明有预期差或达到价格要求。两季条件只用于核查优先级，保留早期经营线索。能否改善收益须另按[同批事前对照](skills/portfolio-decision/references/calculation-principles.md#困境反转的三组事前对照)检验。
+[行情规则](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/update-reports/SKILL.md#经营与行情分开取证)从报表可知日之后首个交易日收盘起算。前三家在这段时间也上涨并跑赢基准，尚未证明有预期差或达到价格要求。两季条件只用于核查优先级，保留早期经营线索。能否改善收益须另按[同批事前对照](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/portfolio-decision/references/calculation-principles.md#困境反转的三组事前对照)检验。
 
-**为什么还要在深估前反推。** 用 12 月 14 日[收盘](https://qt.gtimg.cn/q=sh601225,sz002832,sh600521,sh601919)和当日同花顺近半年机构年报净利润均值做[筛选工具](skills/turnaround/references/calculation.md#先做反推)的事后检验。下表金额为亿元，股价和每股分红为元。每行的机构数为平台各年度覆盖数，同一数量不代表成分相同，均值也不等于股价隐含预期。
+**为什么还要在深估前反推。** 用 12 月 14 日[收盘](https://qt.gtimg.cn/q=sh601225,sz002832,sh600521,sh601919)和当日同花顺近半年机构年报净利润均值做[筛选工具](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/turnaround/references/calculation.md#先做反推)的事后检验。下表金额为亿元，股价和每股分红为元。每行的机构数为平台各年度覆盖数，同一数量不代表成分相同，均值也不等于股价隐含预期。
 
 | 预测来源 | 机构数 | 收盘 | 近一年每股分红 | 2026 均值 | 2027 均值（最低至最高） | 倍数不变所需 2027 利润 | 倍数降 10% 所需利润 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -123,7 +131,7 @@
 <a id="turnaround-dec14"></a>
 ### 2026-12-14 企业挖掘加入困境反转
 
-[完整筛选](skills/update-reports/SKILL.md#困境反转怎样核实)默认检查经营受挫与单季修复。用同一批[东方财富财报](https://data.eastmoney.com/bbsj/202609/yjbb.html)、[腾讯收盘](https://qt.gtimg.cn/q=sz000937,sh688408,sz300122,sh601666,sz002541,sh600702)及中证人工智能主题、红利样本对照。核查日和收盘日均为 12 月 14 日，业绩截至 2026 年三季度，历史基准为 2022–2024 年。只验证发现机制，未调整研究池、公司估值和买卖条件。
+[完整筛选](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/update-reports/SKILL.md#困境反转怎样核实)默认检查经营受挫与单季修复。用同一批[东方财富财报](https://data.eastmoney.com/bbsj/202609/yjbb.html)、[腾讯收盘](https://qt.gtimg.cn/q=sz000937,sh688408,sz300122,sh601666,sz002541,sh600702)及中证人工智能主题、红利样本对照。核查日和收盘日均为 12 月 14 日，业绩截至 2026 年三季度，历史基准为 2022–2024 年。只验证发现机制，未调整研究池、公司估值和买卖条件。
 
 - 五年年报和同期报表并集 5,588 家，有效报价 5,381 家。原七类命中 2,263 家，可排序 1,809 家。原 38 条和指数补查 3 条顺序不变。
 - 新筛选发现单季扣非及另一项改善 84 家、三项均改善 66 家。其中 43 家未命中七类。另有 232 家信号分化、126 家未见改善、34 家本期才触发受挫，9 家同期数据待核。其余未过历史或净资产等条件，或需要行业专项核查。
@@ -142,7 +150,7 @@
 
 **两个相反的检验。** 鸿路钢构三项改善，60 日涨幅仍为负。[中金](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/company/rptid/846586630408/index.phtml)看好产能利用率提升后的单位盈利，[光大证券](https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/lastest/rptid/846686580253/index.phtml)按 97% 产销率估算第三季度每吨扣非利润约 168 元、环比少 14 元。要用实际销量和费用复核。反过来，[古井贡酒](reports/000596-古井贡酒/README.md)的[60 日价格](https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000596,day,,2026-12-14,61,qfq)涨了 22.58%，单季扣非却从 2.82 亿降到 0.87 亿，保留为“信号分化”，不因反弹重回观察池。
 
-趋势仅查抽样、重叠、已研究受挫与点名公司。同力股份缺完整前复权序列，标为行情待核。初筛时六条线索尚未深估，后续见[独立复核后的结论](#turnaround-valuation-dec14)。等待经营或价格确认的收益须另按[三组事前对照](skills/portfolio-decision/references/calculation-principles.md#困境反转的三组事前对照)检验。
+趋势仅查抽样、重叠、已研究受挫与点名公司。同力股份缺完整前复权序列，标为行情待核。初筛时六条线索尚未深估，后续见[独立复核后的结论](#turnaround-valuation-dec14)。等待经营或价格确认的收益须另按[三组事前对照](https://github.com/Ruanzhh/value-investing-lab/blob/1fa94fd5a9972898d29ec60007b79a1ea93647ee/skills/portfolio-decision/references/calculation-principles.md#困境反转的三组事前对照)检验。
 
 <a id="six-dec14"></a>
 ### 2026-12-14 六家公司按收盘价重估

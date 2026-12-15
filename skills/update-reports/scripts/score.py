@@ -131,17 +131,21 @@ if __name__ == "__main__":
         base = git("rev-parse", "--verify", "--end-of-options", args.base + "^{commit}").strip()
         previous = {Path(p) for p in git("ls-tree", "-rz", "--name-only", base, "reports").split("\0")
                     if p.endswith("/evidence/README.md")}
-    covered = 0
+    covered = archived = 0
     for path in sorted(paths | previous):
         try:
             data = rows((ROOT/path).read_text(encoding="utf-8")) if path in paths else {}
             if args.base:
                 old = rows(git("show", f"{base}:{path}")) if path in previous else {}
                 check_history(old, data, args.as_of)
+            # 先核对冻结行，防止用停用研究的方式抹掉预测。不要把旧验证日列为待办。
+            if path in paths and (ROOT / path.parents[1] / "valuation/historical.json").exists():
+                archived += 1
+                continue
             if any(record[0] <= args.as_of for record in data.values()):
                 print(path.parts[1])
                 score(data, args.as_of)
                 covered += 1
         except ValueError as exc:
             raise SystemExit(f"{path}: {exc}") from exc
-    print("有预测记录的公司", covered, "当前证据索引", len(paths))
+    print("有预测记录的公司", covered, "现行证据索引", len(paths) - archived, "历史研究", archived)

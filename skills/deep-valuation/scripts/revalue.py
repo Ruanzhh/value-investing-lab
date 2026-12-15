@@ -437,11 +437,15 @@ def renew(d, data, cfg):
     return out
 
 
+def current_config(d):
+    cfg = json.loads((d/'valuation/reassessment.json').read_text())
+    if cfg.get("strategy", "long_term") != "long_term":
+        raise ValueError("仅接受长期价值研究输入，历史价格不可沿用")
+    return cfg
+
+
 def run(d):
-    cfg=json.loads((d/'valuation/reassessment.json').read_text())
-    if cfg.get("strategy") == "turnaround":
-        from turnaround import evaluate_turnaround
-        return evaluate_turnaround(cfg)
+    cfg = current_config(d)
     if 'initial' in cfg:
         from initial import first_valuation
         result = first_valuation(cfg)
@@ -499,16 +503,8 @@ def run(d):
 
 def holding_review(d):
     """同日、同报价的归因和反证，不能据此确认退出。"""
-    cfg = json.loads((d/'valuation/reassessment.json').read_text())
-    strategy = cfg.get("strategy")
-    if strategy == "turnaround":
-        out = run(d)
-        if out.get("pricing_paused"):
-            return dict(company=d.name, strategy=strategy, as_of=cfg["as_of"],
-                        quote_time=cfg.get("quote_time"), quote=cfg.get("quote"),
-                        end=cfg["end"], pricing_paused=True, reason=out["reason"],
-                        terminal_change=None, trials={})
-    elif cfg.get('pricing_paused'):
+    cfg = current_config(d)
+    if cfg.get('pricing_paused'):
         return dict(company=d.name, as_of=cfg['as_of'], quote_time=cfg.get('quote_time'),
                     quote=cfg['quote'], end=cfg['initial']['end'], pricing_paused=True,
                     terminal_change=None, trials={})
@@ -522,7 +518,7 @@ def holding_review(d):
                        if k in out and out[k]['hold'] is not None})
     elif 'revision' in cfg:
         trials.update({k:out[k] for k in ('lower_cost','mature_at_cost','matched','higher_cost')})
-    elif strategy != "turnaround" and cfg['tail']:
+    elif cfg['tail']:
         trials['lower_cost'] = out['lower_cost']
         data = out['inputs']
         trials['mature_at_cost'] = price(data, cfg, evaluate(data, cfg, mature_at_cost=True))
@@ -538,11 +534,10 @@ def holding_review(d):
         return dict(hold=result['hold'], at_4=q >= ref, at_2=q >= strict)
 
     stamp = cfg.get('quote_time')
-    if strategy != "turnaround" and not stamp and cfg.get('as_of') and (d/'valuation/inputs.json').exists():
+    if not stamp and cfg.get('as_of') and (d/'valuation/inputs.json').exists():
         inputs = json.loads((d/'valuation/inputs.json').read_text())
         stamp = inputs.get('market', {}).get('time')
     return dict(company=d.name, as_of=cfg.get('as_of', TODAY), quote_time=stamp,
-                **({"strategy": strategy} if strategy == "turnaround" else {}),
                 quote=q, end=out['inputs']['end'],
                 terminal_change=[v/terminal-1 if terminal > 0 else None for v in out['hold_needed']],
                 trials={key: status(result) for key, result in trials.items()})
@@ -550,10 +545,6 @@ def holding_review(d):
 
 def summarize_holds(rows):
     """不支持某一试算时不计入该试算分母。与现行模型的比较只用配对样本。"""
-    strategies = {row.get("strategy", "long_term") for row in rows.values()}
-    if len(strategies) > 1:
-        return dict(by_strategy={s:summarize_holds({c:r for c,r in rows.items()
-                    if r.get("strategy", "long_term") == s}) for s in sorted(strategies)})
     dates = sorted({r.get('as_of', TODAY) for r in rows.values()})
     if len(dates) > 1:
         return dict(as_of=None, by_date={
@@ -587,6 +578,9 @@ if __name__=='__main__':
                for p in sorted((ROOT/'reports').glob('??????-*/valuation/reassessment.json'))}
     missing = selected.difference(covered)
     if missing:
+        history = {p.parents[1].name[:6] for p in (ROOT/'reports').glob('??????-*/valuation/historical.json')}
+        if missing & history:
+            raise SystemExit('只有历史研究，须按长期价值重新深估 ' + ', '.join(sorted(missing & history)))
         raise SystemExit('未找到重估输入 ' + ', '.join(sorted(missing)))
     compute = holding_review if review else run
     rows = {code: compute(d) for code, d in covered.items() if not selected or code in selected}

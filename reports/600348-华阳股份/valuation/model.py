@@ -7,7 +7,7 @@ from statistics import mean, median
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "skills/deep-valuation/scripts"))
-from turnaround import evaluate_turnaround
+from historical import reproduce
 
 
 START = date(2026, 12, 15)
@@ -240,8 +240,8 @@ def evaluate(quote=8.22, *, tax_rate=.10, cost=K, **options):
     config["pricing_paused"] = True
     config["reason"] = "普通股退出倍数与融资失败后残值缺乏足够证据，仅检验边界"
     # 登记输入始终暂停。副本只取未复核诊断，供检验分歧，不发布模型试算价格。
-    assert evaluate_turnaround(config)["pricing_paused"]
-    result = evaluate_turnaround(dict(config, pricing_paused=False, reviewed=False))["diagnostic"]
+    assert reproduce(config)["pricing_paused"]
+    result = reproduce(dict(config, pricing_paused=False, reviewed=False))["diagnostic"]
     assert isclose(sum(c["prob"] for c in cases), 1)
     assert isclose(result["value"], sum(c["prob"] * (c["owner"] / c["shares"] / (1+cost)**T
                             + c["dps"] / (1+cost)**TD) for c in cases))
@@ -285,7 +285,7 @@ def main():
     if sys.argv[1:] == ["--input"]:
         data = config
     elif sys.argv[1:] == ["--check"]:
-        saved = json.loads(Path(__file__).with_name("reassessment.json").read_text(encoding="utf8"))
+        saved = json.loads(Path(__file__).with_name("historical.json").read_text(encoding="utf8"))
         assert config == saved
         for quote in (config["quote"] * .7, config["quote"] * 1.3):
             other = evaluate(quote)[2]

@@ -8,6 +8,19 @@ from revalue import ROOT, RATES, holding_review, multiple, price, run, summarize
 
 
 class HoldingReviewTest(unittest.TestCase):
+    def test_archived_inputs_do_not_enter_current_prices_or_positions(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'valuation').mkdir()
+            path = root / 'valuation' / 'reassessment.json'
+            for paused in (False, True):
+                path.write_text(json.dumps({'strategy': 'retired', 'pricing_paused': paused}))
+                for compute in (run, holding_review):
+                    with self.assertRaisesRegex(ValueError, '长期价值'):
+                        compute(root)
+
     def test_same_day_different_prices(self):
         item = dict(as_of="2026-12-14", trials={"current":{"at_4":True, "at_2":False}})
         result = summarize_holds({"a":dict(item,quote_time="11:30"),

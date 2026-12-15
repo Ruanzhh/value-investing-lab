@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[2] / "skills/deep-valuation/scripts"))
-from turnaround import evaluate_turnaround
+from historical import reproduce
 
 S = 7397
 # 依次为四季度收入/毛利率/固定费/财务，2027 两产品量价及毛利率，
@@ -128,7 +128,7 @@ def stress():
 
 
 def evaluate(cfg):
-    out = evaluate_turnaround(cfg)
+    out = reproduce(cfg)
     return out.get("diagnostic", out)
 
 
@@ -139,7 +139,7 @@ def brief(cfg):
 
 def main():
     cfg, rows = build()
-    path = HERE / "reassessment.json"
+    path = HERE / "historical.json"
     if sys.argv[1:] == ["--input"]:
         print(json.dumps(cfg, ensure_ascii=False, indent=2, allow_nan=False))
         return

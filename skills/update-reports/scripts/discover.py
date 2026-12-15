@@ -393,392 +393,8 @@ def crosscheck(indices, pool, leads, reasons, summary, tracked):
     return checks
 
 
-# 困境反转是跨行业线索，独立于七类入口和滚动市盈率。
-INCOME = "DEDUCT_PARENT_NETPROFIT,PARENT_NETPROFIT,TOTAL_OPERATE_INCOME"
-CFO = "NETCASH_OPERATE"
-RECOVERY = ("三项改善", "扣非与一项改善")
-
-
-def recovery_data(end, cutoff, base):
-    """业绩表约束公告与更新日期，再核利润表和现金流量表的代码、期间、公告日。"""
-    data = {}
-    condition = f"""(REPORT_DATE='{end}')(SECURITY_TYPE_CODE="058001001")"""
-    for report, fields in (("RPT_DMSK_FN_INCOME", INCOME), ("RPT_DMSK_FN_CASHFLOW", CFO)):
-        seen = set()
-        for row in pages(report, "SECURITY_CODE,REPORT_DATE,NOTICE_DATE,"+fields,
-                         condition, "SECURITY_CODE"):
-            code = row["SECURITY_CODE"]
-            if (code in seen or not re.fullmatch("[0-9]{6}", code)
-                    or row["REPORT_DATE"][:10] != str(end)):
-                raise ValueError(f"{report} {end} 代码重复或期间不符")
-            seen.add(code)
-            ref = base.get(code)
-            if not ref or not row["NOTICE_DATE"] or date.fromisoformat(row["NOTICE_DATE"][:10]) > cutoff:
-                continue
-            if fields == INCOME:
-                # 不能拿追溯调整后的扣非配旧的收入、归母数据。
-                if not all(valid(ref.get(k)) and valid(row[k]) and
-                           math.isclose(ref[k], row[k], rel_tol=0, abs_tol=.01)
-                           for k in ("TOTAL_OPERATE_INCOME", "PARENT_NETPROFIT")):
-                    continue
-                data[code] = dict(sales=row["TOTAL_OPERATE_INCOME"], core=row["DEDUCT_PARENT_NETPROFIT"],
-                                  profit=row["PARENT_NETPROFIT"], sales_pct=ref.get("YSTZ"),
-                                  profit_pct=ref.get("SJLTZ"),
-                                  known_from=max(ref.get("NOTICE_DATE") or "", ref.get("UPDATE_DATE") or "",
-                                                 row["NOTICE_DATE"])[:10])
-            elif code in data:
-                data[code]["cash"] = row[CFO]
-                data[code]["known_from"] = max(data[code]["known_from"], row["NOTICE_DATE"][:10])
-    return data
-
-
-def comparable_pair(pair, *, require_cash=True):
-    """顺序为上年、本年。核实扣非受挫可单查利润表，拆季和排序必须有现金流量表。"""
-    old, new = pair
-    keys = ("sales", "core", "profit", "cash") if require_cash else ("sales", "core", "profit")
-    if not all(series(pair, key) for key in keys):
-        return False
-    for key in ("sales", "profit"):
-        rate = new.get(key+"_pct")
-        if not old[key] or not valid(rate) or abs(100*(new[key]-old[key])/abs(old[key])-rate) > .1:
-            return False
-    return True
-
-
-def quarter_change(current, preceding):
-    """同口径累计表还原单季。跨年时先单独取上年全年与前三季。"""
-    if not comparable_pair(current) or (preceding and not comparable_pair(preceding)):
-        return None
-    values = {k: [r[k]-(preceding[i][k] if preceding else 0) for i, r in enumerate(current)]
-              for k in ("sales", "core", "cash")}
-    return values if min(values["sales"]) > 0 else None
-
-
-def improving_items(values):
-    return {k for k, (previous, current) in values.items() if current > max(0, previous)}
-
-
-def positive_recovery(values):
-    return improving_items(values) == {"sales", "core", "cash"}
-
-
-def core_setback(pair):
-    if not pair or not comparable_pair(pair, require_cash=False):
-        return False
-    old, new = series(pair, "core")
-    return new < 0 or (old > 0 and new <= .8*old)
-
-
-def recovery_signal(baseline, last, current, preceding):
-    """只用本季开始前的压力判断能否谈修复。本期才受挫的公司留待下轮。"""
-    pressure = []
-    if last <= .8*baseline:
-        pressure.append("上年归母低于历史中位数至少两成")
-    prior_setback = core_setback(preceding)
-    if prior_setback:
-        pressure.append("季前累计扣非亏损或同比下降至少两成")
-    if not comparable_pair(current) or (preceding and not comparable_pair(preceding)):
-        pending = dict(stage="同期缺项或口径待核", pressure=pressure)
-        if prior_setback:
-            pending["preceding_core_yuan"] = series(preceding, "core")
-        if core_setback(current):
-            pending["ytd_core_yuan"] = series(current, "core")
-        return pending
-    if not pressure:
-        if core_setback(current):
-            return dict(stage="本期受挫待跟踪", ytd_core_yuan=series(current, "core"))
-        return dict(stage="未见受挫")
-    quarter = quarter_change(current, preceding)
-    if not quarter:
-        return dict(stage="同期缺项或口径待核", pressure=pressure)
-    sales, core, cash = (quarter[k] for k in ("sales", "core", "cash"))
-    demand = sales[1] > sales[0]
-    earnings = core[1] > core[0]
-    collection = cash[1] > max(0, cash[0])
-    if earnings and (demand or collection):
-        stage = RECOVERY[0 if demand and collection else 1]
-    else:
-        stage = "信号分化" if demand or earnings or collection else "未见改善"
-    return dict(stage=stage, pressure=pressure, preceding_core_yuan=series(preceding, "core"),
-                quarter_yuan=quarter)
-
-
-def beijing_closes(symbol, close, count):
-    """北交所缺前复权日线时，用新浪原始收盘和除权日因子还原至报价日。"""
-    url = ("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
-           f"CN_MarketData.getKLineData?symbol={symbol}&scale=240&ma=no&datalen={max(80, count)}")
-    bars = json.loads(get(url))
-    rows = [(date.fromisoformat(b["day"]), b) for b in bars]
-    rows = [(day, b) for day, b in rows if day <= close][-count:]
-    url = f"https://finance.sina.com.cn/realstock/company/{symbol}/qfq.js"
-    # 只解析首行指定代码的 JSON，不执行脚本。
-    name, _, data = get(url).splitlines()[0].decode("ascii").partition("=")
-    if name != f"var {symbol}qfq":
-        raise ValueError("复权因子代码不符")
-    doc = json.loads(data.rstrip(";"))
-    factors = [(date.fromisoformat(r["d"]), float(r["f"])) for r in doc["data"]]
-    if (not factors or doc["total"] != len(factors) or factors[0][1] != 1
-            or any(a[0] <= b[0] for a, b in zip(factors, factors[1:]))
-            or not all(math.isfinite(f) and f > 0 for _, f in factors)):
-        raise ValueError("复权因子缺失或顺序异常")
-
-    def factor(day):
-        for start, value in factors:
-            if start <= day:
-                return value
-        raise ValueError("复权因子未覆盖交易日")
-
-    end = factor(close)
-    return [(day, float(b["close"]) * end / factor(day), float(b["volume"])) for day, b in rows]
-
-
-def adjusted_closes(symbol, close, count=61):
-    url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={symbol},day,,{close},{count},qfq"
-    beijing = re.fullmatch(r"bj[0-9]{6}", symbol)
-    try:
-        bars = json.loads(get(url))["data"][symbol]["qfqday"]
-    except (KeyError, subprocess.CalledProcessError):
-        if not beijing:
-            raise
-        bars = []
-    if beijing and bars in (None, []):
-        rows = beijing_closes(symbol, close, count)
-    else:
-        rows = [(date.fromisoformat(r[0]), float(r[2]), float(r[5])) for r in bars]
-    days, prices, volumes = map(list, zip(*rows))
-    if (not 61 <= len(days) <= count or days[-1] != close or sorted(set(days)) != days
-            or not all(math.isfinite(p) and p > 0 for p in prices + volumes)):
-        raise ValueError("前复权行情日期或收盘不完整")
-    return days, prices
-
-
-def after_disclosure(days, etf, calendar, prices, known_from):
-    """最晚可知日过后首个收盘起算。短序列不能冒充覆盖整段。"""
-    if not known_from or known_from < str(max(days[0], calendar[0])):
-        return dict(status="披露窗口待核")
-    start = next((i for i, day in enumerate(days) if str(day) > known_from), len(days))
-    if start >= len(days) - 1:
-        return dict(status="披露后不足两个收盘")
-    n = len(days) - start
-    # 两边独立取首个可交易日。仅比同样长的尾段，会漏掉基准缺首日的情况。
-    if [day for day in calendar if str(day) > known_from] != days[start:]:
-        return dict(status="披露窗口待核")
-    stock = prices[-1] / prices[-n] - 1
-    market = etf[-1] / etf[start] - 1
-    return dict(status="走强" if stock > max(0, market) else "未满足",
-                start=str(days[start]), sessions=len(days)-1-start, stock_pct=100*stock,
-                etf_pct=100*market, excess_pp=100*(stock-market))
-
-
-def price_signals(symbols, close, events=None, spot=None):
-    """先锁定核查名单，后标行情。缺失、停牌错期、无前复权数据均不作负信号。"""
-    signals = {}
-    if not symbols:
-        return signals
-    errors = (subprocess.CalledProcessError, KeyError, IndexError, TypeError, ValueError)
-    # 跨季时披露日可能在最近 61 个收盘之前。按自然日数给交易日条数留足空间。
-    counts = {c: max(61, (close - date.fromisoformat(day)).days + 1)
-              for c, day in (events or {}).items() if day and c in symbols}
-
-    def history(symbol, count):
-        if count > 61:
-            try:
-                return adjusted_closes(symbol, close, count)
-            except errors:
-                pass  # 长窗口缺失仍可独立核对最近 20 和 60 日。
-        return adjusted_closes(symbol, close)
-
-    try:
-        days, etf = history("sh510300", max(counts.values(), default=61))
-    except errors:
-        return {code: dict(status="基准行情待核") for code in symbols}
-    market = etf[-1]/etf[-61]-1
-    for code, symbol in symbols.items():
-        try:
-            calendar, prices = history(symbol, counts.get(code, 61))
-            if calendar[-61:] != days[-61:]:
-                raise ValueError("交易日错位")
-            if (spot and spot.get(code) is not None and
-                    not math.isclose(prices[-1], spot[code], rel_tol=0, abs_tol=1e-8)):
-                raise ValueError("末日复权价与报价不符")
-        except errors:
-            signals[code] = dict(status="个股行情待核")
-            continue
-        short = prices[-1]/prices[-21]-1
-        long = prices[-1]/prices[-61]-1
-        strong = short > 0 and long > max(0, market)
-        signals[code] = dict(status="走强" if strong else "未满足", start=str(days[-61]),
-                             stock_20_pct=100*short, stock_60_pct=100*long, etf_60_pct=100*market)
-        if events is not None:
-            signals[code]["post"] = after_disclosure(days, etf, calendar, prices, events.get(code))
-    return signals
-
-
-def recovery_queues(ranked, cases, trend, excluded):
-    """先按经营与两段可比行情分组，再给早期和持续修复分配核查顺序。"""
-    windows = {("未满足", "未满足"): "quiet", ("未满足", "走强"): "post_only",
-               ("走强", "未满足"): "rolling_only", ("走强", "走强"): "both"}
-    groups = {key: {"recent": [], "two_quarters": []} for key in (*windows.values(), "unknown")}
-    other = []
-
-    def cash_only(c):
-        # 只补上现金这一项，可能是旧款到账。不能因行业不同排到收入或扣非刚改善者前面。
-        return cases[c]["newly_improved"] == ["cash"]
-
-    def key(c):
-        # 扣非净利率是否守住只决定查证顺序。涨跌幅不参加排序。
-        pe = trend[c]["comparable_pe"]
-        return (RECOVERY.index(cases[c]["stage"]), cash_only(c), cases[c]["core_margin_change_pp"] < 0,
-                pe if pe is not None and pe > 0 else math.inf, c)
-
-    for c in sorted(ranked, key=key):
-        case = cases[c]
-        if case["two_quarters"] is None or not positive_recovery(case["quarter_yuan"]):
-            other.append(c)
-            continue
-        signal = trend[c]
-        pair = signal["status"], signal.get("post", {}).get("status")
-        stage = "two_quarters" if case["two_quarters"] else "recent"
-        groups[windows.get(pair, "unknown")][stage].append(c)
-
-    def order(group, skip):
-        # 去重后各阶段先查不同行业，再轮流取两组，避免少数完整样本挤掉早期线索。
-        batches = []
-        for codes in group.values():
-            for only_cash in (False, True):
-                items = [c for c in codes if c not in skip and cash_only(c) == only_cash]
-                batches.extend(interleave(items, lambda c: cases[c]["industry"]))
-        return interleave(batches, lambda c: cases[c]["two_quarters"])
-
-    ordered = [c for group in groups.values() for c in order(group, ())]
-    selected, counts = [], Counter()
-    for c in order(groups["quiet"], excluded):
-        industry = cases[c]["industry"]
-        if counts[industry] >= 2:
-            continue
-        selected.append(c)
-        counts[industry] += 1
-        if len(selected) == 6:
-            break
-    return ordered + other, groups, selected
-
-
-def turnaround_screen(period, as_of, close, roe, years, prev, curr, pool, summary, known, tracked):
-    """在所有有效报价中独立检查，已有报告、退出记录和常规名单均不重复占名额。"""
-    def pair(end, tables=None):
-        dates = (end.replace(year=end.year-1), end)
-        if tables is None:
-            tables = [statements(t, as_of) for t in dates]
-        return [recovery_data(t, as_of, table) for t, table in zip(dates, tables)]
-
-    before = date(period.year, period.month-2, 1)-timedelta(days=1) if period.month != 3 else None
-    current = pair(period, (prev, curr))
-    preceding = pair(before) if before else []
-    history = years[:4] if period.month == 12 else years[-4:]
-    # 一季度的上一季是上年四季度，不能拿两年全年直接比较。只缺补充表时仍保留初筛。
-    prior_end = before or date(period.year-1, 12, 31)
-    prior_base = (date(prior_end.year, prior_end.month-2, 1)-timedelta(days=1)
-                  if prior_end.month != 3 else None)
-    try:
-        prior = preceding or pair(prior_end, years[-2:])
-        base = pair(prior_base) if prior_base else []
-    except subprocess.CalledProcessError:
-        prior, base = [], []
-    cases, counts, ranked, pending = {}, Counter(), [], {}
-    for code, now in curr.items():
-        if not now:
-            continue
-        profile = pool.get(code)
-        sector = now["PUBLISHNAME"] or ""
-        rows = [table.get(code) for table in history]
-        last = rows[-1] and rows[-1]["PARENT_NETPROFIT"]
-        if not sector or re.search("银行|保险|证券|多元金融", sector):
-            result = dict(stage="行业另核")
-        elif not valid(last) or not valid(now["BPS"]) or now["BPS"] <= 0:
-            result = dict(stage="上年利润或当前净资产待核")
-        elif quality(rows[:3], rows[2], roe):
-            result = dict(stage="缺历史或未过历史质量筛选")
-        else:
-            baseline = median(r["PARENT_NETPROFIT"] for r in rows[:3])
-            result = recovery_signal(baseline, last, [t.get(code) for t in current],
-                                     [t.get(code) for t in preceding])
-            result.update(median_profit_yuan=baseline, last_profit_yuan=last)
-        stage = result["stage"]
-        if code in summary["focus"]:
-            summary["focus"][code]["turnaround"] = stage
-        if profile is not None:
-            counts[stage] += 1
-        distressed = result.get("pressure") or "ytd_core_yuan" in result
-        if profile is None or stage == "同期缺项或口径待核":
-            # 受挫证据不因停牌或本期表缺项而消失。风险警示、无价或口径冲突者不得晋级。
-            if distressed:
-                reason = "缺有效报价、风险警示或无成交" if profile is None else stage
-                pending[code] = dict(name=now["SECURITY_NAME_ABBR"], reason=reason, **result)
-            continue
-        if distressed or code in summary["focus"]:
-            cases[code] = dict(name=now["SECURITY_NAME_ABBR"], industry=sector,
-                               routes=profile["routes"], **result)
-        if stage in RECOVERY:
-            previous = (quarter_change([r.get(code) for r in prior], [r.get(code) for r in base])
-                        if prior else None)
-            sustained = (positive_recovery(previous) and positive_recovery(result["quarter_yuan"])
-                         if previous else None)
-            # 时点取所用报表较晚者。字段晚于收盘则本期尚不能观察披露后走势。
-            dates = [r.get("known_from") for table in current + (preceding or prior) + base
-                     if (r := table.get(code))]
-            dates.extend(r[k][:10] for r in rows for k in ("NOTICE_DATE", "UPDATE_DATE") if r.get(k))
-            quarter = result["quarter_yuan"]
-            old_margin, new_margin = (v / s for v, s in zip(quarter["core"], quarter["sales"]))
-            new_items = sorted(improving_items(quarter) - improving_items(previous)) if previous else None
-            cases[code].update(previous_quarter_yuan=previous, two_quarters=sustained,
-                               newly_improved=new_items, core_margin_change_pp=100 * (new_margin - old_margin),
-                               ytd_yuan={k: series([r[code] for r in current], k) for k in quarter},
-                               known_from=max(filter(None, dates), default=None))
-            ranked.append(code)
-
-    # 先取完整信号再去重。现有研究、退出记录、常规名单与反转线索可以同时命中。
-    standard = {r["code"] for r in summary["shortlist"]}
-    watch = {c for c, x in cases.items() if "pressure" in x or x["stage"] == "本期受挫待跟踪"}
-    review = watch.intersection(known)
-    sample = review.union(ranked, summary["focus"]).intersection(cases)
-    symbols = {c: curr[c]["SECUCODE"].split(".")[-1].lower()+c for c in sorted(sample)}
-    trend = price_signals(symbols, close, {c: cases[c]["known_from"] for c in ranked},
-                          {c: pool[c].get("close") for c in sample})
-
-    # 行情与经营明细分开。仅当滚动利润可比时显示其倍数，不用历史高利润替代。
-    for c in sample:
-        p = pool[c]
-        trend[c].update(close=p.get("close"), cap_yi=p.get("cap_yi"),
-                        comparable_pe=None if p.get("check_comparative") else p.get("ttm_pe"))
-
-    ranked, groups, new = recovery_queues(ranked, cases, trend, known | standard)
-    consecutive = [c for c in ranked if cases[c]["two_quarters"]]
-    recent = [c for c in ranked if cases[c]["two_quarters"] is False
-              and positive_recovery(cases[c]["quarter_yuan"])]
-    # 保留旧右侧口径供同批对照，不拿它填补未走强组的空位。
-    aligned = [c for c in consecutive if trend[c]["status"] == "走强"]
-    post = [c for c in aligned if trend[c].get("post", {}).get("status") == "走强"]
-    for c in new:
-        summary["shortlist"].append(dict(code=c, name=cases[c]["name"], route="困境反转"))
-    return dict(status="已初筛", history_years=list(range(period.year-4, period.year-1)),
-                preceding=str(before) if before else None, counts=counts, ranked=ranked,
-                outside_routes=sum(not cases[c]["routes"] for c in ranked),
-                monitoring=sorted(watch.difference(ranked)), pending=pending,
-                recent=recent, two_quarters=consecutive, price_groups=groups,
-                aligned=aligned, post_confirmed=post, selected=new,
-                coverage=dict(improved=len(ranked), watching=len(watch)-len(ranked),
-                              pending=Counter(x["reason"] for x in pending.values()),
-                              previous_unknown=sum(cases[c]["two_quarters"] is None for c in ranked),
-                              trend=Counter(trend[c]["status"] for c in ranked),
-                              post=Counter(trend[c].get("post", {}).get("status", "行情待核") for c in ranked)),
-                overlap=[c for c in ranked if c in standard], revisit=sorted(review-set(tracked)),
-                tracked=sorted(review.intersection(tracked)), cases=cases, trend=trend)
-
-
 def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), reported=(), retired=(),
-         all_profiles=False, turnaround=True, turnaround_only=False):
-    if turnaround_only and (not turnaround or indices or all_profiles):
-        raise ValueError("反转独立模式不兼容跳过反转、指定指数或全量常规财务明细")
+         all_profiles=False):
     if not (period <= close <= as_of and math.isfinite(roe) and
             (period == date(year, 12, 31) or (period.year == year + 1 and
              (period.month, period.day) in ((3, 31), (6, 30), (9, 30))))):
@@ -804,8 +420,8 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), re
             symbols.append(market+code)
         if re.search("银行|保险", now["PUBLISHNAME"] or ""):
             finance.append(code)
-    extras = {} if turnaround_only else financials(period, finance)
-    cash, uncertain = ({}, set()) if turnaround_only else dividends(close)
+    extras = financials(period, finance)
+    cash, uncertain = dividends(close)
     prices = quotes(symbols, close)
     if not prices or len(prices) < len(symbols)*.8:
         raise ValueError("同日有效报价不足八成，停止排序并核对行情")
@@ -826,8 +442,6 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), re
         x = metrics(rows, now, prev.get(code), prices[code], annual, cash.get(code),
                     code in uncertain, extra)
         pool[code] = x
-        if turnaround_only:
-            continue
         passed = not quality(rows[-3:], now, roe) and bool(x["screen_pe"])
         if passed:
             leads.append(x)
@@ -838,31 +452,11 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), re
     for code in set(include)-set(codes):
         reasons[code] = "不在本次样本"
     known = set(tracked).union(reported, retired)
-    if turnaround_only:
-        focus = {c: dict(status=reasons.get(c, "已覆盖"), tracked=c in tracked,
-                         reported=c in reported, revisit=c in known and c not in tracked) for c in include}
-        summary = dict(shortlist=[], focus=focus)
-        recovery = turnaround_screen(period, as_of, close, roe, years, prev, curr, pool,
-                                     summary, known, tracked)
-        # 单独扫描不请求分红、金融专项或指数，不把未查的常规入口报告为零命中。
-        recovery.pop("outside_routes")
-        recovery.pop("overlap")
-        for case in recovery["cases"].values():
-            case.pop("routes")
-        return dict(strategy="turnaround", year=year, period=str(period), as_of=str(as_of),
-                    close=str(close), roe_min=roe, universe=len(codes), quotes=len(prices),
-                    tracked_count=len(set(tracked)), excluded=Counter(reasons[c] for c in codes if c in reasons),
-                    turnaround=recovery, **summary)
     summary = summarize(pool, tracked, include, reasons, reported, retired)
     checks = crosscheck(samples, pool, leads, reasons, summary, known)
-    recovery = dict(status="已跳过")
-    if turnaround:
-        recovery = turnaround_screen(period, as_of, close, roe, years, prev, curr, pool,
-                                     summary, known, tracked)
     if not all_profiles:
-        requested.update(recovery.get("selected", []))
         pool = {c: x for c, x in pool.items() if x["routes"] or c in requested}
-    return dict(indices=checks, turnaround=recovery, year=year, period=str(period), as_of=str(as_of), close=str(close),
+    return dict(indices=checks, year=year, period=str(period), as_of=str(as_of), close=str(close),
                 roe_min=roe, tracked_count=len(set(tracked)), classic_count=len(leads),
                 rankable=len(set().union(*summary["by_route"].values())),
                 report_counts=[len(t) for t in tables], universe=len(codes), quotes=len(prices),
@@ -871,9 +465,14 @@ def scan(year, period, as_of, close, roe, include=(), tracked=(), indices=(), re
                 leads=sorted(leads, key=lambda x: (x["screen_pe"], x["code"])), **summary)
 
 
+def current_reports(root):
+    return (p for p in (root/"reports").glob("??????-*/README.md")
+            if not (p.parent/"valuation/historical.json").exists())
+
+
 def tracked_companies(root):
-    # 已有报告未分层时仍占位。报告移出后保留研究历史，停止占用维护名额。
-    codes = {p.parent.name[:6] for p in (root/"reports").glob("??????-*/README.md")
+    # 未分层的现行报告仍占位，池外和历史报告均不占用维护名额。
+    codes = {p.parent.name[:6] for p in current_reports(root)
              if not re.search(r"^\*\*研究池｜池外 · [0-9]{4}-[0-9]{2}-[0-9]{2}\*\*", p.read_text(), re.M)}
     section = (root/"README.md").read_text().split("\n## 观察池\n", 1)
     if len(section) == 2:
@@ -895,11 +494,6 @@ if __name__ == "__main__":
     for name in ("period", "as-of", "close"):
         parser.add_argument("--"+name, type=date.fromisoformat, required=True)
     parser.add_argument("--roe", type=float, default=12.)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--skip-turnaround", dest="turnaround", action="store_false",
-                      help="仅跑原七类与指数补查，输出标记困境反转未查")
-    mode.add_argument("--turnaround-only", action="store_true",
-                      help="独立挖掘困境反转，不查七类或指数")
     parser.add_argument("--include", nargs="*", default=[], help="定向补查公开代码，不占观察名额")
     detail = parser.add_mutually_exclusive_group()
     detail.add_argument("--all-profiles", action="store_true", help="保留全部有效报价的财务明细，不改变常规排序")
@@ -910,22 +504,11 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[3]
     args.tracked = tracked_companies(root)
     args.retired = previous_observations(root)
-    args.reported = {p.parent.name[:6] for p in (root/"reports").glob("??????-*/README.md")}
+    args.reported = {p.parent.name[:6] for p in current_reports(root)}
     brief = vars(args).pop("brief")
-    if args.turnaround_only and (args.indices or args.all_profiles):
-        parser.error("--turnaround-only 不与 --indices 或 --all-profiles 并用")
     result = scan(**vars(args))
     if brief:
-        if "profiles" in result:
-            result.pop("leads")
-            result.pop("by_route")
-            result["profiles"] = {c: result["profiles"][c] for c in args.include if c in result["profiles"]}
-        recovery = result["turnaround"]
-        if "cases" in recovery:
-            keep = set(args.include).union(*(recovery.get(k, []) for k in
-                       ("two_quarters", "selected", "overlap", "tracked", "revisit")))
-            for key in ("ranked", "monitoring"):
-                recovery.pop(key)
-            for key in ("cases", "trend"):
-                recovery[key] = {c:x for c,x in recovery[key].items() if c in keep}
+        result.pop("leads")
+        result.pop("by_route")
+        result["profiles"] = {c: result["profiles"][c] for c in args.include if c in result["profiles"]}
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))

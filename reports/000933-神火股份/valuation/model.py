@@ -7,7 +7,7 @@ from statistics import mean, median
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "skills/deep-valuation/scripts"))
-from turnaround import evaluate_turnaround
+from historical import reproduce
 
 
 START = date(2026, 12, 15)
@@ -316,7 +316,7 @@ def evaluate(quote=21.31, *, tax_rate=.10, cost=K, **options):
                   next_review="2027-01-15", quote_time="2026-12-15 14:05:54", quote=quote,
                   shares_yi=S, cost=cost, buy_fee=.0003, sell_fee=.0008, dividend_tax=tax_rate,
                   paths=paths)
-    result = evaluate_turnaround(config)
+    result = reproduce(config)
     result = result.get("diagnostic", result)
     assert isclose(sum(c["prob"] for c in cases), 1)
     assert isclose(result["value"], sum(c["prob"] * (c["owner"] / c["shares"] / (1+cost)**T
@@ -361,7 +361,7 @@ def main():
     if sys.argv[1:] == ["--input"]:
         data = config
     elif sys.argv[1:] == ["--check"]:
-        saved = json.loads(Path(__file__).with_name("reassessment.json").read_text(encoding="utf8"))
+        saved = json.loads(Path(__file__).with_name("historical.json").read_text(encoding="utf8"))
         assert config == saved
         for quote in (config["quote"] * .7, config["quote"] * 1.3):
             other = evaluate(quote)[2]
